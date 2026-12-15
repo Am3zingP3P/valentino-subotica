@@ -117,14 +117,17 @@ export function breadcrumbJsonLd(locale: Locale, items: BreadcrumbItem[]): JsonL
   };
 }
 
+const LINE_SEPARATOR = new RegExp("\\u2028", "g");
+const PARAGRAPH_SEPARATOR = new RegExp("\\u2029", "g");
+
 /** JSON for a <script type="application/ld+json">, safe against breaking out of the script element. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data)
     .replace(/</g, "\\u003c")
     .replace(/>/g, "\\u003e")
     .replace(/&/g, "\\u0026")
-    .replace(/ /g, "\\u2028")
-    .replace(/ /g, "\\u2029");
+    .replace(LINE_SEPARATOR, "\\u2028")
+    .replace(PARAGRAPH_SEPARATOR, "\\u2029");
 }
 
 /** Server component: renders one JSON-LD block. Accepts a single object or an array (rendered as @graph-free list). */

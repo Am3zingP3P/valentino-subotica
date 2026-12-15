@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability -- three.js objects (materials, uniforms, scene, camera) are mutated imperatively by design, only inside effects and useFrame, never during render. */
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";

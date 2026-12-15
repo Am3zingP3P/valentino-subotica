@@ -22,7 +22,7 @@
     "sample": "Minta",
     "samplePrices": "Minta árak – a szalon még nem erősítette meg"
   },
-  "price": { "from": "{price} -tól", "onConsultation": "Konzultáció alapján", "currency": "RSD" },
+  "price": { "from": "{price}-től", "onConsultation": "Konzultáció alapján", "currency": "RSD" },
   "duration": { "minutes": "{count} perc" },
   "hours": { "closed": "Zárva", "today": "Ma", "openNow": "Most nyitva", "closedNow": "Most zárva" },
   "days": { "1": "Hétfő", "2": "Kedd", "3": "Szerda", "4": "Csütörtök", "5": "Péntek", "6": "Szombat", "7": "Vasárnap" }

@@ -13,7 +13,13 @@
  * both drivers (postgres.js would otherwise JSON-encode strings twice).
  */
 
+// Brands via Symbol.for (not instanceof): bundlers may instantiate this module more than once.
+const FRAGMENT = Symbol.for("valentino.sql.fragment");
+const JSON_PARAM = Symbol.for("valentino.sql.json");
+const RAW = Symbol.for("valentino.sql.raw");
+
 export class SqlFragment {
+  readonly [FRAGMENT] = true;
   constructor(
     readonly strings: readonly string[],
     readonly values: readonly unknown[],
@@ -21,12 +27,16 @@ export class SqlFragment {
 }
 
 class JsonParam {
+  readonly [JSON_PARAM] = true;
   constructor(readonly value: unknown) {}
 }
 
 class RawSql {
+  readonly [RAW] = true;
   constructor(readonly text: string) {}
 }
+
+const is = (v: unknown, brand: symbol) => typeof v === "object" && v !== null && (v as Record<symbol, unknown>)[brand] === true;
 
 export function sql(strings: TemplateStringsArray | readonly string[], ...values: unknown[]): SqlFragment {
   return new SqlFragment(strings, values);
@@ -73,12 +83,12 @@ function render(fragment: SqlFragment, values: unknown[]): string {
   let text = fragment.strings[0] ?? "";
   for (let i = 0; i < fragment.values.length; i++) {
     const value = fragment.values[i];
-    if (value instanceof SqlFragment) {
-      text += render(value, values);
-    } else if (value instanceof RawSql) {
-      text += value.text;
-    } else if (value instanceof JsonParam) {
-      values.push(JSON.stringify(value.value ?? null));
+    if (is(value, FRAGMENT)) {
+      text += render(value as SqlFragment, values);
+    } else if (is(value, RAW)) {
+      text += (value as RawSql).text;
+    } else if (is(value, JSON_PARAM)) {
+      values.push(JSON.stringify((value as JsonParam).value ?? null));
       text += `($${values.length}::text)::jsonb`;
     } else {
       if (value === undefined) throw new Error("sql: undefined value at parameter " + (values.length + 1));

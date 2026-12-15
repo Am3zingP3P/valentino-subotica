@@ -109,7 +109,7 @@
       },
       "storage": {
         "heading": "Similar technologies",
-        "body": "Apart from the cookies listed above, the website does not store information on your device to recognise or track you. If the booking form temporarily keeps your choices in the browser tab, they are used only to complete that booking and disappear when you close the tab."
+        "body": "Apart from the cookies listed above, the website does not store anything on your device to recognise or track you – no local storage and no tracking pixels. While you book, your choices (department, services, stylist, time) are kept only in the page address, so the back button works; they are not stored on your device."
       },
       "control": {
         "heading": "How to manage cookies",
@@ -145,7 +145,7 @@
   "terms": {
     "title": "Booking terms",
     "lede": "How online booking at Valentino works, in plain language. By confirming a booking you accept these terms.",
-    "sampleNotice": "Preview: the services, prices and team shown on this website are still sample data and have not yet been confirmed by the salon. Please check the details with the salon on {phone} before relying on them.",
+    "sampleNotice": "The services, prices and team shown on this website are still sample data and have not yet been confirmed by the salon. Please check the details with the salon on {phone} before relying on them.",
     "sections": {
       "scope": {
         "heading": "Who we are and what these terms cover",

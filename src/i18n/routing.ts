@@ -14,6 +14,8 @@ export const routing = defineRouting({
   defaultLocale: "hu",
   localePrefix: "always",
   localeCookie: { name: "VALENTINO_LOCALE", maxAge: 60 * 60 * 24 * 365 },
+  // hreflang is emitted by buildMetadata (sr-Latn + x-default=hu); avoid a conflicting Link header.
+  alternateLinks: false,
   pathnames: {
     "/": "/",
     "/men": { hu: "/ferfi-fodraszat", sr: "/muski-frizer", en: "/mens-barbering" },

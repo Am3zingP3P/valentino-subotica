@@ -28,6 +28,7 @@ APIs differ from older versions. Before using an API, check `node_modules/next/d
 | BOOKING agent | `src/app/[locale]/(booking)/**`, `src/app/admin/**`, `src/app/api/**`, `src/lib/booking/**`, `src/lib/db/**`, `src/lib/auth/**`, `src/lib/catalog.ts`, `src/lib/email/**`, `src/components/booking/**`, `src/components/admin/**`, `db/**`, `scripts/db-*.ts`, `messages/*/booking.json`, `messages/*/admin.json`, `tests/unit/booking/**`, `docs/BOOKING.md` |
 | CONTENT/SEO agent | `src/app/[locale]/(legal)/**`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts`, `src/app/icon.*`, `src/app/apple-icon.*`, `src/app/[locale]/opengraph-image.tsx`, `src/lib/seo/**`, `src/content/catalog.seed.ts` (copy quality only — keep types/ids), `messages/*/legal.json`, `messages/*/seo.json`, `docs/SEO.md`, `docs/CONTENT.md` |
 | RESEARCH agent | `docs/RESEARCH.md` only (no code) |
+| CONTENT/SEO agent (added) | `public/icons/**`, `scripts/seo/**` |
 Shared, append-only: `docs/HANDOFF.md` — each agent appends a short section when it finishes (what it built, routes, env vars, open issues, requests to other owners).
 
 ## 3. Interfaces between agents

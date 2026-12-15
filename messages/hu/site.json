@@ -1,39 +1,5 @@
 {
   "meta": {
-    "siteName": "Valentino",
-    "titleTemplate": "%s · Valentino, Szabadka",
-    "home": {
-      "title": "Valentino · Férfi és női fodrászat Szabadkán",
-      "description": "Férfi és női fodrászat Szabadka belvárosában, a Jakab és Komor téren. 4,9-es Google-értékelés. Foglaljon online, vagy hívjon: 024 554 992."
-    },
-    "men": {
-      "title": "Férfi fodrászat",
-      "description": "Hajvágás, fade és szakállformázás a Valentinóban, a szabadkai Jakab és Komor téren. Árak, időtartamok és online foglalás."
-    },
-    "women": {
-      "title": "Női fodrászat",
-      "description": "Vágás és szárítás, festés, hajápolás és alkalmi frizura a szabadkai Valentinóban. Árak, időtartamok és online foglalás."
-    },
-    "services": {
-      "title": "Szolgáltatások és árak",
-      "description": "A Valentino teljes árlistája férfiaknak és nőknek: minden szolgáltatás árral, időtartammal és közvetlen foglalási lehetőséggel."
-    },
-    "team": {
-      "title": "A csapat",
-      "description": "A szabadkai Valentino fodrászai. Válassza ki, kihez szeretne időpontot foglalni."
-    },
-    "gallery": {
-      "title": "Galéria",
-      "description": "Valódi fotók a szabadkai Valentinóból: a sáfránysárga első terem, a boltív, a zöld hátsó terem és az emberek."
-    },
-    "about": {
-      "title": "Rólunk",
-      "description": "Régóta működő férfi és női fodrászat a szabadkai Jakab és Komor téren, évtizedek óta visszajáró vendégekkel."
-    },
-    "contact": {
-      "title": "Kapcsolat és nyitvatartás",
-      "description": "Trg Jakaba i Komora 2, 24000 Szabadka. Telefon: 024 554 992. Nyitva hétfőtől péntekig 8–19, szombaton 8–14 óráig."
-    },
     "notFound": {
       "title": "Az oldal nem található",
       "description": "Ez az oldal nem létezik."
@@ -117,9 +83,9 @@
       "titleA": "A tér",
       "titleB": "szalonja.",
       "lead": "Férfi és női fodrászat két, boltívvel összekötött teremben, Szabadka központjában. Vannak vendégeink, akik évtizedek óta hozzánk járnak.",
-      "rating": "{value} a Google-ön",
+      "rating": "{value} a Google-on",
       "ratingCount": "{count} értékelés alapján ({date})",
-      "ratingLink": "Vélemények olvasása a Google-ön"
+      "ratingLink": "Vélemények olvasása a Google-on"
     },
     "departments": {
       "label": "Két részleg",
@@ -130,7 +96,7 @@
         "cta": "Férfi fodrászat"
       },
       "women": {
-        "body": "Vágás, festés és styling – a zöld teremben ott vár a búrás szárító is.",
+        "body": "Vágás, festés és frizurák – a zöld teremben a búrás szárító is ott vár.",
         "cta": "Női fodrászat"
       }
     },
@@ -138,7 +104,7 @@
       "label": "A szalon",
       "title": "Ahová visszajárnak a vendégek.",
       "body1": "A Valentino Szabadka központjában, a Jakab és Komor tér 2. szám alatt található. Az első terem sáfránysárga; egy sötét fagerendával átszelt boltíven át jutunk a hátsó, zöld terembe.",
-      "body2": "A Google-ön 4,9-es értékelést kapott a szalon, és az értékelők között olyan vendégek is vannak, akik évtizedek óta ide járnak. Ennél jobb bemutatkozásra nincs szükségünk.",
+      "body2": "A Google-on 4,9-es értékelést kapott a szalon, és az értékelők között olyan vendégek is vannak, akik évtizedek óta ide járnak. Ennél jobb bemutatkozásra nincs szükségünk.",
       "more": "Bővebben a szalonról",
       "objects": {
         "clock": "Falióra az első teremben",
@@ -167,12 +133,13 @@
     },
     "reviews": {
       "label": "Vélemények",
-      "title": "Ezt írják a vendégek a Google-ön.",
+      "title": "Ezt írják a vendégek a Google-on.",
       "outOf": "az 5-ből",
       "basis": "{count} Google-értékelés alapján (frissítve: {date}).",
-      "read": "Vélemények olvasása a Google-ön",
-      "honest": "Itt csak a szerzőik hozzájárulásával idézünk véleményeket. Addig mindet elolvashatja a Google-ön, szerkesztés nélkül.",
-      "leaveSoon": "Hamarosan itt találja a közvetlen linket is, amellyel véleményt írhat."
+      "read": "Vélemények olvasása a Google-on",
+      "honest": "Itt csak a szerzőik hozzájárulásával idézünk véleményeket. Addig mindet elolvashatja a Google-on, szerkesztés nélkül.",
+      "leaveSoon": "Hamarosan itt találja a közvetlen linket is, amellyel véleményt írhat.",
+      "leave": "Vélemény írása"
     },
     "location": {
       "label": "Hol talál minket",
@@ -214,7 +181,7 @@
     "men": {
       "title": "Férfi fodrászat",
       "kicker": "A sárga első teremben",
-      "lead": "Hajvágás, fade, géppel vágás és szakállformázás a fekete, szegecselt borbélyszékekben. Minden szolgáltatásnál látja az időtartamot és az árat, a Foglalás gomb pedig egyenesen oda visz.",
+      "lead": "Hajvágás, fade, gépi hajvágás és szakállformázás a fekete, szegecselt borbélyszékekben. Minden szolgáltatásnál látja az időtartamot és az árat, a Foglalás gomb pedig egyenesen oda visz.",
       "servicesTitle": "Hajvágás és szakáll.",
       "teamTitle": "A borbélyok.",
       "photosTitle": "Székek, tükrök és egy kazettás magnó.",
@@ -223,8 +190,8 @@
     "women": {
       "title": "Női fodrászat",
       "kicker": "Az íven túl, a zöld teremben",
-      "lead": "Vágás és szárítás, festés, hajápolás és alkalmi frizura. Az alsó árral jelölt szolgáltatások ára a hajtól függ; a színkorrekció konzultációval kezdődik.",
-      "servicesTitle": "Vágás, festés, styling.",
+      "lead": "Vágás és beszárítás, festés, hajápolás és alkalmi frizura. Az alsó árral jelölt szolgáltatások ára a hajtól függ; a színkorrekció konzultációval kezdődik.",
+      "servicesTitle": "Vágás, festés, frizura.",
       "teamTitle": "A fodrászok.",
       "photosTitle": "A zöld terem és a búrás szárító.",
       "faqTitle": "Mielőtt foglal."

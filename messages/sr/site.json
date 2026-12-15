@@ -1,39 +1,5 @@
 {
   "meta": {
-    "siteName": "Valentino",
-    "titleTemplate": "%s · Valentino, Subotica",
-    "home": {
-      "title": "Valentino · Frizerski salon za muškarce i žene u Subotici",
-      "description": "Muški frizer i ženski salon na Trgu Jakaba i Komora u centru Subotice. Ocena 4,9 na Google-u. Zakažite online ili pozovite 024 554 992."
-    },
-    "men": {
-      "title": "Muški frizer",
-      "description": "Šišanje, fade i sređivanje brade u salonu Valentino na Trgu Jakaba i Komora u Subotici. Cene, trajanje i online zakazivanje."
-    },
-    "women": {
-      "title": "Ženski salon",
-      "description": "Šišanje i feniranje, farbanje, tretmani i svečane frizure u salonu Valentino u Subotici. Cene, trajanje i online zakazivanje."
-    },
-    "services": {
-      "title": "Usluge i cene",
-      "description": "Kompletan cenovnik salona Valentino za muškarce i žene: svaka usluga sa cenom, trajanjem i direktnim zakazivanjem."
-    },
-    "team": {
-      "title": "Tim",
-      "description": "Frizeri salona Valentino u Subotici. Izaberite kod koga želite da zakažete."
-    },
-    "gallery": {
-      "title": "Galerija",
-      "description": "Prave fotografije iz salona Valentino u Subotici: žuta prednja prostorija, luk, zelena zadnja prostorija i ljudi u njima."
-    },
-    "about": {
-      "title": "O nama",
-      "description": "Dugogodišnji frizerski salon za muškarce i žene na Trgu Jakaba i Komora u Subotici, sa klijentima koji dolaze decenijama."
-    },
-    "contact": {
-      "title": "Kontakt i radno vreme",
-      "description": "Trg Jakaba i Komora 2, 24000 Subotica. Telefon 024 554 992. Radno vreme: ponedeljak–petak 08–19, subota 08–14."
-    },
     "notFound": {
       "title": "Stranica nije pronađena",
       "description": "Ova stranica ne postoji."
@@ -104,7 +70,7 @@
     "terms": "Uslovi zakazivanja",
     "sampleNote": "Ovo je pregled. Usluge, cene i profili tima su primeri dok ih salon ne potvrdi. Fotografije su iz samog salona; osobe na njima nisu imenovane.",
     "rights": "© {year} Valentino, Subotica",
-    "directions": "Uputstva za dolazak"
+    "directions": "Kako do nas"
   },
   "stickyBar": {
     "label": "Brze akcije",
@@ -130,7 +96,7 @@
         "cta": "Muški frizer"
       },
       "women": {
-        "body": "Šišanje, farbanje i stilizovanje, a u zelenoj prostoriji čeka i hauba za sušenje kose.",
+        "body": "Šišanje, farbanje i frizure, a u zelenoj prostoriji čeka i hauba za sušenje kose.",
         "cta": "Ženski salon"
       }
     },
@@ -172,7 +138,8 @@
       "basis": "Na osnovu {count, plural, one {# Google recenzije} few {# Google recenzije} other {# Google recenzija}} (stanje: {date}).",
       "read": "Pročitajte recenzije na Google-u",
       "honest": "Ovde citiramo recenzije samo uz saglasnost autora. Do tada ih možete pročitati sve na Google-u, neizmenjene.",
-      "leaveSoon": "Ovde će uskoro biti i direktan link za ostavljanje recenzije."
+      "leaveSoon": "Ovde će uskoro biti i direktan link za ostavljanje recenzije.",
+      "leave": "Ostavite recenziju"
     },
     "location": {
       "label": "Gde smo",
@@ -224,7 +191,7 @@
       "title": "Ženski salon",
       "kicker": "Iza luka, u zelenoj prostoriji",
       "lead": "Šišanje i feniranje, farbanje, tretmani za kosu i svečane frizure. Cene sa oznakom „od“ zavise od kose; korekcija boje počinje konsultacijom.",
-      "servicesTitle": "Šišanje, boja, stil.",
+      "servicesTitle": "Šišanje, farbanje, frizure.",
       "teamTitle": "Frizeri.",
       "photosTitle": "Zelena prostorija i hauba.",
       "faqTitle": "Pre zakazivanja."

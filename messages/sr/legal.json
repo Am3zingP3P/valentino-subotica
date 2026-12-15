@@ -1,1 +1,196 @@
-{}
+{
+  "ui": {
+    "eyebrow": "Pravne informacije",
+    "breadcrumbLabel": "Navigaciona putanja",
+    "lastUpdated": "Poslednje ažuriranje: {date}",
+    "draftBadge": "Nacrt",
+    "draftTitle": "Nacrt koji čeka pravnu proveru",
+    "draftBody": "Ovaj tekst je još uvek nacrt: čeka pregled pravnika i odobrenje salona. Podatke označene sa „čeka potvrdu“ dopunićemo pre pokretanja sajta.",
+    "toc": "Na ovoj stranici",
+    "tocMobile": "Sadržaj",
+    "tbc": "čeka potvrdu",
+    "backToTop": "Nazad na vrh",
+    "related": "Ostale pravne informacije",
+    "contactTitle": "Imate pitanje?",
+    "contactBody": "Pozovite nas ili svratite u salon tokom radnog vremena.",
+    "phoneLabel": "Telefon",
+    "addressLabel": "Adresa",
+    "mapLink": "Otvori u Google mapama",
+    "previewLabel": "Pregled"
+  },
+  "controller": {
+    "title": "Podaci o rukovaocu",
+    "tradeName": "Naziv radnje",
+    "legalName": "Registrovani naziv",
+    "taxId": "PIB",
+    "registrationNumber": "Matični broj (MB)",
+    "address": "Adresa",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "note": "Registrovani naziv i identifikacione brojeve dopunićemo pre pokretanja sajta, na osnovu izvoda iz Agencije za privredne registre (APR)."
+  },
+  "privacy": {
+    "title": "Politika privatnosti",
+    "lede": "Koje lične podatke salon Valentino obrađuje kada koristite ovaj sajt i zakazujete termin online – zašto su nam potrebni, koliko dugo ih čuvamo i koja su vaša prava prema Zakonu o zaštiti podataka o ličnosti („Službeni glasnik RS“, br. 87/2018; u daljem tekstu: Zakon).",
+    "sections": {
+      "controller": {
+        "heading": "Ko je odgovoran za vaše podatke",
+        "body": "Rukovalac vašim podacima o ličnosti je frizerski salon Valentino, {address}. Možete nas dobiti telefonom na {phone} ili lično u salonu tokom radnog vremena. Pune podatke o rukovaocu naći ćete u nastavku.\n\nKao mala radnja čija osnovna delatnost nije obrada podataka o ličnosti u velikom obimu, nismo u obavezi da imenujemo lice za zaštitu podataka o ličnosti. Pitanja o svojim podacima možete uputiti direktno salonu."
+      },
+      "scope": {
+        "heading": "Na šta se odnosi ova politika",
+        "body": "Ova politika se odnosi na:\n\n- posete ovom sajtu;\n- termine zakazane online, kao i termine koje naši zaposleni unesu u sistem za zakazivanje umesto vas – na primer kada zakažete telefonom ili u salonu;\n- poruke koje vam šaljemo u vezi sa vašim terminom.\n\nNe odnosi se na Google usluge. Ako našu lokaciju otvorite u Google mapama ili čitate i pišete recenzije na Google-u, važe Google-ova pravila o privatnosti."
+      },
+      "data": {
+        "heading": "Koje podatke prikupljamo pri zakazivanju",
+        "body": "Tražimo samo ono što nam je potrebno da organizujemo vaš termin:\n\n- **Ime** – da znamo koga očekujemo.\n- **Broj telefona** – da prepoznamo vašu rezervaciju i da vas kontaktiramo ako se nešto promeni.\n- **E-mail adresa** (nije obavezna) – samo ako želite da vam potvrdu i link za upravljanje rezervacijom pošaljemo i e-mailom.\n- **Napomena** (nije obavezna) – ono što frizer treba unapred da zna. Molimo vas da ne upisujete podatke o zdravlju ni druge osetljive podatke.\n- **Saglasnost za marketinške poruke** (nije obavezna) – posebno polje za potvrdu, podrazumevano neoznačeno. Zakazivanje nikada ne zavisi od nje.\n\nUz rezervaciju čuvamo i podatke o terminu: uslugu ili usluge, frizera, datum i vreme, cenu prikazanu u trenutku zakazivanja, jezik koji ste koristili i status rezervacije (na primer zakazano, otkazano, završeno ili propušteno). Naši zaposleni mogu da dodaju i kratku internu napomenu – na primer koju frizuru volite – da bi vaša sledeća poseta prošla još lakše.\n\nLink za upravljanje rezervacijom sadrži dugačak kod koji je nemoguće pogoditi i koji dobijate samo vi."
+      },
+      "technical": {
+        "heading": "Tehnički podaci prilikom posete sajtu",
+        "body": "Kao i svaki sajt, i naš isporučuje hosting provajder, koji obrađuje tehničke podatke potrebne za bezbedan prikaz stranica: IP adresu, vrstu pregledača, traženu stranicu i vreme zahteva.\n\nSistem za zakazivanje koristi tehničke podatke i za sprečavanje zloupotreba – na primer, ograničava broj pokušaja zakazivanja u kratkom periodu. Ti brojači su kratkog veka i redovno se brišu. Kada se rezervacija napravi, izmeni ili otkaže, beležimo tu radnju zajedno sa vremenom i IP adresom, kako bismo mogli da ispitamo eventualnu zloupotrebu.\n\nNe koristimo analitiku, oglašivačko praćenje ni praćenje putem društvenih mreža i ne pravimo profile. Fontove i slike isporučujemo sa sopstvenog sajta, a ne preko spoljnih servisa. Nekoliko kolačića koje koristimo objašnjeno je u [obaveštenju o kolačićima](/cookies)."
+      },
+      "purposes": {
+        "heading": "Zašto koristimo vaše podatke i na kom pravnom osnovu",
+        "body": "Podatke o ličnosti obrađujemo samo u sledeće svrhe:\n\n- **Organizovanje vašeg termina** – prijem i potvrda rezervacije, kontakt u vezi sa terminom, omogućavanje otkazivanja i promene termina i vođenje rasporeda termina. Pravni osnov: obrada je neophodna za pružanje usluge koju ste zatražili (član 12. stav 1. tačka 2) Zakona).\n- **Novosti i ponude salona** – samo ako označite polje za marketinšku saglasnost. Pravni osnov: vaš pristanak (član 12. stav 1. tačka 1) Zakona), koji možete opozvati u svakom trenutku.\n- **Bezbednost i sprečavanje zloupotreba** – zaštita sistema za zakazivanje od neželjenih poruka, prevara i grešaka. Pravni osnov: naš legitimni interes da usluga bude bezbedna i pouzdana (član 12. stav 1. tačka 6) Zakona).\n- **Zakonske obaveze** – kada propis nalaže da određenu evidenciju čuvamo ili dostavimo. Pravni osnov: poštovanje pravne obaveze (član 12. stav 1. tačka 3) Zakona).\n\nIme i broj telefona su neophodni za online zakazivanje; bez njih ne možemo da primimo rezervaciju. Naravno, uvek možete da zakažete i telefonom. Ne donosimo automatizovane odluke o vama i ne vršimo profilisanje."
+      },
+      "recipients": {
+        "heading": "Ko može da vidi vaše podatke",
+        "body": "Vaše podatke nikada ne prodajemo niti ih ustupamo u oglašivačke svrhe. U salonu rezervacije vide samo zaposleni, i to svako samo onoliko koliko mu je potrebno za posao – frizer, na primer, vidi svoje termine.\n\nKoristimo usluge sledećih pružalaca usluga (obrađivača). Oni obrađuju podatke isključivo po našim uputstvima i na osnovu ugovora o obradi podataka:\n\n- **Vercel Inc.** – hosting i isporuka sajta.\n- **Pružalac usluge baze podataka** – Supabase Inc. ili Neon Inc. [[pružalac usluge biće potvrđen pre pokretanja]] – čuvanje rasporeda termina.\n- **Resend, Inc.** – slanje e-mailova u vezi sa rezervacijom, samo ako su e-mail obaveštenja uključena i ako ste nam ostavili e-mail adresu.\n\nOrganima vlasti podatke dostavljamo samo kada nas na to obavezuje zakon."
+      },
+      "transfers": {
+        "heading": "Obrada podataka van Srbije",
+        "body": "Neki od ovih pružalaca usluga imaju sedište ili centre podataka u Evropskoj uniji ili u Sjedinjenim Američkim Državama. Kada se podaci o ličnosti prenose van Srbije, to činimo samo pod uslovima iz Zakona: u zemlje za koje se smatra da obezbeđuju primeren nivo zaštite ili uz odgovarajuće mere zaštite, kao što su standardne ugovorne klauzule. [[Lokacije centara podataka i mere zaštite za svakog pružaoca usluga biće potvrđene pre pokretanja.]]"
+      },
+      "retention": {
+        "heading": "Koliko dugo čuvamo vaše podatke",
+        "body": "- **Rezervacije i podaci o klijentima**: {months, plural, one {# mesec} few {# meseca} other {# meseci}} nakon vašeg poslednjeg termina, kako bismo videli istoriju i mogli da odgovorimo na eventualna pitanja. Nakon toga ih brišemo ili anonimizujemo i zadržavamo samo podatke na osnovu kojih ne možete biti identifikovani, na primer broj rezervacija po usluzi.\n- **Marketinška saglasnost**: dok je ne opozovete. Nakon opoziva odmah prestajemo da šaljemo poruke.\n- **Bezbednosni zapisi**: koliko i povezana rezervacija, osim ako su duže potrebni radi ispitivanja konkretnog incidenta.\n- **Brojači za sprečavanje zloupotreba**: najviše nekoliko dana.\n\nAko propis nalaže da određene podatke čuvamo duže, čuvamo ih u propisanom roku."
+      },
+      "rights": {
+        "heading": "Vaša prava",
+        "body": "Prema Zakonu imate pravo da:\n\n- **pristupite** svojim podacima i dobijete njihovu kopiju;\n- zahtevate **ispravku** netačnih i dopunu nepotpunih podataka;\n- zahtevate **brisanje** svojih podataka, osim ako smo zakonski obavezni da ih čuvamo;\n- u određenim slučajevima zahtevate **ograničenje obrade** – na primer dok proveravamo tačnost podataka;\n- podatke koje ste nam dali dobijete u strukturisanom, uobičajeno korišćenom i mašinski čitljivom obliku (**prenosivost podataka**);\n- podnesete **prigovor** na obradu zasnovanu na našem legitimnom interesu, a na direktni marketing u svakom trenutku;\n- u svakom trenutku **opozovete pristanak**, što ne utiče na zakonitost obrade pre opoziva.\n\nDa biste ostvarili neko od ovih prava, pozovite nas na {phone}, posetite salon ili nam pišite na adresu {address}. Možemo zatražiti da potvrdite svoj identitet, na primer brojem telefona sa kojim ste zakazali. Odgovorićemo bez nepotrebnog odlaganja, a najkasnije u roku od 30 dana. Ako je zahtev složen, rok se može produžiti za još 60 dana, o čemu ćemo vas obavestiti u prvih 30 dana. Ostvarivanje prava je po pravilu besplatno."
+      },
+      "complaint": {
+        "heading": "Pritužba Povereniku",
+        "body": "Ako smatrate da vaše podatke o ličnosti obrađujemo nezakonito, imate pravo da podnesete pritužbu nadzornom organu:\n\n**Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti**, Bulevar kralja Aleksandra 15, 11120 Beograd, office@poverenik.rs, [www.poverenik.rs](https://www.poverenik.rs)\n\nBilo bi nam drago da se prvo obratite nama – jedan poziv ili razgovor u salonu često sve reši."
+      },
+      "security": {
+        "heading": "Kako štitimo vaše podatke",
+        "body": "Svi podaci putuju šifrovanom vezom (HTTPS). Raspored termina čuvamo u bazi podataka koja nije javno dostupna. Naloge zaposlenih štite lozinke i nivoi ovlašćenja, tako da svako vidi samo ono što mu je potrebno za posao, a izmene rezervacija se beleže.\n\nLink za upravljanje rezervacijom radi kao ključ: svako ko ga ima može da vidi i otkaže termin, zato ga nemojte deliti sa drugima."
+      },
+      "others": {
+        "heading": "Zakazivanje za drugu osobu",
+        "body": "Ako zakazujete termin za drugu osobu – na primer za dete ili člana porodice – molimo vas da navedete samo podatke potrebne za rezervaciju i da se uverite da se ta osoba (a za dete roditelj ili staratelj) sa tim slaže."
+      },
+      "changes": {
+        "heading": "Izmene ove politike",
+        "body": "Ovu politiku ažuriramo kada se promene naše usluge, pružaoci usluga ili propisi. Datum na vrhu stranice pokazuje kada je poslednji put ažurirana. Ako neka izmena značajno utiče na korišćenje podataka koje ste nam već dali, obavestićemo vas pre nego što stupi na snagu."
+      }
+    }
+  },
+  "cookies": {
+    "title": "Obaveštenje o kolačićima",
+    "lede": "Naš sajt koristi samo nekoliko kolačića neophodnih za njegov rad. Ne koristimo analitičke, oglašivačke ni kolačiće društvenih mreža – zato kod nas nećete videti ni prozor za saglasnost na kolačiće.",
+    "sections": {
+      "what": {
+        "heading": "Šta su kolačići",
+        "body": "Kolačići su male tekstualne datoteke koje sajt čuva u vašem pregledaču. Neki su neophodni – na primer, da bi se zapamtilo podešavanje koje ste izabrali. Drugi prate ponašanje posetilaca u statističke ili oglašivačke svrhe. Mi koristimo samo prvu vrstu."
+      },
+      "list": {
+        "heading": "Kolačići koje koristimo",
+        "body": "Spisak ispod sadrži sve kolačiće koje ovaj sajt može da postavi. Sve ih postavlja sam sajt (kolačići prve strane) i nijedan ne koristimo da bismo vas pratili na drugim sajtovima."
+      },
+      "consent": {
+        "heading": "Zašto ne tražimo saglasnost",
+        "body": "Prema pravilima koja važe u Srbiji, kolačići koji su neophodni za pružanje usluge koju ste izričito zatražili – na primer pamćenje izabranog jezika ili održavanje prijave zaposlenih – mogu da se koriste bez saglasnosti, pod uslovom da ste o njima jasno obavešteni. Upravo tome služi ova stranica.\n\nAko bismo ubuduće uveli kolačiće za koje je potrebna saglasnost, poput analitike, prvo ćemo zatražiti vašu saglasnost i nećemo ih postaviti dok je ne date."
+      },
+      "thirdParty": {
+        "heading": "Usluge trećih lica",
+        "body": "Ne ugrađujemo kodove za praćenje trećih lica, a fontove učitavamo sa sopstvenog servera. Linkovi ka Google mapama i Google recenzijama vode na Google-ov sajt, gde važe Google-ova pravila o kolačićima i privatnosti. Ako sajt nudi interaktivnu mapu, ona se sa Google-a učitava tek kada dodirnete opciju da je otvorite, i tada Google može da postavi svoje kolačiće."
+      },
+      "storage": {
+        "heading": "Slične tehnologije",
+        "body": "Osim navedenih kolačića, sajt na vašem uređaju ne čuva ništa pomoću čega bi vas prepoznao ili pratio – nema lokalnog skladištenja ni piksela za praćenje. Dok zakazujete, vaši izbori (odeljenje, usluge, frizer, termin) nalaze se samo u adresi stranice, da bi dugme Nazad radilo; ne čuvaju se na vašem uređaju."
+      },
+      "control": {
+        "heading": "Kako da upravljate kolačićima",
+        "body": "Kolačiće možete u svakom trenutku da obrišete ili blokirate u podešavanjima pregledača. Ako blokirate kolačić za jezik, sajt će i dalje raditi – jednostavno će pratiti jezik vašeg pregledača, odnosno adresu koju otvorite. Blokiranje kolačića za prijavu zaposlenih utiče samo na zaposlene, koji se tada neće moći prijaviti u administraciju zakazivanja."
+      },
+      "changes": {
+        "heading": "Izmene obaveštenja",
+        "body": "Ako promenimo kolačiće koje koristimo, ažuriraćemo ovo obaveštenje. Datum na vrhu stranice pokazuje najnoviju verziju."
+      }
+    },
+    "table": {
+      "name": "Kolačić",
+      "purpose": "Svrha",
+      "duration": "Trajanje",
+      "type": "Kategorija",
+      "setWhen": "Kada se postavlja",
+      "rows": {
+        "locale": {
+          "purpose": "Pamti jezik koji ste izabrali (mađarski, srpski ili engleski), da bi se sajt sledeći put otvorio na njemu.",
+          "duration": "1 godina",
+          "type": "Neophodan (podešavanje koje ste izabrali)",
+          "setWhen": "Samo ako izaberete jezik koji se razlikuje od jezika vašeg pregledača."
+        },
+        "staff": {
+          "purpose": "Održava prijavu zaposlenih u administraciji zakazivanja. Za goste se nikada ne postavlja.",
+          "duration": "Do odjave ili isteka sesije",
+          "type": "Neophodan (bezbednost)",
+          "setWhen": "Samo kada se zaposleni prijavi na /admin."
+        }
+      }
+    }
+  },
+  "terms": {
+    "title": "Uslovi zakazivanja",
+    "lede": "Jednostavno objašnjeno kako funkcioniše online zakazivanje u salonu Valentino. Potvrdom rezervacije prihvatate ove uslove.",
+    "sampleNotice": "Usluge, cene i tim prikazani na sajtu za sada su primeri i salon ih još nije potvrdio. Pre nego što se na njih oslonite, proverite detalje sa salonom na {phone}.",
+    "sections": {
+      "scope": {
+        "heading": "Ko smo i na šta se odnose ovi uslovi",
+        "body": "Ovi uslovi se odnose na termine zakazane preko ovog sajta u frizerskom salonu Valentino, {address}. Podatke o radnji i rukovaocu naći ćete u [politici privatnosti](/privacy). Shodno tome, važe i za termine koje naši zaposleni unesu nakon što zakažete telefonom ili u salonu."
+      },
+      "how": {
+        "heading": "Kako funkcioniše online zakazivanje",
+        "body": "- Izaberite odeljenje (muško ili žensko), jednu ili više usluga, frizera – ili prvog slobodnog – i slobodan termin.\n- Upišite ime i broj telefona. E-mail adresa i napomena nisu obavezne.\n- Termin je zakazan tek kada se pojavi ekran sa potvrdom: tada je već upisan u naš raspored. Do tada vam nijedan termin nije rezervisan.\n- Ako ste ostavili e-mail adresu i ako su e-mail obaveštenja uključena, potvrdu ćete dobiti i e-mailom.\n- Online zakazivanje je besplatno. Na sajtu se ništa ne plaća.\n\nSlobodni termini se ažuriraju u realnom vremenu, ali može se desiti da neko drugi zauzme isti termin dok vi popunjavate podatke. U tom slučaju ćemo vas obavestiti, pa možete da izaberete drugi."
+      },
+      "prices": {
+        "heading": "Cene i trajanje",
+        "body": "Cene na sajtu su okvirne i izražene u dinarima (RSD). Gde stoji „od“, konačna cena zavisi, na primer, od dužine i gustine kose i količine potrebnog preparata; frizer će vam reći cenu pre nego što počne. Trajanje usluga je okvirno. Uslugu plaćate u salonu, kada je završena."
+      },
+      "consultation": {
+        "heading": "Usluge uz prethodne konsultacije",
+        "body": "Neke usluge mogu da se zakažu tek posle konsultacija, jer njihovo trajanje i cena zavise od stanja kose. One su označene na sajtu i ne mogu se zakazati online – pozovite nas na {phone} ili svratite u salon."
+      },
+      "cancel": {
+        "heading": "Otkazivanje i promena termina",
+        "body": "Termin možete besplatno da otkažete ili promenite najkasnije {hours, plural, one {# sat} few {# sata} other {# sati}} pre početka, preko linka na ekranu sa potvrdom i u e-mailu sa potvrdom (ako ste ostavili e-mail adresu). Sačuvajte link – na primer, dodajte stranicu sa potvrdom u obeleživače ili termin u svoj kalendar.\n\nOstalo je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}? Pozovite nas što pre na {phone}, kako bismo termin mogli da ponudimo nekom drugom."
+      },
+      "late": {
+        "heading": "Ako kasnite",
+        "body": "Javite nam telefonom. Ako zakasnite više od {minutes, plural, one {# minuta} few {# minuta} other {# minuta}}, možda ćemo morati da skratimo uslugu ili da pomerimo termin, kako sledeći gost ne bi čekao."
+      },
+      "noShow": {
+        "heading": "Propušteni termini",
+        "body": "Ako ne dođete na termin, a niste nam javili, buduće rezervacije možemo da uslovimo potvrdom telefonom. Posle više propuštenih termina možemo i da vam ograničimo online zakazivanje."
+      },
+      "salon": {
+        "heading": "Promene sa naše strane",
+        "body": "Može se desiti da termin moramo da pomerimo ili otkažemo – na primer, ako se neko od frizera razboli. U tom slučaju ćemo vas što pre pozvati telefonom (ili vam pisati e-mailom, ako ste ga ostavili) i ponuditi drugi termin."
+      },
+      "data": {
+        "heading": "Vaši podaci",
+        "body": "Podatke koje nam date koristimo samo za upravljanje vašim terminom i, ako se saglasite, za slanje novosti iz salona. Više o tome pročitajte u [politici privatnosti](/privacy)."
+      },
+      "complaints": {
+        "heading": "Pitanja i reklamacije",
+        "body": "Ako nešto nije kako treba, recite nam u salonu ili nas pozovite na {phone} – potrudićemo se da to ispravimo. Reklamaciju možete poslati i pisanim putem na adresu {address}.\n\nKao potrošač možete se obratiti i telu za vansudsko rešavanje potrošačkih sporova; spisak tih tela objavljuje ministarstvo nadležno za poslove trgovine."
+      },
+      "law": {
+        "heading": "Merodavno pravo",
+        "body": "Na ove uslove primenjuju se propisi Republike Srbije, posebno Zakon o zaštiti potrošača. Ništa u njima ne ograničava vaša zakonska prava kao potrošača."
+      }
+    }
+  }
+}

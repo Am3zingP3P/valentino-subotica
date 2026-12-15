@@ -57,16 +57,35 @@ export function HeroMirrorFallback({
     filter: "drop-shadow(0 2.2cqh 3cqh rgb(20 12 6 / 0.45))",
   };
 
-  // Gilt band: layered gradients approximate the burnished moulding (bright crown, dark coves).
+  // Gilt band: layered gradients approximate the burnished moulding (bright crowns, dark coves).
   const gilt: CSSProperties = {
     position: "absolute",
     inset: 0,
     borderRadius: ARCH_RADIUS,
     background: [
-      "radial-gradient(120% 70% at 30% 10%, rgb(255 236 180 / 0.55), transparent 55%)",
-      "linear-gradient(115deg, #f6dd98 0%, #b3812e 18%, #f9e6ad 34%, #8f621f 52%, #e2bf6d 68%, #a9782a 84%, #6f4a16 100%)",
+      "radial-gradient(90% 55% at 28% 8%, rgb(255 232 170 / 0.45), transparent 60%)",
+      "linear-gradient(180deg, rgb(70 42 10 / 0.12), rgb(50 30 8 / 0.38))",
+      "linear-gradient(112deg, #e7c26c 0%, #8a5f1c 15%, #f0d48b 29%, #6b4714 47%, #c99a45 63%, #87601f 79%, #4a3110 100%)",
     ].join(", "),
-    boxShadow: "inset 0 0 0 1px rgb(255 238 190 / 0.55), inset 0 0 0.6cqh 0.25cqh rgb(90 58 18 / 0.55)",
+    boxShadow: [
+      "inset 0 0 0 1px rgb(255 236 186 / 0.5)",
+      "inset 0 0 0 0.5cqh rgb(70 44 12 / 0.35)",
+      "inset 0.25cqh 0.35cqh 0.5cqh rgb(255 236 186 / 0.35)",
+    ].join(", "),
+  };
+
+  // Pearl beads: a dotted border follows the arch at the 3D bead channel position.
+  const pearlInsetX = ((band - 0.077) / W) * 100;
+  const pearlInsetY = ((band - 0.077) / H) * 100;
+  const pearls: CSSProperties = {
+    position: "absolute",
+    left: `${pearlInsetX}%`,
+    right: `${pearlInsetX}%`,
+    top: `${pearlInsetY}%`,
+    bottom: `${pearlInsetY}%`,
+    borderRadius: ARCH_RADIUS,
+    border: "max(2px, 0.5cqh) dotted rgb(255 228 160 / 0.85)",
+    filter: "drop-shadow(0 0.1cqh 0.1cqh rgb(60 36 8 / 0.6))",
   };
 
   // Outer hairline (second gilt line), a few px outside the frame.
@@ -87,7 +106,7 @@ export function HeroMirrorFallback({
     borderRadius: ARCH_RADIUS,
     overflow: "hidden",
     background: PALETTE.espresso,
-    boxShadow: "0 0 0 1px rgb(255 240 200 / 0.6)",
+    boxShadow: "0 0 0 1px rgb(255 240 200 / 0.7), 0 0 0 0.45cqh rgb(232 196 112 / 0.9), 0 0 0 0.65cqh rgb(80 52 14 / 0.6)",
   };
 
   // Mirror treatment: antique glaze, lamp sheen, edge shadow cast by the frame lip.
@@ -115,6 +134,7 @@ export function HeroMirrorFallback({
       <div style={frame}>
         <div style={hairline} aria-hidden="true" />
         <div style={gilt} aria-hidden="true" />
+        <div style={pearls} aria-hidden="true" />
         <div style={glass}>
           <Image
             src={image.src}

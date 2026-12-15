@@ -1,0 +1,99 @@
+/*
+ * Motion: one orchestrated page-load moment (hero lines rise, the arch opens), masked image unveils
+ * on scroll (CSS scroll-driven animations where supported, static elsewhere), and view transitions
+ * between pages. Everything is off under prefers-reduced-motion.
+ */
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arch-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(22% 0 0 0);
+    transform: scale(1.08);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title .line-inner {
+    animation: rise 1000ms var(--ease-out) both;
+    animation-delay: calc(120ms + var(--d, 0ms));
+  }
+  .rise {
+    animation: fade-up 900ms var(--ease-out) both;
+    animation-delay: calc(200ms + var(--d, 0ms));
+  }
+  .hero-arch {
+    animation: arch-open 1300ms var(--ease-arch) 80ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal-unveil {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+
+  /* page-to-page: a short cross-fade with a small rise (React <ViewTransition> in each page) */
+  ::view-transition-old(.page) {
+    animation: vt-fade-out 180ms var(--ease-out) both;
+  }
+  ::view-transition-new(.page) {
+    animation: vt-fade-in 420ms var(--ease-out) 80ms both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

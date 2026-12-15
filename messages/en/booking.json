@@ -92,9 +92,7 @@
     "noteCount": "{count} / 500",
     "marketing": "I'd like to receive occasional news and offers from Valentino.",
     "marketingHint": "Not required for booking. You can unsubscribe at any time.",
-    "legal": "By booking you accept the {terms}. We handle your data as described in the {privacy}.",
-    "terms": "booking terms",
-    "privacy": "privacy notice",
+    "legal": "By booking you accept the <terms>booking terms</terms>. We handle your data as described in the <privacy>privacy policy</privacy>.",
     "honeypot": "Leave this field empty"
   },
   "errors": {
@@ -123,7 +121,7 @@
     "total": "Total",
     "contact": "Contact",
     "note": "Note",
-    "policy": "You can cancel or reschedule online free of charge until {hours} hours before your appointment. After that, please call us.",
+    "policy": "You can cancel or reschedule online free of charge up to {hours} hours before your appointment. After that, please call us.",
     "payment": "You pay at the salon — no online payment.",
     "submit": "Confirm booking",
     "submitting": "Saving your booking…"
@@ -222,7 +220,7 @@
       "priceOnSite": "on consultation"
     },
     "manage": "Change or cancel",
-    "manageHint": "You can change or cancel online until {hours} hours before the appointment.",
+    "manageHint": "You can change or cancel online up to {hours} hours before the appointment.",
     "directions": "Directions",
     "callUs": "Questions? Call us on {phone}.",
     "bookAgain": "Book again",

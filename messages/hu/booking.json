@@ -1,1 +1,230 @@
-{}
+{
+  "meta": {
+    "title": "Időpontfoglalás",
+    "description": "Foglaljon időpontot online a szabadkai Valentinóba: válasszon szolgáltatást, fodrászt és szabad időpontot. Regisztráció nélkül.",
+    "manageTitle": "Az Ön foglalása"
+  },
+  "page": {
+    "eyebrow": "Online foglalás",
+    "title": "Foglaljon időpontot",
+    "intro": "Válasszon szolgáltatást, fodrászt és Önnek megfelelő időpontot. Nagyjából egy perc, és nem kell hozzá fiók."
+  },
+  "steps": {
+    "label": "A foglalás lépései",
+    "department": "Részleg",
+    "services": "Szolgáltatás",
+    "staff": "Fodrász",
+    "datetime": "Időpont",
+    "details": "Adatok",
+    "review": "Megerősítés",
+    "stepOf": "{current}. lépés (összesen {total})",
+    "completed": "kész",
+    "current": "aktuális lépés"
+  },
+  "nav": {
+    "back": "Vissza",
+    "continue": "Tovább",
+    "edit": "Módosítás",
+    "startOver": "Újrakezdés"
+  },
+  "department": {
+    "heading": "Melyik részlegre jönne?",
+    "hint": "A férfi és a női fodrászat egy címen, egy csapatként dolgozik – mindkettő saját szakemberekkel.",
+    "choose": "Kiválasztom"
+  },
+  "services": {
+    "heading": "Válasszon szolgáltatást",
+    "hint": "A „kombinálható” jelölésű szolgáltatások egy alkalommal együtt is foglalhatók.",
+    "combinable": "Kombinálható",
+    "selected": "Kiválasztva",
+    "select": "Kiválasztom",
+    "remove": "Eltávolítás",
+    "consultation": "Előzetes konzultáció",
+    "consultationHint": "Kérjük, előbb hívjon fel minket egy rövid egyeztetésre.",
+    "call": "Hívás: {phone}",
+    "soloHint": "Önállóan foglalható",
+    "replaces": "Ha ezt választja, a mostani választása helyére kerül.",
+    "none": "Ebben a részlegben jelenleg nincs online foglalható szolgáltatás. Kérjük, hívjon minket.",
+    "selectedCount": "{count, plural, one {# szolgáltatás kiválasztva} other {# szolgáltatás kiválasztva}}",
+    "selectFirst": "Kérjük, válasszon legalább egy szolgáltatást."
+  },
+  "staff": {
+    "heading": "Kihez szeretne menni?",
+    "hint": "Csak azok a fodrászok látszanak, akik minden kiválasztott szolgáltatást végeznek.",
+    "any": "Az első szabad fodrász",
+    "anyHint": "Azt foglaljuk be, aki a választott időpontban szabad.",
+    "sample": "Mintaprofil",
+    "none": "Ezt a kombinációt most egyik fodrász sem vállalja online. Kérjük, módosítsa a szolgáltatásokat, vagy hívjon minket."
+  },
+  "datetime": {
+    "heading": "Válasszon napot és időpontot",
+    "hint": "Csak a valóban szabad időpontok látszanak, szabadkai idő szerint.",
+    "prevMonth": "Előző hónap",
+    "nextMonth": "Következő hónap",
+    "today": "Ma",
+    "dayAvailable": "{date}, van szabad időpont",
+    "dayUnavailable": "{date}, nincs szabad időpont",
+    "loading": "A szabad időpontok betöltése…",
+    "error": "Nem sikerült betölteni a szabad időpontokat. Kérjük, próbálja újra.",
+    "retry": "Újra",
+    "noSlotsMonth": "Ebben a hónapban nincs szabad időpont. Nézze meg a következő hónapot.",
+    "pickDay": "Válasszon egy napot a szabad időpontokhoz.",
+    "slotsFor": "Szabad időpontok: {date}",
+    "slotsCount": "{count, plural, one {# szabad időpont} other {# szabad időpont}}",
+    "morning": "Délelőtt",
+    "afternoon": "Délután",
+    "evening": "Este",
+    "selected": "Kiválasztva: {date}, {time}",
+    "legendFree": "Van szabad időpont",
+    "legendNone": "Betelt vagy zárva"
+  },
+  "details": {
+    "heading": "Az Ön adatai",
+    "hint": "Csak azt kérjük, ami a foglalás kezeléséhez szükséges.",
+    "name": "Teljes név",
+    "phone": "Telefonszám",
+    "phoneHint": "Például 064 123 4567 vagy +36 30 123 4567. Csak akkor hívjuk, ha valami változik.",
+    "email": "E-mail",
+    "emailHint": "A visszaigazoláshoz és egy előző napi emlékeztetőhöz.",
+    "optional": "nem kötelező",
+    "note": "Megjegyzés a szalonnak",
+    "noteHint": "Van valami, amit tudnunk kell? Legfeljebb 500 karakter.",
+    "noteCount": "{count} / 500",
+    "marketing": "Szeretnék időnként híreket és ajánlatokat kapni a Valentinótól.",
+    "marketingHint": "A foglaláshoz nem szükséges. Bármikor leiratkozhat.",
+    "legal": "A foglalással elfogadja a <terms>foglalási feltételeket</terms>. Adatait az <privacy>adatvédelmi tájékoztató</privacy> szerint kezeljük.",
+    "honeypot": "Ezt a mezőt hagyja üresen"
+  },
+  "errors": {
+    "required": "Kérjük, töltse ki ezt a mezőt.",
+    "invalid": "Kérjük, ellenőrizze ezt a mezőt.",
+    "invalid_phone": "Kérjük, érvényes telefonszámot adjon meg, például 064 123 4567.",
+    "invalid_email": "Kérjük, érvényes e-mail-címet adjon meg.",
+    "too_long": "Ez túl hosszú.",
+    "too_short": "Kérjük, adja meg a teljes nevét.",
+    "summary": "Kérjük, javítsa a megjelölt mezőket.",
+    "slot_taken": "Sajnos ezt az időpontot az imént lefoglalták. Íme a legközelebbi szabad időpontok:",
+    "slot_taken_none": "Sajnos ezt az időpontot az imént lefoglalták. Kérjük, válasszon másikat.",
+    "rate_limited": "Rövid idő alatt túl sok próbálkozás történt. Kérjük, várjon egy kicsit, vagy hívjon minket: {phone}.",
+    "unavailable_selection": "Ez a választás már nem foglalható online. Kérjük, válasszon újra, vagy hívjon minket: {phone}.",
+    "rejected": "Ezt a foglalást nem tudtuk feldolgozni. Kérjük, hívjon minket: {phone}.",
+    "generic": "Hiba történt, a foglalás nem került rögzítésre. Kérjük, próbálja újra, vagy hívjon minket: {phone}.",
+    "network": "Nincs internetkapcsolat, a foglalás nem lett elküldve. Kérjük, próbálja újra."
+  },
+  "review": {
+    "heading": "Ellenőrzés és megerősítés",
+    "department": "Részleg",
+    "services": "Szolgáltatások",
+    "staff": "Fodrász",
+    "when": "Időpont",
+    "duration": "Időtartam",
+    "total": "Összesen",
+    "contact": "Elérhetőség",
+    "note": "Megjegyzés",
+    "policy": "Legkésőbb {hours} órával az időpont előtt online díjmentesen lemondhatja vagy áthelyezheti. Ezután kérjük, telefonáljon.",
+    "payment": "A szalonban fizet – online fizetés nincs.",
+    "submit": "Foglalás megerősítése",
+    "submitting": "A foglalás mentése…"
+  },
+  "summary": {
+    "title": "Az Ön időpontja",
+    "empty": "Itt jelennek meg a választásai.",
+    "total": "Összesen",
+    "duration": "Időtartam",
+    "priceOnSite": "Ár egyeztetés alapján",
+    "toggle": "Összegzés megjelenítése"
+  },
+  "success": {
+    "eyebrow": "Foglalás rögzítve",
+    "title": "Hamarosan találkozunk, {name}!",
+    "body": "Az időpontja bekerült a szalon naptárába. Nem kell telefonálnia.",
+    "emailSent": "A részleteket elküldtük a(z) {email} címre is.",
+    "addToCalendar": "Hozzáadás a naptárhoz",
+    "manage": "Módosítás vagy lemondás",
+    "manageHint": "Őrizze meg ezt a linket – ezzel módosíthatja vagy mondhatja le az időpontot:",
+    "copy": "Link másolása",
+    "copied": "Link kimásolva",
+    "directions": "Útvonaltervezés",
+    "address": "Cím",
+    "bookAnother": "Újabb időpont foglalása"
+  },
+  "notConnected": {
+    "title": "Az online foglalás bekötése folyamatban",
+    "body": "Az online foglalást még most kötjük össze a szalon naptárával, ezért ezt a kérést nem tudtuk rögzíteni. Kérjük, hívjon minket, és lefoglaljuk Önnek ezt az időpontot.",
+    "call": "Hívás: {phone}",
+    "choice": "Az Ön választása"
+  },
+  "manage": {
+    "eyebrow": "Foglalás kezelése",
+    "title": "Az Ön időpontja",
+    "notFoundTitle": "A foglalás nem található",
+    "notFound": "Ez a link érvénytelen vagy lejárt. Ha segítség kell, hívjon minket: {phone}.",
+    "notConnected": "Az online foglaláskezelés még nem érhető el. Kérjük, hívjon minket: {phone}.",
+    "status": {
+      "booked": "Lefoglalva",
+      "confirmed": "Megerősítve",
+      "arrived": "Megérkezett",
+      "completed": "Teljesítve",
+      "cancelled": "Lemondva",
+      "no_show": "Elmaradt"
+    },
+    "deadline": "Online módosítás vagy lemondás eddig lehetséges: {deadline}.",
+    "tooLate": "Az időpont előtti {hours} órában online már nem lehet módosítani. Kérjük, hívjon minket: {phone}.",
+    "notReschedulable": "Ezt az időpontot online nem lehet áthelyezni. Kérjük, hívjon minket: {phone}.",
+    "inactive": "Ez az időpont már nem módosítható.",
+    "cancel": "Időpont lemondása",
+    "cancelTitle": "Biztosan lemondja az időpontot?",
+    "cancelBody": "Az időpont felszabadul mások számára. Ez nem vonható vissza.",
+    "cancelConfirm": "Igen, lemondom",
+    "keep": "Megtartom",
+    "cancelling": "Lemondás folyamatban…",
+    "cancelled": "Az időpontját lemondtuk. Reméljük, máskor találkozunk.",
+    "reschedule": "Nap vagy időpont módosítása",
+    "rescheduleHeading": "Válasszon új időpontot",
+    "rescheduleSameStaff": "Az új időpont ugyanannál a fodrásznál lesz.",
+    "rescheduleConfirm": "Áthelyezés: {date}, {time}",
+    "rescheduling": "Az időpont áthelyezése…",
+    "rescheduled": "Kész – az időpontját áthelyeztük.",
+    "closeReschedule": "Marad a mostani időpont",
+    "bookAgain": "Új időpont foglalása",
+    "addToCalendar": "Hozzáadás a naptárhoz"
+  },
+  "email": {
+    "confirmation": {
+      "subject": "Időpontja a Valentinóban: {date}, {time}",
+      "heading": "Időpontját lefoglaltuk",
+      "intro": "Kedves {name}! Köszönjük, hogy a Valentinót választotta. A foglalás részletei:"
+    },
+    "reschedule": {
+      "subject": "Új időpont: {date}, {time}",
+      "heading": "Időpontja módosult",
+      "intro": "Kedves {name}! Az időpontját áthelyeztük. Az új részletek:"
+    },
+    "cancellation": {
+      "subject": "A(z) {date} napi időpontját lemondtuk",
+      "heading": "Időpontját lemondtuk",
+      "intro": "Kedves {name}! Az időpontját lemondtuk. Reméljük, máskor találkozunk."
+    },
+    "reminder": {
+      "subject": "Emlékeztető: Valentino, {date}, {time}",
+      "heading": "Hamarosan találkozunk",
+      "intro": "Kedves {name}! Szeretnénk emlékeztetni a közelgő időpontjára:"
+    },
+    "labels": {
+      "when": "Időpont",
+      "services": "Szolgáltatások",
+      "staff": "Fodrász",
+      "total": "Összesen",
+      "address": "Cím",
+      "priceFrom": "{price}-től",
+      "priceOnSite": "egyeztetés alapján"
+    },
+    "manage": "Módosítás vagy lemondás",
+    "manageHint": "Legkésőbb {hours} órával az időpont előtt online módosíthat vagy mondhat le.",
+    "directions": "Útvonal",
+    "callUs": "Kérdése van? Hívjon minket: {phone}.",
+    "bookAgain": "Új foglalás",
+    "footer": "Ezt az e-mailt azért kapja, mert időpontot foglalt a szabadkai Valentinóban.",
+    "icsTitle": "Valentino – {services}"
+  }
+}

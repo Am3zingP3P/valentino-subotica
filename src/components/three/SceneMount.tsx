@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, useCallback, useEffect, useState, type ComponentType, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import {
   isMobileTier,
   passesCheapChecks,
@@ -75,6 +75,8 @@ export function SceneMount<P extends object>({
 
   // (a) + (b) cheap checks, live re-evaluation (e.g. user turns on reduced motion)
   useEffect(() => {
+    // Client-only facts (matchMedia, connection) must be read after hydration: one deliberate re-render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const mobile = isMobileTier();
     setTier({ mobile, maxDpr: mobile ? 1.25 : 1.5 });
@@ -95,6 +97,8 @@ export function SceneMount<P extends object>({
   useEffect(() => {
     if (!el || typeof IntersectionObserver === "undefined") {
       if (el) {
+        // No IntersectionObserver (very old browsers): treat as visible.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setNear(true);
         setInView(true);
       }
@@ -116,29 +120,34 @@ export function SceneMount<P extends object>({
     };
   }, [el, loadMargin]);
 
-  // (c) lazy import after load + idle, once near the viewport
+  // (c) lazy import after load + idle, once near the viewport (started at most once)
+  const started = useRef(false);
+  const alive = useRef(true);
   useEffect(() => {
-    if (!near || stage !== "waiting") return;
-    let cancelled = false;
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!near || stage !== "waiting" || started.current) return;
     const cancelIdle = whenIdle(() => {
-      if (cancelled) return;
+      if (started.current || !alive.current) return;
+      started.current = true;
       if (!probeWebGL2()) {
         fail();
         return;
       }
-      setStage("loading");
+      setStage((s) => (s === "waiting" ? "loading" : s));
       load()
         .then((mod) => {
-          if (cancelled) return;
+          if (!alive.current) return;
           setScene(() => mod.default);
           setStage((s) => (s === "loading" ? "mounted" : s));
         })
-        .catch((error) => !cancelled && fail(error));
+        .catch((error) => alive.current && fail(error));
     });
-    return () => {
-      cancelled = true;
-      cancelIdle();
-    };
+    return cancelIdle;
   }, [near, stage, load, fail]);
 
   const onReady = useCallback(() => {

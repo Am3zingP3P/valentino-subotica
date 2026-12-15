@@ -1,16 +1,25 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "@fontsource-variable/cormorant-garamond/wght.css";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/onest/wght.css";
-import { routing } from "@/i18n/routing";
+import { hreflang, routing } from "@/i18n/routing";
+import { salon } from "@/content/salon";
+import { buildLayoutMetadata, siteViewport } from "@/lib/seo/metadata";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export const viewport = siteViewport;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return buildLayoutMetadata(locale);
 }
 
 export default async function LocaleLayout({
@@ -24,16 +33,26 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
+  // Staff admin strings never render under [locale]; keep them out of the client payload.
+  const messages = { ...((await getMessages()) as Record<string, unknown>) };
+  delete messages.admin;
 
   return (
-    <html lang={locale === "sr" ? "sr-Latn" : locale}>
+    <html lang={hreflang[locale]}>
       <body>
-        <NextIntlClientProvider>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory">
+        <NextIntlClientProvider messages={messages as never}>
+          <a href="#main" className="skip-link">
             {t("skipToContent")}
           </a>
+          {salon.sampleContent ? (
+            <div className="preview-banner" role="note">
+              <div className="container-v">{t("preview.banner")}</div>
+            </div>
+          ) : null}
           <SiteHeader />
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
           <SiteFooter />
         </NextIntlClientProvider>
       </body>

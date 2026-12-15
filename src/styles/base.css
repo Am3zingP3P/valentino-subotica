@@ -159,6 +159,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: clamp(16px, 2vw, 32px);
   }
+  .grid-12 > * {
+    min-width: 0;
+  }
   @media (min-width: 768px) {
     .grid-12 {
       grid-template-columns: repeat(8, minmax(0, 1fr));

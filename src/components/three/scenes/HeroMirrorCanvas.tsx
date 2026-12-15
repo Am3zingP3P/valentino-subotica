@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability -- three.js objects (materials, uniforms, scene, camera) are mutated imperatively by design, only inside effects and useFrame, never during render. */
 import { useFrame, useThree } from "@react-three/fiber";
 import { getImageProps } from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -160,8 +161,8 @@ function HeroScene({
   return (
     <>
       <Backdrop />
-      <directionalLight position={[-3, 4, 5]} intensity={1.6} color="#ffd9a6" />
-      <directionalLight position={[4, -1, 3]} intensity={0.35} color="#ffe9cc" />
+      <directionalLight position={[-3, 4, 5]} intensity={0.9} color="#ffe0b3" />
+      <directionalLight position={[4, -1, 3]} intensity={0.2} color="#ffe9cc" />
       <Mirror scale={scale} photo={photo} image={image} pointer={pointer} compact={compact} mobile={mobile} />
       <DustMotes
         count={moteCount}
@@ -319,7 +320,8 @@ const glassFragment = /* glsl */ `
 
     // Antique silvering: a touch of warmth, slightly lower contrast.
     float l = dot(photo, vec3(0.2126, 0.7152, 0.0722));
-    photo = mix(photo, vec3(l), 0.06) * vec3(1.0, 0.975, 0.92);
+    photo = mix(vec3(l), photo, 1.04) * vec3(1.0, 0.97, 0.9);
+    photo = pow(photo, vec3(1.08)) * 0.97; // a little denser, like an old silvered glass
 
     // Shadow of the frame lip + soft vignette (darker towards the upper-left where the lamp is blocked).
     float vig = smoothstep(0.0, 0.2, d);
@@ -331,22 +333,21 @@ const glassFragment = /* glsl */ `
     // Etched ornament (on the glass surface, so no parallax): frosted, catches the warm light.
     float etch = texture2D(uEtch, vUv).r;
     vec3 frost = vec3(1.0, 0.93, 0.8);
-    col = mix(col, frost * 0.82, etch * 0.5);
-    col += frost * etch * 0.06;
+    col = mix(col, frost * 0.8, etch * 0.34);
 
     // Bevel: brighter, slightly milky, with a crisp highlight on its inner edge.
     float edgeLine = exp(-pow((d - bevelW) / 0.0035, 2.0));
-    col = mix(col, col * 1.18 + vec3(0.05, 0.04, 0.025), bevel * 0.8);
-    col += vec3(1.0, 0.9, 0.72) * edgeLine * (0.22 + 0.25 * dir);
+    col = mix(col, col * 1.08 + vec3(0.02, 0.016, 0.01), bevel * 0.7);
+    col += vec3(1.0, 0.9, 0.72) * edgeLine * (0.1 + 0.18 * dir);
 
     // Lamp sheen sweeping across the glass (driven by pointer / scroll / time).
     vec2 sv = vUv - 0.5;
     float s = dot(sv, normalize(vec2(1.0, -0.85))) - uSheen;
-    float band = exp(-s * s / 0.0035) * 0.12 + exp(-s * s / 0.04) * 0.05;
+    float band = exp(-s * s / 0.003) * 0.07 + exp(-s * s / 0.04) * 0.035;
     col += vec3(1.0, 0.9, 0.74) * band;
 
     // Fresnel: glass reflects more at grazing angles.
-    col += vec3(0.85, 0.72, 0.55) * pow(1.0 - clamp(V.z, 0.0, 1.0), 4.0) * 0.5;
+    col += vec3(0.85, 0.72, 0.55) * pow(1.0 - clamp(V.z, 0.0, 1.0), 4.0) * 0.18;
 
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
@@ -401,7 +402,7 @@ function Mirror({
   const etch = useMemo(() => createEtchedMask(SPEC, mobile ? 640 : 896), [mobile]);
   const gilt = useMemo(() => createGiltMaterial(), []);
   const pearlMat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: "#f3cf86", metalness: 1, roughness: 0.22, envMapIntensity: 1.3 }),
+    () => new THREE.MeshStandardMaterial({ color: "#f7da9c", metalness: 1, roughness: 0.2, envMapIntensity: 1.4 }),
     [],
   );
   const pearls = useMemo(() => {

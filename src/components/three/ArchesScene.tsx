@@ -11,7 +11,7 @@ const loadScene = () => import("./scenes/ArchesCanvas");
  * static panels underneath as the fallback.
  */
 export function ArchesScene({ active = null, className }: ArchesSceneProps) {
-  return <SceneMount load={loadScene} sceneProps={{ active }} className={className} loadMargin="25% 0px" />;
+  return <SceneMount load={loadScene} sceneProps={{ side: active }} className={className} loadMargin="25% 0px" />;
 }
 
 export default ArchesScene;

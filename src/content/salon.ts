@@ -5,6 +5,8 @@
 export const salon = {
   name: "Valentino",
   legalName: null as string | null, // registered partnership name to be confirmed via APR extract
+  taxId: null as string | null, // PIB — to be confirmed by the owner
+  registrationNumber: null as string | null, // MB — to be confirmed by the owner
   address: {
     street: "Trg Jakaba i Komora 2",
     postalCode: "24000",

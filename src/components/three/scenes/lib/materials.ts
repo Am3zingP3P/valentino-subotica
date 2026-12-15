@@ -6,7 +6,7 @@ import * as THREE from "three";
  * crowns catch the lamp. It needs the warm PMREM environment to look like gold, not yellow paint.
  */
 export function createGiltMaterial(options: { color?: THREE.ColorRepresentation; roughness?: number; envMapIntensity?: number } = {}) {
-  const { color = "#efc274", roughness = 0.3, envMapIntensity = 1.15 } = options;
+  const { color = "#f6d48f", roughness = 0.27, envMapIntensity = 1.45 } = options;
   return new THREE.MeshStandardMaterial({
     color,
     metalness: 1,

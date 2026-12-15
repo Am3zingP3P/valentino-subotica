@@ -38,8 +38,8 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const locale: Locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
   const m = MESSAGES[locale].ogImage;
 
-  const archW = 360;
-  const archH = 520;
+  const archW = 340;
+  const archH = 500;
   const frame = 16;
 
   return new ImageResponse(
@@ -76,7 +76,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
                 display: "flex",
                 fontFamily: "Cormorant",
                 fontWeight: 600,
-                fontSize: 176,
+                fontSize: 156,
                 lineHeight: 0.9,
                 letterSpacing: -3,
               }}
@@ -109,7 +109,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         <div
           style={{
             position: "absolute",
-            right: 104 - frame,
+            right: 88 - frame,
             bottom: 0,
             width: archW + frame * 2,
             height: archH + frame,
@@ -123,7 +123,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         <div
           style={{
             position: "absolute",
-            right: 104,
+            right: 88,
             bottom: 0,
             width: archW,
             height: archH,

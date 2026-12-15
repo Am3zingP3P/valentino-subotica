@@ -26,7 +26,8 @@ const sizes = String(flags.sizes ?? "390x844,1440x900")
   .split(",")
   .map((s) => s.split("x").map(Number));
 
-const browser = await chromium.launch({ args: ["--ignore-gpu-blocklist", "--enable-webgl"] });
+const executablePath = process.env.V3D_CHROME ?? "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
+const browser = await chromium.launch({ executablePath, args: ["--ignore-gpu-blocklist", "--enable-webgl"] });
 let failed = false;
 for (const [width, height] of sizes) {
   const context = await browser.newContext({
@@ -34,8 +35,22 @@ for (const [width, height] of sizes) {
     deviceScaleFactor: width < 768 ? 2 : 1,
     hasTouch: width < 768,
     isMobile: width < 768,
+    reducedMotion: flags.reduced ? "reduce" : "no-preference",
   });
   if (!flags.noforce) await context.addInitScript(() => (window.__VALENTINO_3D__ = "force"));
+  // count WebGL draw calls (per rAF frame) for the perf notes
+  await context.addInitScript(() => {
+    const w = window;
+    w.__v3dCalls = 0;
+    const P = WebGL2RenderingContext.prototype;
+    for (const name of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
+      const orig = P[name];
+      P[name] = function (...args) {
+        w.__v3dCalls++;
+        return orig.apply(this, args);
+      };
+    }
+  });
   const page = await context.newPage();
   const logs = [];
   page.on("console", (m) => {
@@ -66,11 +81,12 @@ for (const [width, height] of sizes) {
     () =>
       new Promise((resolve) => {
         let n = 0;
+        window.__v3dCalls = 0;
         const start = performance.now();
         const tick = () => {
           n++;
           if (performance.now() - start < 3000) requestAnimationFrame(tick);
-          else resolve({ frames: n, ms: performance.now() - start });
+          else resolve({ frames: n, ms: performance.now() - start, calls: window.__v3dCalls });
         };
         requestAnimationFrame(tick);
       }),
@@ -80,10 +96,12 @@ for (const [width, height] of sizes) {
     const ext = c?.getExtension("WEBGL_debug_renderer_info");
     return ext ? c.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "n/a";
   });
+  const canvases = await page.evaluate(() => document.querySelectorAll("canvas").length);
+  if (flags.reduced) console.log(`   canvases in DOM: ${canvases}`);
   const file = `${outPrefix}-${width}x${height}.png`;
   await page.screenshot({ path: file });
   const frameMs = (fps.ms / fps.frames).toFixed(1);
-  console.log(`${width}x${height}: stage=${stage} ready=${readyMs}ms frame≈${frameMs}ms (${renderer}) → ${file}`);
+  console.log(`${width}x${height}: stage=${stage} ready=${readyMs}ms frame≈${frameMs}ms drawCalls/frame≈${(fps.calls / Math.max(fps.frames, 1)).toFixed(1)} (${renderer}) → ${file}`);
   logs.forEach((l) => console.log("   ", l.slice(0, 400)));
   if (stage !== "ready") failed = true;
   await context.close();

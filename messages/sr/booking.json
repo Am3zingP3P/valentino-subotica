@@ -1,1 +1,230 @@
-{}
+{
+  "meta": {
+    "title": "Zakazivanje termina",
+    "description": "Zakažite online u Valentinu u centru Subotice: izaberite uslugu, frizera i slobodan termin. Bez registracije.",
+    "manageTitle": "Vaš termin"
+  },
+  "page": {
+    "eyebrow": "Online zakazivanje",
+    "title": "Zakažite termin",
+    "intro": "Izaberite uslugu, frizera i vreme koje vam odgovara. Traje oko minut i nije vam potreban nalog."
+  },
+  "steps": {
+    "label": "Koraci zakazivanja",
+    "department": "Odeljenje",
+    "services": "Usluga",
+    "staff": "Frizer",
+    "datetime": "Termin",
+    "details": "Podaci",
+    "review": "Potvrda",
+    "stepOf": "Korak {current} od {total}",
+    "completed": "završeno",
+    "current": "trenutni korak"
+  },
+  "nav": {
+    "back": "Nazad",
+    "continue": "Dalje",
+    "edit": "Izmeni",
+    "startOver": "Počni ispočetka"
+  },
+  "department": {
+    "heading": "Koje odeljenje vam treba?",
+    "hint": "Muško i žensko odeljenje rade na istoj adresi, kao jedan tim – svako sa svojim stručnjacima.",
+    "choose": "Izaberi"
+  },
+  "services": {
+    "heading": "Izaberite uslugu",
+    "hint": "Usluge označene sa „može se kombinovati” možete zakazati zajedno, u jednom dolasku.",
+    "combinable": "Može se kombinovati",
+    "selected": "Izabrano",
+    "select": "Izaberi",
+    "remove": "Ukloni",
+    "consultation": "Prvo konsultacija",
+    "consultationHint": "Molimo vas da nas prvo pozovete radi kratkog dogovora.",
+    "call": "Pozovite {phone}",
+    "soloHint": "Zakazuje se zasebno",
+    "replaces": "Ako izaberete ovu uslugu, ona zamenjuje trenutni izbor.",
+    "none": "U ovom odeljenju trenutno nema usluga koje se mogu zakazati online. Molimo vas, pozovite nas.",
+    "selectedCount": "{count, plural, one {Izabrana # usluga} few {Izabrane # usluge} other {Izabrano # usluga}}",
+    "selectFirst": "Izaberite bar jednu uslugu."
+  },
+  "staff": {
+    "heading": "Kod koga želite?",
+    "hint": "Prikazani su samo frizeri koji rade sve izabrane usluge.",
+    "any": "Prvi slobodan frizer",
+    "anyHint": "Zakazaćemo vas kod onoga ko je slobodan u izabranom terminu.",
+    "sample": "Primer profila",
+    "none": "Nijedan frizer trenutno ne nudi ovu kombinaciju online. Promenite usluge ili nas pozovite."
+  },
+  "datetime": {
+    "heading": "Izaberite dan i vreme",
+    "hint": "Prikazani su samo zaista slobodni termini, po lokalnom vremenu u Subotici.",
+    "prevMonth": "Prethodni mesec",
+    "nextMonth": "Sledeći mesec",
+    "today": "Danas",
+    "dayAvailable": "{date}, ima slobodnih termina",
+    "dayUnavailable": "{date}, nema slobodnih termina",
+    "loading": "Učitavanje slobodnih termina…",
+    "error": "Nismo uspeli da učitamo slobodne termine. Pokušajte ponovo.",
+    "retry": "Pokušaj ponovo",
+    "noSlotsMonth": "Ovog meseca nema slobodnih termina. Pogledajte sledeći mesec.",
+    "pickDay": "Izaberite dan da biste videli slobodne termine.",
+    "slotsFor": "Slobodni termini: {date}",
+    "slotsCount": "{count, plural, one {# slobodan termin} few {# slobodna termina} other {# slobodnih termina}}",
+    "morning": "Pre podne",
+    "afternoon": "Po podne",
+    "evening": "Uveče",
+    "selected": "Izabrano: {date}, {time}",
+    "legendFree": "Ima slobodnih termina",
+    "legendNone": "Popunjeno ili zatvoreno"
+  },
+  "details": {
+    "heading": "Vaši podaci",
+    "hint": "Tražimo samo ono što nam je potrebno da vodimo vaš termin.",
+    "name": "Ime i prezime",
+    "phone": "Broj telefona",
+    "phoneHint": "Na primer 064 123 4567 ili +36 30 123 4567. Zovemo samo ako se nešto promeni.",
+    "email": "E-mail",
+    "emailHint": "Za potvrdu i podsetnik dan ranije.",
+    "optional": "nije obavezno",
+    "note": "Napomena za salon",
+    "noteHint": "Nešto što treba da znamo? Najviše 500 karaktera.",
+    "noteCount": "{count} / 500",
+    "marketing": "Želim povremeno da dobijam novosti i ponude od Valentina.",
+    "marketingHint": "Nije potrebno za zakazivanje. Možete se odjaviti u svakom trenutku.",
+    "legal": "Zakazivanjem prihvatate <terms>uslove zakazivanja</terms>. Vaše podatke obrađujemo u skladu sa <privacy>politikom privatnosti</privacy>.",
+    "honeypot": "Ostavite ovo polje prazno"
+  },
+  "errors": {
+    "required": "Molimo vas da popunite ovo polje.",
+    "invalid": "Proverite ovo polje.",
+    "invalid_phone": "Unesite ispravan broj telefona, na primer 064 123 4567.",
+    "invalid_email": "Unesite ispravnu e-mail adresu.",
+    "too_long": "Predugačko je.",
+    "too_short": "Unesite ime i prezime.",
+    "summary": "Ispravite označena polja.",
+    "slot_taken": "Nažalost, neko je upravo zakazao taj termin. Ovo su najbliži slobodni termini:",
+    "slot_taken_none": "Nažalost, neko je upravo zakazao taj termin. Izaberite drugi.",
+    "rate_limited": "Previše pokušaja za kratko vreme. Sačekajte malo ili nas pozovite na {phone}.",
+    "unavailable_selection": "Ovaj izbor više ne može da se zakaže online. Izaberite ponovo ili nas pozovite na {phone}.",
+    "rejected": "Nismo mogli da obradimo ovo zakazivanje. Pozovite nas na {phone}.",
+    "generic": "Došlo je do greške i termin nije sačuvan. Pokušajte ponovo ili nas pozovite na {phone}.",
+    "network": "Nema internet veze, pa zahtev nije poslat. Pokušajte ponovo."
+  },
+  "review": {
+    "heading": "Proverite i potvrdite",
+    "department": "Odeljenje",
+    "services": "Usluge",
+    "staff": "Frizer",
+    "when": "Termin",
+    "duration": "Trajanje",
+    "total": "Ukupno",
+    "contact": "Kontakt",
+    "note": "Napomena",
+    "policy": "Termin možete besplatno otkazati ili pomeriti online najkasnije {hours, plural, one {# sat} few {# sata} other {# sati}} pre početka. Posle toga nas, molimo vas, pozovite.",
+    "payment": "Plaćate u salonu — nema online plaćanja.",
+    "submit": "Potvrdi zakazivanje",
+    "submitting": "Čuvamo vaš termin…"
+  },
+  "summary": {
+    "title": "Vaš termin",
+    "empty": "Ovde će se pojaviti vaš izbor.",
+    "total": "Ukupno",
+    "duration": "Trajanje",
+    "priceOnSite": "Cena po dogovoru",
+    "toggle": "Prikaži pregled"
+  },
+  "success": {
+    "eyebrow": "Termin zakazan",
+    "title": "Vidimo se uskoro, {name}!",
+    "body": "Vaš termin je upisan u kalendar salona. Ne morate da zovete.",
+    "emailSent": "Detalje smo poslali i na {email}.",
+    "addToCalendar": "Dodaj u kalendar",
+    "manage": "Izmeni ili otkaži",
+    "manageHint": "Sačuvajte ovaj link — preko njega možete da izmenite ili otkažete termin:",
+    "copy": "Kopiraj link",
+    "copied": "Link je kopiran",
+    "directions": "Kako do nas",
+    "address": "Adresa",
+    "bookAnother": "Zakaži još jedan termin"
+  },
+  "notConnected": {
+    "title": "Online zakazivanje se upravo povezuje",
+    "body": "Online zakazivanje još povezujemo sa kalendarom salona, pa ovaj zahtev nije mogao da bude sačuvan. Pozovite nas i zakazaćemo vam baš ovaj termin.",
+    "call": "Pozovite {phone}",
+    "choice": "Vaš izbor"
+  },
+  "manage": {
+    "eyebrow": "Upravljanje terminom",
+    "title": "Vaš termin",
+    "notFoundTitle": "Termin nije pronađen",
+    "notFound": "Ovaj link nije ispravan ili je istekao. Ako vam treba pomoć, pozovite nas na {phone}.",
+    "notConnected": "Online upravljanje terminima još nije dostupno. Pozovite nas na {phone}.",
+    "status": {
+      "booked": "Zakazano",
+      "confirmed": "Potvrđeno",
+      "arrived": "Stigli ste",
+      "completed": "Završeno",
+      "cancelled": "Otkazano",
+      "no_show": "Propušteno"
+    },
+    "deadline": "Online izmena ili otkazivanje moguće je do {deadline}.",
+    "tooLate": "Manje od {hours, plural, one {# sata} few {# sata} other {# sati}} pre termina izmene online više nisu moguće. Pozovite nas na {phone}.",
+    "notReschedulable": "Ovaj termin ne može da se pomeri online. Pozovite nas na {phone}.",
+    "inactive": "Ovaj termin više ne može da se menja.",
+    "cancel": "Otkaži termin",
+    "cancelTitle": "Da li želite da otkažete termin?",
+    "cancelBody": "Termin će se osloboditi za druge klijente. Ovo ne može da se poništi.",
+    "cancelConfirm": "Da, otkaži",
+    "keep": "Zadrži termin",
+    "cancelling": "Otkazivanje…",
+    "cancelled": "Vaš termin je otkazan. Nadamo se da se vidimo neki drugi put.",
+    "reschedule": "Promeni dan ili vreme",
+    "rescheduleHeading": "Izaberite novi termin",
+    "rescheduleSameStaff": "Novi termin je kod istog frizera.",
+    "rescheduleConfirm": "Pomeri na {date}, {time}",
+    "rescheduling": "Pomeramo termin…",
+    "rescheduled": "Gotovo — vaš termin je pomeren.",
+    "closeReschedule": "Zadrži trenutni termin",
+    "bookAgain": "Zakaži novi termin",
+    "addToCalendar": "Dodaj u kalendar"
+  },
+  "email": {
+    "confirmation": {
+      "subject": "Vaš termin u Valentinu: {date}, {time}",
+      "heading": "Vaš termin je zakazan",
+      "intro": "Zdravo, {name}, hvala što ste zakazali u Valentinu. Detalji termina:"
+    },
+    "reschedule": {
+      "subject": "Novi termin: {date}, {time}",
+      "heading": "Vaš termin je pomeren",
+      "intro": "Zdravo, {name}, vaš termin je pomeren. Novi detalji:"
+    },
+    "cancellation": {
+      "subject": "Vaš termin {date} je otkazan",
+      "heading": "Vaš termin je otkazan",
+      "intro": "Zdravo, {name}, vaš termin je otkazan. Nadamo se da se vidimo neki drugi put."
+    },
+    "reminder": {
+      "subject": "Podsetnik: Valentino, {date} u {time}",
+      "heading": "Vidimo se uskoro",
+      "intro": "Zdravo, {name}, podsećamo vas na predstojeći termin:"
+    },
+    "labels": {
+      "when": "Termin",
+      "services": "Usluge",
+      "staff": "Frizer",
+      "total": "Ukupno",
+      "address": "Adresa",
+      "priceFrom": "od {price}",
+      "priceOnSite": "po dogovoru"
+    },
+    "manage": "Izmeni ili otkaži",
+    "manageHint": "Termin možete izmeniti ili otkazati online najkasnije {hours, plural, one {# sat} few {# sata} other {# sati}} pre početka.",
+    "directions": "Kako do nas",
+    "callUs": "Imate pitanje? Pozovite nas na {phone}.",
+    "bookAgain": "Zakaži ponovo",
+    "footer": "Ovaj e-mail ste dobili jer ste zakazali termin u Valentinu u Subotici.",
+    "icsTitle": "Valentino – {services}"
+  }
+}

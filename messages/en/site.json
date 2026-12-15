@@ -1,39 +1,5 @@
 {
   "meta": {
-    "siteName": "Valentino",
-    "titleTemplate": "%s · Valentino, Subotica",
-    "home": {
-      "title": "Valentino · Hair salon and barbershop in Subotica",
-      "description": "Men's barbering and a women's salon on Jakab and Komor Square in the centre of Subotica. Rated 4.9 on Google. Book online or call 024 554 992."
-    },
-    "men": {
-      "title": "Men's barbering",
-      "description": "Haircuts, fades and beard trims at Valentino on Jakab and Komor Square, Subotica. See chair times and prices and book the service you want."
-    },
-    "women": {
-      "title": "Women's salon",
-      "description": "Cuts and blow-dries, colour, care treatments and occasion styling at Valentino, Subotica. Prices, chair times and online booking."
-    },
-    "services": {
-      "title": "Services and prices",
-      "description": "The full Valentino menu for men and women: every service with its price and chair time, and a direct booking link."
-    },
-    "team": {
-      "title": "The team",
-      "description": "The barbers and stylists of Valentino, Subotica. Choose who you would like to book with."
-    },
-    "gallery": {
-      "title": "Gallery",
-      "description": "Real photos from Valentino in Subotica: the saffron front room, the arch, the green back room and the people in them."
-    },
-    "about": {
-      "title": "About Valentino",
-      "description": "A long-established hair salon and barbershop on Jakab and Komor Square in Subotica, with clients who have been coming for decades."
-    },
-    "contact": {
-      "title": "Contact and opening hours",
-      "description": "Trg Jakaba i Komora 2, 24000 Subotica. Phone 024 554 992. Open Monday to Friday 08–19, Saturday 08–14."
-    },
     "notFound": {
       "title": "Page not found",
       "description": "This page does not exist."
@@ -172,7 +138,8 @@
       "basis": "Based on {count} Google reviews, as of {date}.",
       "read": "Read the reviews on Google",
       "honest": "We only quote reviews here when their authors agree. Until then you can read every one of them on Google, unedited.",
-      "leaveSoon": "A direct link for leaving a review will be added here soon."
+      "leaveSoon": "A direct link for leaving a review will be added here soon.",
+      "leave": "Leave a review"
     },
     "location": {
       "label": "Find us",
@@ -214,7 +181,7 @@
     "men": {
       "title": "Men's barbering",
       "kicker": "In the yellow front room",
-      "lead": "Cuts, skin fades, clipper cuts and beard work at the black studded barber chairs. Each service below shows its chair time and price, and Book takes you straight to it.",
+      "lead": "Cuts, fades, clipper cuts and beard work at the black studded barber chairs. Each service below shows its chair time and price, and Book takes you straight to it.",
       "servicesTitle": "Cuts and beards.",
       "teamTitle": "The barbers.",
       "photosTitle": "Chairs, mirrors and a cassette radio.",

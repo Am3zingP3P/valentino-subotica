@@ -19,7 +19,8 @@
     line-height: 1.1;
     letter-spacing: 0.005em;
     text-decoration: none;
-    white-space: nowrap;
+    text-align: center;
+    text-wrap: balance;
     cursor: pointer;
     user-select: none;
     transition:
@@ -28,6 +29,10 @@
       box-shadow var(--dur-base) var(--ease-out),
       transform var(--dur-fast) var(--ease-out);
     -webkit-tap-highlight-color: transparent;
+  }
+  .btn-sm,
+  .chip {
+    white-space: nowrap;
   }
   .btn:active {
     transform: translateY(1px);
@@ -450,12 +455,11 @@
   .hours tr[data-today="true"] td {
     font-weight: 600;
   }
-  .hours tr[data-today="true"] th::after {
-    content: attr(data-today-label);
+  .today-tag {
     margin-left: 0.6em;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    padding: 0.1em 0.5em;
+    padding: 0.1em 0.55em;
     border-radius: 99px;
     box-shadow: inset 0 0 0 1px currentColor;
     vertical-align: 0.12em;

@@ -109,7 +109,7 @@
       },
       "storage": {
         "heading": "Hasonló technológiák",
-        "body": "A fent felsorolt sütiken kívül a weboldal nem tárol az eszközén olyan adatot, amellyel felismerné vagy követné Önt. Ha a foglalási űrlap ideiglenesen megjegyzi a választásait a böngészőlapon, azokat csak az adott foglalás befejezéséhez használja, és a lap bezárásakor törlődnek."
+        "body": "A fent felsorolt sütiken kívül a weboldal semmit sem tárol az eszközén, amellyel felismerné vagy követné Önt – nincs helyi tárolás és nincs követőpixel. Foglalás közben a választásait (részleg, szolgáltatás, fodrász, időpont) csak az oldal címe tartalmazza, hogy a Vissza gomb működjön; ezek nem tárolódnak az eszközén."
       },
       "control": {
         "heading": "Hogyan kezelheti a sütiket?",
@@ -145,7 +145,7 @@
   "terms": {
     "title": "Foglalási feltételek",
     "lede": "Közérthetően arról, hogyan működik az online időpontfoglalás a Valentinóban. A foglalás véglegesítésével Ön elfogadja ezeket a feltételeket.",
-    "sampleNotice": "Előnézet: a weboldalon látható szolgáltatások, árak és a csapat egyelőre mintaadatok, a szalon még nem erősítette meg őket. Mielőtt ezekre alapozna, kérjük, egyeztessen a szalonnal a {phone} számon.",
+    "sampleNotice": "A weboldalon látható szolgáltatások, árak és a csapat egyelőre mintaadatok, a szalon még nem erősítette meg őket. Mielőtt ezekre alapozna, kérjük, egyeztessen a szalonnal a {phone} számon.",
     "sections": {
       "scope": {
         "heading": "Kik vagyunk, és mire vonatkoznak a feltételek?",
