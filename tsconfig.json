@@ -36,7 +36,9 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     ".next-scaffold/types/**/*.ts",
-    ".next-scaffold/dev/types/**/*.ts"
+    ".next-scaffold/dev/types/**/*.ts",
+    ".next-3d/types/**/*.ts",
+    ".next-3d/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

@@ -1,1 +1,315 @@
-{}
+{
+  "meta": {
+    "siteName": "Valentino",
+    "titleTemplate": "%s · Valentino, Subotica",
+    "home": {
+      "title": "Valentino · Hair salon and barbershop in Subotica",
+      "description": "Men's barbering and a women's salon on Jakab and Komor Square in the centre of Subotica. Rated 4.9 on Google. Book online or call 024 554 992."
+    },
+    "men": {
+      "title": "Men's barbering",
+      "description": "Haircuts, fades and beard trims at Valentino on Jakab and Komor Square, Subotica. See chair times and prices and book the service you want."
+    },
+    "women": {
+      "title": "Women's salon",
+      "description": "Cuts and blow-dries, colour, care treatments and occasion styling at Valentino, Subotica. Prices, chair times and online booking."
+    },
+    "services": {
+      "title": "Services and prices",
+      "description": "The full Valentino menu for men and women: every service with its price and chair time, and a direct booking link."
+    },
+    "team": {
+      "title": "The team",
+      "description": "The barbers and stylists of Valentino, Subotica. Choose who you would like to book with."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Real photos from Valentino in Subotica: the saffron front room, the arch, the green back room and the people in them."
+    },
+    "about": {
+      "title": "About Valentino",
+      "description": "A long-established hair salon and barbershop on Jakab and Komor Square in Subotica, with clients who have been coming for decades."
+    },
+    "contact": {
+      "title": "Contact and opening hours",
+      "description": "Trg Jakaba i Komora 2, 24000 Subotica. Phone 024 554 992. Open Monday to Friday 08–19, Saturday 08–14."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page does not exist."
+    }
+  },
+  "a11y": {
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "legalNav": "Legal information",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeLink": "Valentino, home page",
+    "opensNewTab": "(opens in a new tab)",
+    "breadcrumb": "You are here"
+  },
+  "price": {
+    "from": "from {price}"
+  },
+  "status": {
+    "openUntil": "Open now, until {time}",
+    "closedOpensToday": "Closed now, opens today at {time}",
+    "closedOpensOn": "Closed now, opens {day} at {time}",
+    "nextDay": {
+      "1": "on Monday",
+      "2": "on Tuesday",
+      "3": "on Wednesday",
+      "4": "on Thursday",
+      "5": "on Friday",
+      "6": "on Saturday",
+      "7": "on Sunday"
+    }
+  },
+  "contactInfo": {
+    "addressTitle": "Address",
+    "phoneTitle": "Phone",
+    "hoursTitle": "Opening hours",
+    "squareName": "Jakab and Komor Square",
+    "cityCentre": "City centre",
+    "callNumber": "Call {phone}",
+    "today": "today",
+    "timeRange": "{open}–{close}"
+  },
+  "map": {
+    "illustrationLabel": "Illustrated map, not to scale: Valentino at number 2 on Jakab and Komor Square, next to a small park with a fountain.",
+    "pin": "Valentino",
+    "park": "park",
+    "square": "Jakab and Komor Square",
+    "show": "Show interactive map",
+    "notice": "Loads Google Maps, which may set its own cookies.",
+    "iframeTitle": "Google Maps: Valentino, Trg Jakaba i Komora 2, Subotica",
+    "openInMaps": "Open in Google Maps"
+  },
+  "header": {
+    "book": "Book"
+  },
+  "menuPanel": {
+    "title": "Menu",
+    "language": "Language",
+    "visit": "Visit us"
+  },
+  "footer": {
+    "lead": "Hair salon and barbershop on Jakab and Komor Square, Subotica.",
+    "explore": "Explore",
+    "visit": "Visit",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "terms": "Booking terms",
+    "sampleNote": "This is a preview. Services, prices and team profiles are samples until the salon confirms them. Photos: the salon's own; people shown have not been named.",
+    "rights": "© {year} Valentino, Subotica",
+    "directions": "Get directions"
+  },
+  "stickyBar": {
+    "label": "Quick actions",
+    "book": "Book",
+    "call": "Call"
+  },
+  "home": {
+    "hero": {
+      "location": "Trg Jakaba i Komora 2, Subotica",
+      "titleA": "The salon",
+      "titleB": "on the square.",
+      "lead": "Men's barbering and a women's salon in two rooms joined by an arch, in the centre of Subotica. Some of our regulars have been coming for decades.",
+      "rating": "{value} on Google",
+      "ratingCount": "{count} reviews, as of {date}",
+      "ratingLink": "Read the reviews on Google"
+    },
+    "departments": {
+      "label": "Two departments",
+      "title": "One salon, two departments.",
+      "intro": "Pick a side of the arch. Both share one name, one address and the same care.",
+      "men": {
+        "body": "Cuts, fades and beard work at the black studded barber chairs.",
+        "cta": "Men's barbering"
+      },
+      "women": {
+        "body": "Cuts, colour and styling, with the hood dryer waiting in the green room.",
+        "cta": "Women's salon"
+      }
+    },
+    "intro": {
+      "label": "The salon",
+      "title": "A salon people keep coming back to.",
+      "body1": "Valentino is at number 2 on Jakab and Komor Square, in the centre of Subotica. The front room is painted saffron yellow; through a vaulted arch with a dark wooden beam you reach a green room at the back.",
+      "body2": "Google reviewers give the salon 4.9 out of 5, and among them are clients who have been coming here for decades. That is the only introduction we really need.",
+      "more": "More about the salon",
+      "objects": {
+        "clock": "The wall clock in the front room",
+        "radio": "A cassette radio on the shelf",
+        "chair": "Black studded barber chairs",
+        "mirror": "Gilded mirrors with etched glass"
+      }
+    },
+    "menu": {
+      "label": "From the menu",
+      "title": "A few services from each side.",
+      "intro": "Chair time and price for each one. The full menu lists everything, including the services that start with a consultation.",
+      "all": "See the full menu"
+    },
+    "people": {
+      "label": "The people",
+      "title": "The faces behind the chairs.",
+      "body": "An ordinary day at Valentino: coffee cups, thumbs up, a lot of laughing. Proper introductions, with names and what each person does best, will appear here once the team has approved them.",
+      "cta": "Meet the team"
+    },
+    "gallery": {
+      "label": "Gallery",
+      "title": "Inside the salon.",
+      "body": "The rooms, the details and the people in them. Photos of finished cuts and colour will follow.",
+      "cta": "Open the gallery"
+    },
+    "reviews": {
+      "label": "Reviews",
+      "title": "What clients say on Google.",
+      "outOf": "out of 5",
+      "basis": "Based on {count} Google reviews, as of {date}.",
+      "read": "Read the reviews on Google",
+      "honest": "We only quote reviews here when their authors agree. Until then you can read every one of them on Google, unedited.",
+      "leaveSoon": "A direct link for leaving a review will be added here soon."
+    },
+    "location": {
+      "label": "Find us",
+      "title": "On the square, in the centre of town."
+    },
+    "cta": {
+      "title": "See you on the square.",
+      "body": "Book online in a few steps, or call the salon on {phone}."
+    }
+  },
+  "dept": {
+    "common": {
+      "servicesLabel": "Services and prices",
+      "teamLabel": "Who to book",
+      "photosLabel": "In the salon",
+      "faqLabel": "Good to know",
+      "book": "Book",
+      "bookAria": "Book: {service}",
+      "consultation": "Consultation first",
+      "consultationNote": "Not bookable online. Call {phone} to arrange a consultation.",
+      "callToArrange": "Call to arrange",
+      "combinable": "Can be combined",
+      "teamNote": "These profiles are samples until the team approves their introductions. When booking you can also choose “first available”.",
+      "bookWith": "Book with {name}",
+      "portraitSoon": "Portrait after the photo shoot",
+      "allServices": "Full menu for both departments",
+      "otherDept": "Looking for the other side of the arch?",
+      "faqPriceQ": "What changes the price?",
+      "faqPriceA": "The prices on this page are samples until the salon confirms its price list. Where a price says “from”, the final amount depends on your hair and the work involved. If you are unsure, call {phone} before booking.",
+      "faqTimeQ": "How long will it take?",
+      "faqTimeA": "Every service shows its approximate chair time. If you book more than one service, online booking adds the times together so your slot is long enough.",
+      "faqCancelQ": "Can I cancel or move my appointment?",
+      "faqCancelA": "Yes. Your booking confirmation includes a link to cancel or move the appointment, and the cancellation window is shown before you confirm. You can also call the salon.",
+      "faqStylistQ": "Can I choose who does my hair?",
+      "faqStylistA": "Yes. When booking you can pick a specific person or “first available”. Only people who offer every service you selected are shown.",
+      "faqConsultQ": "Why do some services start with a consultation?",
+      "faqConsultA": "Work like colour correction depends on your hair's history, so the salon wants to see it first. These services cannot be booked online: call {phone} and the salon will arrange a time with you."
+    },
+    "men": {
+      "title": "Men's barbering",
+      "kicker": "In the yellow front room",
+      "lead": "Cuts, skin fades, clipper cuts and beard work at the black studded barber chairs. Each service below shows its chair time and price, and Book takes you straight to it.",
+      "servicesTitle": "Cuts and beards.",
+      "teamTitle": "The barbers.",
+      "photosTitle": "Chairs, mirrors and a cassette radio.",
+      "faqTitle": "Before you book."
+    },
+    "women": {
+      "title": "Women's salon",
+      "kicker": "Through the arch, in the green room",
+      "lead": "Cuts and blow-dries, colour, care treatments and occasion styling. Prices marked “from” depend on your hair; colour correction starts with a consultation.",
+      "servicesTitle": "Cut, colour, styling.",
+      "teamTitle": "The stylists.",
+      "photosTitle": "The green room and the hood dryer.",
+      "faqTitle": "Before you book."
+    }
+  },
+  "servicesPage": {
+    "title": "Services and prices",
+    "lead": "Everything both departments offer, with chair time and price. Choose a department, then jump to a category.",
+    "tabsLabel": "Department",
+    "categoriesLabel": "Categories",
+    "count": "{count, plural, one {# service} other {# services}}"
+  },
+  "teamPage": {
+    "title": "The team",
+    "lead": "Who to book for what. The profiles below are samples: names, portraits and specialities will appear once each person has approved their introduction.",
+    "services": "Services",
+    "groupPhotoCaption": "An ordinary day at Valentino. Names are added only with each person's consent."
+  },
+  "galleryPage": {
+    "title": "Gallery",
+    "lead": "Real photos from Valentino: the rooms, the details and the people in them. Photos of finished work will be added after the salon's photo shoot.",
+    "filterLabel": "Show photos",
+    "filters": {
+      "all": "All",
+      "salon": "The salon",
+      "people": "People"
+    },
+    "open": "Enlarge photo: {alt}",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{index} of {total}",
+    "dialogLabel": "Photo viewer",
+    "swipeHint": "Swipe or use the arrow keys to browse."
+  },
+  "aboutPage": {
+    "title": "About Valentino",
+    "statement": "On the square, under the arch.",
+    "placeLabel": "The square",
+    "placeTitle": "Number 2, Jakab and Komor Square.",
+    "placeBody1": "Valentino is in the centre of Subotica, on a square that bears the names of the architects Dezső Jakab and Marcell Komor. They designed the synagogue that stands on the same square, completed in 1902 and restored and reopened in 2018, as well as Subotica's City Hall.",
+    "placeBody2": "The square also has the dairy market and a small park with a fountain, so a haircut here easily turns into a morning in town.",
+    "roomsLabel": "The rooms",
+    "roomsTitle": "Saffron in front, green behind the arch.",
+    "roomsBody": "The front room is painted a deep saffron yellow, with gilded mirrors, tulip-glass wall lamps and black studded barber chairs. A vaulted arch crossed by a dark wooden beam leads to the green room at the back, where the hood dryer stands.",
+    "regularsLabel": "The regulars",
+    "regularsTitle": "Decades of the same faces in the chairs.",
+    "regularsBody": "The best evidence for a salon is the people who keep coming back. Valentino holds a 4.9 rating from 57 Google reviews, and among the reviewers are clients who have been coming for decades.",
+    "atmosphereLabel": "The atmosphere",
+    "atmosphereTitle": "Coffee cups and thumbs up.",
+    "atmosphereBody": "The photos tell it better than we can: a selfie in the middle of a haircut, a toast with coffee mugs, a cassette radio from another era on the shelf. A family atmosphere, in the middle of town.",
+    "radioCaption": "The cassette radio on the shelf, a piece of the room from another era."
+  },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Call, drop by or book online. The salon is on Jakab and Komor Square in the centre of Subotica.",
+    "bookTitle": "Book an appointment",
+    "bookBody": "Online booking takes a few steps: department, service, who you would like, then a time.",
+    "callTitle": "Prefer to talk?",
+    "callBody": "Call the salon during opening hours."
+  },
+  "notFound": {
+    "label": "404",
+    "title": "This page isn't here.",
+    "body": "The address may have changed while the new website is being built. Try the menu, or start again from the home page.",
+    "home": "Back to the home page"
+  },
+  "images": {
+    "people-under-arch": "Four people from the salon laughing with coffee cups in the saffron front room, the arched doorway to the green back room behind them",
+    "people-under-arch-wide": "Four people from the salon laughing with coffee cups in the saffron front room",
+    "people-thumbs-up": "Three people giving a thumbs up with coffee mugs in the yellow front room, the green room with a hood dryer behind them",
+    "people-selfie": "A barber holding scissors and a comb above a smiling client in a blue cape, taken as a selfie",
+    "barber-in-the-room": "A barber standing by a black studded barber chair in the yellow front room, with a cassette radio on the shelf and a gilded mirror behind him",
+    "regular-by-the-mirrors": "A client standing in the salon in front of gilded mirrors and wooden cabinets",
+    "hood-dryer": "A vintage hood dryer in the green back room",
+    "arch-and-beam": "The vaulted arch between the saffron front room and the green back room, crossed by a dark wooden beam",
+    "arch-and-beam-tall": "The vaulted arch into the green back room, crossed by a dark wooden beam",
+    "yellow-wall-arch": "The edge of the arch and the wooden beam above the yellow wall of the front room",
+    "gilded-mirror": "A gilded mirror with etched glass, with a hair dryer and clippers hanging beside it on the yellow wall",
+    "mirror-and-sconce": "A gilded mirror, a tulip-glass wall lamp and a hair dryer on the yellow wall",
+    "boombox-shelf": "A silver cassette radio on a wooden shelf above coffee mugs",
+    "studded-chair": "The back of a black barber chair edged with brass studs",
+    "sink-and-tiles": "A barber's sink with striped tiles, spray bottles and brushes",
+    "wall-clock": "A round wall clock with Roman numerals on the saffron wall",
+    "waiting-chairs": "Wooden waiting chairs with floral upholstery",
+    "green-room": "The lime-green back room lit by a wall lamp"
+  }
+}

@@ -1,1 +1,64 @@
-{}
+{
+  "siteName": "Valentino",
+  "titleTemplate": "{title} · Valentino Szabadka",
+  "ogImage": {
+    "alt": "Valentino – fodrászat és borbély Szabadkán, a Jakab és Komor téren",
+    "eyebrow": "Szabadka · Trg Jakaba i Komora 2",
+    "tagline": "Fodrászat és borbély a Jakab és Komor téren",
+    "departments": "Férfi fodrászat · Női fodrászat"
+  },
+  "pages": {
+    "home": {
+      "title": "Valentino fodrászat Szabadka – férfi és női fodrász",
+      "description": "Régóta működő fodrászat Szabadka központjában, a Jakab és Komor téren: férfi fodrászat és női szalon egy helyen. Foglaljon időpontot online, néhány kattintással."
+    },
+    "men": {
+      "title": "Férfi fodrász és borbély",
+      "description": "Férfi hajvágás és szakállápolás Szabadka belvárosában, a Jakab és Komor téren. Nézze meg a szolgáltatásokat, és foglaljon időpontot online a borbélyhoz."
+    },
+    "women": {
+      "title": "Női fodrászat",
+      "description": "A Valentino női szalonja Szabadka központjában, a Jakab és Komor téren. Nézze meg a szolgáltatásokat, válasszon fodrászt, és foglaljon időpontot online."
+    },
+    "services": {
+      "title": "Szolgáltatások és árak",
+      "description": "A Valentino férfi és női szolgáltatásai egy helyen, időtartammal és irányárakkal. Válassza ki, amire szüksége van, és foglaljon online."
+    },
+    "team": {
+      "title": "Csapatunk",
+      "description": "Ismerje meg a Valentino fodrászait és borbélyait, és foglaljon ahhoz, akit szeretne – vagy ahhoz, aki elsőként szabad."
+    },
+    "gallery": {
+      "title": "Galéria",
+      "description": "Pillantson be a Valentinóba: sáfránysárga falak, boltíves átjáró és aranyozott keretes tükrök, Szabadka szívében."
+    },
+    "about": {
+      "title": "Rólunk",
+      "description": "Régóta működő fodrászat Szabadka szívében, a Jakab és Komor téren. Ismerje meg a szalont, ahová van, aki már évtizedek óta visszajár."
+    },
+    "contact": {
+      "title": "Kapcsolat és nyitvatartás",
+      "description": "Címünk: {address}. Hívjon minket a {phone} számon, nézze meg a nyitvatartást és az útvonalat, vagy foglaljon időpontot online."
+    },
+    "book": {
+      "title": "Online időpontfoglalás",
+      "description": "Foglaljon időpontot a Valentinóba néhány lépésben: válasszon szolgáltatást, fodrászt és szabad időpontot. Regisztráció nélkül."
+    },
+    "bookManage": {
+      "title": "Foglalás kezelése",
+      "description": "Foglalása részletei, lemondás vagy időpontmódosítás."
+    },
+    "privacy": {
+      "title": "Adatvédelmi tájékoztató",
+      "description": "Milyen személyes adatokat kezel a Valentino az online foglaláskor, miért, mennyi ideig, és milyen jogai vannak."
+    },
+    "cookies": {
+      "title": "Tájékoztató a sütikről",
+      "description": "A Valentino weboldala csak a működéshez feltétlenül szükséges sütiket használja – nincs analitika, nincs reklám. Itt leírjuk, melyek ezek."
+    },
+    "terms": {
+      "title": "Foglalási feltételek",
+      "description": "Hogyan működik az online foglalás, meddig mondható le ingyen egy időpont, és mit érdemes tudni az árakról."
+    }
+  }
+}

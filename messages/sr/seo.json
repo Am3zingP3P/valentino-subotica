@@ -1,1 +1,64 @@
-{}
+{
+  "siteName": "Valentino",
+  "titleTemplate": "{title} · Valentino Subotica",
+  "ogImage": {
+    "alt": "Valentino – frizerski salon i berbernica u Subotici, na Trgu Jakaba i Komora",
+    "eyebrow": "Subotica · Trg Jakaba i Komora 2",
+    "tagline": "Frizerski salon i berbernica na Trgu Jakaba i Komora",
+    "departments": "Muški frizer · Ženski salon"
+  },
+  "pages": {
+    "home": {
+      "title": "Valentino frizerski salon Subotica – muški i ženski frizer",
+      "description": "Frizerski salon sa dugom tradicijom u centru Subotice, na Trgu Jakaba i Komora: muški frizer i ženski salon na jednom mestu. Zakažite termin online, za par klikova."
+    },
+    "men": {
+      "title": "Muški frizer i berber",
+      "description": "Muško šišanje i sređivanje brade u centru Subotice, na Trgu Jakaba i Komora. Pogledajte usluge i zakažite termin kod berbera online."
+    },
+    "women": {
+      "title": "Ženski frizerski salon",
+      "description": "Ženski salon Valentino u centru Subotice, na Trgu Jakaba i Komora. Pogledajte usluge, izaberite frizera i zakažite termin online."
+    },
+    "services": {
+      "title": "Usluge i cene",
+      "description": "Sve usluge muškog i ženskog salona Valentino na jednom mestu, sa trajanjem i okvirnim cenama. Izaberite šta vam treba i zakažite online."
+    },
+    "team": {
+      "title": "Naš tim",
+      "description": "Upoznajte frizere i berbere salona Valentino i zakažite kod onoga koga želite – ili kod prvog slobodnog."
+    },
+    "gallery": {
+      "title": "Galerija",
+      "description": "Zavirite u salon Valentino: zidovi boje šafrana, zasvođeni prolaz i ogledala u pozlaćenim ramovima, u samom centru Subotice."
+    },
+    "about": {
+      "title": "O nama",
+      "description": "Frizerski salon sa dugom tradicijom u srcu Subotice, na Trgu Jakaba i Komora. Upoznajte salon u koji neki gosti dolaze već decenijama."
+    },
+    "contact": {
+      "title": "Kontakt i radno vreme",
+      "description": "Adresa: {address}. Pozovite nas na {phone}, pogledajte radno vreme i kako da stignete ili zakažite termin online."
+    },
+    "book": {
+      "title": "Online zakazivanje",
+      "description": "Zakažite termin u salonu Valentino u nekoliko koraka: izaberite uslugu, frizera i slobodan termin. Bez registracije."
+    },
+    "bookManage": {
+      "title": "Upravljanje rezervacijom",
+      "description": "Detalji vašeg termina, otkazivanje ili promena termina."
+    },
+    "privacy": {
+      "title": "Politika privatnosti",
+      "description": "Koje lične podatke salon Valentino obrađuje pri online zakazivanju, zašto, koliko dugo ih čuva i koja su vaša prava."
+    },
+    "cookies": {
+      "title": "Obaveštenje o kolačićima",
+      "description": "Sajt salona Valentino koristi samo kolačiće neophodne za rad – bez analitike i reklama. Ovde objašnjavamo koji su to."
+    },
+    "terms": {
+      "title": "Uslovi zakazivanja",
+      "description": "Kako funkcioniše online zakazivanje, do kada možete besplatno da otkažete termin i šta treba da znate o cenama."
+    }
+  }
+}

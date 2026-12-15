@@ -1,1 +1,232 @@
-{}
+{
+  "meta": {
+    "title": "Book an appointment",
+    "description": "Book online at Valentino in central Subotica: choose a service, your stylist and a free time. No account needed.",
+    "manageTitle": "Your booking"
+  },
+  "page": {
+    "eyebrow": "Online booking",
+    "title": "Book your visit",
+    "intro": "Choose a service, a stylist and a time that suits you. It takes about a minute and you don't need an account."
+  },
+  "steps": {
+    "label": "Booking progress",
+    "department": "Department",
+    "services": "Service",
+    "staff": "Stylist",
+    "datetime": "Date & time",
+    "details": "Your details",
+    "review": "Confirm",
+    "stepOf": "Step {current} of {total}",
+    "completed": "completed",
+    "current": "current step"
+  },
+  "nav": {
+    "back": "Back",
+    "continue": "Continue",
+    "edit": "Edit",
+    "startOver": "Start over"
+  },
+  "department": {
+    "heading": "Which department?",
+    "hint": "Men's barbering and the women's salon share the same address and team spirit, each with its own specialists.",
+    "choose": "Choose"
+  },
+  "services": {
+    "heading": "Choose a service",
+    "hint": "Services marked “can be combined” can be booked together in one visit.",
+    "combinable": "Can be combined",
+    "selected": "Selected",
+    "select": "Select",
+    "remove": "Remove",
+    "consultation": "Consultation first",
+    "consultationHint": "Please call us first for a short consultation.",
+    "call": "Call {phone}",
+    "soloHint": "Booked on its own",
+    "replaces": "Choosing this replaces your current selection.",
+    "none": "No services can be booked online in this department at the moment. Please call us.",
+    "selectedCount": "{count, plural, one {# service selected} other {# services selected}}",
+    "selectFirst": "Please choose at least one service."
+  },
+  "staff": {
+    "heading": "Who would you like?",
+    "hint": "Only stylists who offer every service you chose are shown.",
+    "any": "First available",
+    "anyHint": "We'll book whoever is free at your chosen time.",
+    "sample": "Sample profile",
+    "none": "No stylist offers this combination online right now. Please change your services or call us."
+  },
+  "datetime": {
+    "heading": "Pick a date and time",
+    "hint": "Only genuinely free times are shown. Times are in Subotica local time.",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "dayAvailable": "{date}, free times available",
+    "dayUnavailable": "{date}, no free times",
+    "loading": "Loading free times…",
+    "error": "We couldn't load the free times. Please try again.",
+    "retry": "Try again",
+    "noSlotsMonth": "No free times this month. Please look at the next month.",
+    "pickDay": "Choose a day to see the free times.",
+    "slotsFor": "Free times on {date}",
+    "slotsCount": "{count, plural, one {# free time} other {# free times}}",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "selected": "Selected: {date}, {time}",
+    "legendFree": "Free times",
+    "legendNone": "Fully booked or closed"
+  },
+  "details": {
+    "heading": "Your details",
+    "hint": "We only ask for what we need to manage your appointment.",
+    "name": "Full name",
+    "phone": "Phone number",
+    "phoneHint": "For example 064 123 4567 or +36 30 123 4567. We'll only call if something changes.",
+    "email": "E-mail",
+    "emailHint": "For your confirmation and a reminder the day before.",
+    "optional": "optional",
+    "note": "Note for the salon",
+    "noteHint": "Anything we should know? Up to 500 characters.",
+    "noteCount": "{count} / 500",
+    "marketing": "I'd like to receive occasional news and offers from Valentino.",
+    "marketingHint": "Not required for booking. You can unsubscribe at any time.",
+    "legal": "By booking you accept the {terms}. We handle your data as described in the {privacy}.",
+    "terms": "booking terms",
+    "privacy": "privacy notice",
+    "honeypot": "Leave this field empty"
+  },
+  "errors": {
+    "required": "Please fill in this field.",
+    "invalid": "Please check this field.",
+    "invalid_phone": "Please enter a valid phone number, e.g. 064 123 4567.",
+    "invalid_email": "Please enter a valid e-mail address.",
+    "too_long": "This is too long.",
+    "too_short": "Please enter your full name.",
+    "summary": "Please correct the highlighted fields.",
+    "slot_taken": "Sorry, someone has just booked that time. Here are the nearest free times:",
+    "slot_taken_none": "Sorry, someone has just booked that time. Please choose another time.",
+    "rate_limited": "Too many attempts in a short time. Please wait a little or call us on {phone}.",
+    "unavailable_selection": "This selection can no longer be booked online. Please choose again or call us on {phone}.",
+    "rejected": "We couldn't process this booking. Please call us on {phone}.",
+    "generic": "Something went wrong and your booking was not saved. Please try again or call us on {phone}.",
+    "network": "There is no connection, so your booking was not sent. Please try again."
+  },
+  "review": {
+    "heading": "Check and confirm",
+    "department": "Department",
+    "services": "Services",
+    "staff": "Stylist",
+    "when": "Date & time",
+    "duration": "Duration",
+    "total": "Total",
+    "contact": "Contact",
+    "note": "Note",
+    "policy": "You can cancel or reschedule online free of charge until {hours} hours before your appointment. After that, please call us.",
+    "payment": "You pay at the salon — no online payment.",
+    "submit": "Confirm booking",
+    "submitting": "Saving your booking…"
+  },
+  "summary": {
+    "title": "Your appointment",
+    "empty": "Your choices will appear here.",
+    "total": "Total",
+    "duration": "Duration",
+    "priceOnSite": "Price on consultation",
+    "toggle": "Show summary"
+  },
+  "success": {
+    "eyebrow": "Booking confirmed",
+    "title": "See you soon, {name}!",
+    "body": "Your appointment is saved in the salon's calendar. You don't need to call.",
+    "emailSent": "We've also sent the details to {email}.",
+    "addToCalendar": "Add to calendar",
+    "manage": "Change or cancel",
+    "manageHint": "Keep this link — you can use it to change or cancel your appointment:",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "directions": "Get directions",
+    "address": "Address",
+    "bookAnother": "Book another appointment"
+  },
+  "notConnected": {
+    "title": "Online booking is being connected",
+    "body": "We're still connecting the online booking to the salon's calendar, so this request could not be saved. Please call us and we'll book this time for you.",
+    "call": "Call {phone}",
+    "choice": "Your selection"
+  },
+  "manage": {
+    "eyebrow": "Manage booking",
+    "title": "Your appointment",
+    "notFoundTitle": "Booking not found",
+    "notFound": "This link is invalid or has expired. If you need help, call us on {phone}.",
+    "notConnected": "Online booking management isn't available yet. Please call us on {phone}.",
+    "status": {
+      "booked": "Booked",
+      "confirmed": "Confirmed",
+      "arrived": "Checked in",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "Missed"
+    },
+    "deadline": "You can change or cancel online until {deadline}.",
+    "tooLate": "Online changes are no longer possible less than {hours} hours before the appointment. Please call us on {phone}.",
+    "notReschedulable": "This appointment can't be moved online. Please call us on {phone}.",
+    "inactive": "This appointment can no longer be changed.",
+    "cancel": "Cancel appointment",
+    "cancelTitle": "Cancel this appointment?",
+    "cancelBody": "The time will be released for other clients. This can't be undone.",
+    "cancelConfirm": "Yes, cancel it",
+    "keep": "Keep my appointment",
+    "cancelling": "Cancelling…",
+    "cancelled": "Your appointment has been cancelled. We hope to see you another time.",
+    "reschedule": "Change date or time",
+    "rescheduleHeading": "Choose a new time",
+    "rescheduleSameStaff": "The new time is with the same stylist.",
+    "rescheduleConfirm": "Move to {date}, {time}",
+    "rescheduling": "Moving your appointment…",
+    "rescheduled": "Done — your appointment has been moved.",
+    "closeReschedule": "Keep the current time",
+    "bookAgain": "Book a new appointment",
+    "addToCalendar": "Add to calendar"
+  },
+  "email": {
+    "confirmation": {
+      "subject": "Your Valentino appointment: {date}, {time}",
+      "heading": "Your appointment is booked",
+      "intro": "Hello {name}, thank you for booking with Valentino. Here are the details:"
+    },
+    "reschedule": {
+      "subject": "New time for your appointment: {date}, {time}",
+      "heading": "Your appointment has a new time",
+      "intro": "Hello {name}, your appointment has been moved. Here are the new details:"
+    },
+    "cancellation": {
+      "subject": "Your appointment on {date} has been cancelled",
+      "heading": "Your appointment has been cancelled",
+      "intro": "Hello {name}, your appointment has been cancelled. We hope to see you another time."
+    },
+    "reminder": {
+      "subject": "Reminder: your Valentino appointment, {date} at {time}",
+      "heading": "See you soon",
+      "intro": "Hello {name}, here's a friendly reminder of your appointment:"
+    },
+    "labels": {
+      "when": "When",
+      "services": "Services",
+      "staff": "Stylist",
+      "total": "Total",
+      "address": "Address",
+      "priceFrom": "from {price}",
+      "priceOnSite": "on consultation"
+    },
+    "manage": "Change or cancel",
+    "manageHint": "You can change or cancel online until {hours} hours before the appointment.",
+    "directions": "Directions",
+    "callUs": "Questions? Call us on {phone}.",
+    "bookAgain": "Book again",
+    "footer": "You're receiving this e-mail because you booked an appointment at Valentino in Subotica.",
+    "icsTitle": "Valentino – {services}"
+  }
+}

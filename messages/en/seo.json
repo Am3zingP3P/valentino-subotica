@@ -1,1 +1,64 @@
-{}
+{
+  "siteName": "Valentino",
+  "titleTemplate": "{title} · Valentino Subotica",
+  "ogImage": {
+    "alt": "Valentino – hair salon and barber in Subotica, on Jakab and Komor Square",
+    "eyebrow": "Subotica · Trg Jakaba i Komora 2",
+    "tagline": "Hair salon and barber on Jakab and Komor Square",
+    "departments": "Men's barbering · Women's salon"
+  },
+  "pages": {
+    "home": {
+      "title": "Valentino – hair salon and barber in Subotica",
+      "description": "A long-established hair salon in central Subotica, on Jakab and Komor Square: men's barbering and a women's salon under one roof. Book online in a few taps."
+    },
+    "men": {
+      "title": "Men's barber",
+      "description": "Men's haircuts and beard care in central Subotica, on Jakab and Komor Square. See the services and book your barber online."
+    },
+    "women": {
+      "title": "Women's hair salon",
+      "description": "Valentino's women's salon in central Subotica, on Jakab and Komor Square. Browse the services, choose your stylist and book online."
+    },
+    "services": {
+      "title": "Services and prices",
+      "description": "All of Valentino's men's and women's services in one place, with durations and guide prices. Pick what you need and book online."
+    },
+    "team": {
+      "title": "Our team",
+      "description": "Meet Valentino's stylists and barbers, then book with the person you prefer – or with whoever is free first."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Step inside Valentino: saffron walls, a vaulted archway and gilt-framed mirrors, right in the heart of Subotica."
+    },
+    "about": {
+      "title": "About us",
+      "description": "A long-established salon in the heart of Subotica, on Jakab and Komor Square – the kind of place some clients have been coming back to for decades."
+    },
+    "contact": {
+      "title": "Contact and opening hours",
+      "description": "Find us at {address}. Call {phone}, check our opening hours and directions, or book an appointment online."
+    },
+    "book": {
+      "title": "Book online",
+      "description": "Book an appointment at Valentino in a few steps: choose a service, a stylist and a free time. No account needed."
+    },
+    "bookManage": {
+      "title": "Manage your booking",
+      "description": "Your appointment details, cancellation or rescheduling."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "What personal data Valentino processes when you book online, why, for how long, and what your rights are."
+    },
+    "cookies": {
+      "title": "Cookie notice",
+      "description": "Valentino's website only uses cookies that are strictly necessary for it to work – no analytics, no advertising. Here is what they are."
+    },
+    "terms": {
+      "title": "Booking terms",
+      "description": "How online booking works, how long you can cancel free of charge, and what to know about prices."
+    }
+  }
+}

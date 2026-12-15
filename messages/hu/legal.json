@@ -1,1 +1,196 @@
-{}
+{
+  "ui": {
+    "eyebrow": "Jogi tudnivalók",
+    "breadcrumbLabel": "Navigációs útvonal",
+    "lastUpdated": "Utoljára frissítve: {date}",
+    "draftBadge": "Tervezet",
+    "draftTitle": "Jogi ellenőrzésre váró tervezet",
+    "draftBody": "Ez a szöveg még tervezet: jogi szakember átnézésére és a szalon jóváhagyására vár. A „megerősítésre vár” jelölésű adatokat a weboldal indulása előtt pótoljuk.",
+    "toc": "Ezen az oldalon",
+    "tocMobile": "Tartalomjegyzék",
+    "tbc": "megerősítésre vár",
+    "backToTop": "Vissza az oldal tetejére",
+    "related": "További jogi tudnivalók",
+    "contactTitle": "Kérdése van?",
+    "contactBody": "Hívjon minket, vagy nyitvatartási időben térjen be a szalonba.",
+    "phoneLabel": "Telefon",
+    "addressLabel": "Cím",
+    "mapLink": "Megnyitás a Google Térképen",
+    "previewLabel": "Előnézet"
+  },
+  "controller": {
+    "title": "Az adatkezelő adatai",
+    "tradeName": "Üzlet neve",
+    "legalName": "Bejegyzett név",
+    "taxId": "Adóazonosító szám (PIB)",
+    "registrationNumber": "Törzsszám (MB)",
+    "address": "Cím",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "note": "A bejegyzett nevet és az azonosító számokat az indulás előtt pótoljuk, a szerbiai cégnyilvántartás (APR – Agencija za privredne registre) kivonata alapján."
+  },
+  "privacy": {
+    "title": "Adatvédelmi tájékoztató",
+    "lede": "Milyen személyes adatokat kezel a Valentino, amikor Ön a weboldalt használja és online időpontot foglal – miért van rájuk szükségünk, meddig őrizzük őket, és milyen jogai vannak a személyes adatok védelméről szóló törvény (az SZK Hivatalos Közlönye, 87/2018. szám; a továbbiakban: Törvény) alapján.",
+    "sections": {
+      "controller": {
+        "heading": "Ki kezeli az adatait?",
+        "body": "Személyes adatainak kezelője a Valentino fodrászat ({address}). Telefonon a {phone} számon, nyitvatartási időben pedig személyesen is elér minket a szalonban. Az adatkezelő teljes adatait lent találja.\n\nKisvállalkozásként, amelynek fő tevékenysége nem a személyes adatok nagy léptékű kezelése, nem vagyunk kötelesek adatvédelmi tisztviselőt kinevezni. Adatvédelmi kérdéseivel közvetlenül a szalonhoz fordulhat."
+      },
+      "scope": {
+        "heading": "Mire vonatkozik ez a tájékoztató?",
+        "body": "A tájékoztató a következőkre vonatkozik:\n\n- a weboldal látogatására;\n- az online foglalt időpontokra, valamint azokra, amelyeket munkatársaink rögzítenek Ön helyett a foglalási rendszerben – például ha telefonon vagy a szalonban foglal;\n- a foglalásával kapcsolatban küldött üzenetekre.\n\nA Google szolgáltatásaira nem vonatkozik. Ha a Google Térképen nyitja meg a címünket, vagy a Google-on olvas, illetve ír értékelést, a Google saját adatvédelmi szabályai érvényesek."
+      },
+      "data": {
+        "heading": "Milyen adatokat kérünk foglaláskor?",
+        "body": "Csak azt kérjük, ami az időpont megszervezéséhez szükséges:\n\n- **Név** – hogy tudjuk, kit várunk.\n- **Telefonszám** – hogy azonosítsuk a foglalást, és elérjük, ha valami változik.\n- **E-mail-cím** (nem kötelező) – csak ha a visszaigazolást és a foglalási linket e-mailben is szeretné megkapni.\n- **Megjegyzés** (nem kötelező) – amit a fodrásznak érdemes előre tudnia. Kérjük, ne írjon ide egészségügyi vagy más érzékeny adatot.\n- **Hozzájárulás marketingüzenetekhez** (nem kötelező) – külön jelölőnégyzet, alapértelmezés szerint üresen. A foglalás sosem függ tőle.\n\nA foglalással együtt tároljuk az időpont adatait is: a szolgáltatást vagy szolgáltatásokat, a fodrászt, a dátumot és az időpontot, a foglaláskor feltüntetett árat, a használt nyelvet és a foglalás állapotát (például lefoglalva, lemondva, teljesítve vagy elmaradt). Munkatársaink rövid belső megjegyzést is fűzhetnek hozzá – például a kedvelt frizuráját –, hogy a következő alkalom még gördülékenyebb legyen.\n\nA foglalási linkje egy hosszú, kitalálhatatlan kódot tartalmaz, amelyet csak Ön kap meg."
+      },
+      "technical": {
+        "heading": "Technikai adatok a weboldal látogatásakor",
+        "body": "Mint minden weboldalt, a miénket is tárhelyszolgáltató juttatja el Önhöz, amely az oldalak biztonságos kiszolgálásához szükséges technikai adatokat kezel: az IP-címet, a böngésző típusát, a kért oldalt és a kérés időpontját.\n\nA foglalási rendszer a visszaélések megelőzésére is használ technikai adatokat – például korlátozza, hány foglalási kísérlet érkezhet rövid idő alatt. Ezek a számlálók rövid életűek, és rendszeresen törlődnek. Amikor egy foglalást létrehoznak, módosítanak vagy lemondanak, a műveletet az időponttal és az IP-címmel együtt naplózzuk, hogy egy esetleges visszaélést ki tudjunk vizsgálni.\n\nNem használunk analitikát, hirdetési vagy közösségimédia-követést, és nem készítünk profilt. A betűtípusokat és a képeket saját weboldalunkról szolgáljuk ki, nem külső szolgáltatásokból. Az általunk használt néhány sütit a [sütikről szóló tájékoztató](/cookies) ismerteti."
+      },
+      "purposes": {
+        "heading": "Mire és milyen jogalapon használjuk az adatait?",
+        "body": "Személyes adatokat csak a következő célokra kezelünk:\n\n- **Az időpont megszervezése** – a foglalás felvétele és visszaigazolása, kapcsolatfelvétel a foglalással kapcsolatban, a lemondás és az időpontmódosítás lehetővé tétele, valamint az előjegyzési naptár vezetése. Jogalap: az adatkezelés az Ön által kért szolgáltatás nyújtásához szükséges (a Törvény 12. szakasza (1) bekezdésének 2. pontja).\n- **Hírek és ajánlatok a szalontól** – csak ha bejelöli a marketing-jelölőnégyzetet. Jogalap: az Ön hozzájárulása (12. szakasz (1) bekezdés 1. pont), amelyet bármikor visszavonhat.\n- **Biztonság és a visszaélések megelőzése** – a foglalási rendszer védelme a kéretlen üzenetektől, a csalástól és a hibáktól. Jogalap: jogos érdekünk, hogy a szolgáltatás biztonságos és megbízható legyen (12. szakasz (1) bekezdés 6. pont).\n- **Jogi kötelezettségek** – ha jogszabály írja elő bizonyos nyilvántartások megőrzését vagy átadását. Jogalap: jogi kötelezettség teljesítése (12. szakasz (1) bekezdés 3. pont).\n\nAz online foglaláshoz a név és a telefonszám megadása szükséges; ezek nélkül nem tudjuk felvenni a foglalást. Telefonon természetesen továbbra is foglalhat. Nem hozunk Önre vonatkozó automatizált döntést, és profilalkotást sem végzünk."
+      },
+      "recipients": {
+        "heading": "Kik férhetnek hozzá az adataihoz?",
+        "body": "Adatait soha nem adjuk el, és hirdetési célra sem adjuk tovább. A szalonon belül csak a munkatársak látják a foglalásokat, mindenki csak annyit, amennyit a munkája megkövetel – egy fodrász például a saját időpontjait.\n\nA következő szolgáltatókat (adatfeldolgozókat) vesszük igénybe. Ők kizárólag a mi utasításaink szerint, adatfeldolgozási szerződés alapján kezelik az adatokat:\n\n- **Vercel Inc.** – a weboldal tárhelye és kiszolgálása.\n- **Adatbázis-szolgáltató** – Supabase Inc. vagy Neon Inc. [[a szolgáltatót az indulás előtt véglegesítjük]] – az előjegyzési naptár tárolása.\n- **Resend, Inc.** – a foglalási e-mailek küldése, csak ha az e-mail-értesítések be vannak kapcsolva, és Ön megadta az e-mail-címét.\n\nHatóságoknak csak akkor adunk ki adatot, ha jogszabály kötelez rá."
+      },
+      "transfers": {
+        "heading": "Szerbián kívüli adatkezelés",
+        "body": "E szolgáltatók egy részének az Európai Unióban vagy az Egyesült Államokban van a székhelye, illetve ott üzemeltet adatközpontot. Ha személyes adat Szerbián kívülre kerül, azt csak a Törvény feltételei szerint tesszük: megfelelő adatvédelmi szintet biztosító országba, vagy megfelelő garanciák – például általános adatvédelmi kikötések (standard szerződési feltételek) – mellett. [[Az adatközpontok helyét és a garanciákat szolgáltatónként az indulás előtt megerősítjük.]]"
+      },
+      "retention": {
+        "heading": "Meddig őrizzük az adatait?",
+        "body": "- **Foglalások és ügyféladatok**: az utolsó időpontot követő {months} hónapig, hogy lássuk az előzményeket, és válaszolni tudjunk az esetleges kérdésekre. Ezután töröljük vagy anonimizáljuk őket, és csak olyan adatokat tartunk meg, amelyekből Ön nem azonosítható – például hogy egy-egy szolgáltatásra hány foglalás érkezett.\n- **Marketinghozzájárulás**: amíg vissza nem vonja. A visszavonás után azonnal leállítjuk az üzenetek küldését.\n- **Biztonsági napló**: a kapcsolódó foglalással azonos ideig, kivéve, ha egy konkrét eset kivizsgálásához tovább van rá szükség.\n- **Visszaélés-megelőzési számlálók**: legfeljebb néhány napig.\n\nHa jogszabály bizonyos adatok hosszabb megőrzését írja elő, azokat az előírt ideig őrizzük."
+      },
+      "rights": {
+        "heading": "Az Ön jogai",
+        "body": "A Törvény alapján Önnek joga van:\n\n- **hozzáférni** az adataihoz, és másolatot kérni róluk;\n- kérni a pontatlan adatok **helyesbítését**, illetve a hiányosak kiegészítését;\n- kérni az adatai **törlését**, kivéve, ha jogszabály kötelez a megőrzésükre;\n- bizonyos esetekben kérni az adatkezelés **korlátozását** – például amíg ellenőrizzük az adatok pontosságát;\n- tagolt, széles körben használt, géppel olvasható formátumban megkapni az általa megadott adatokat (**adathordozhatóság**);\n- **tiltakozni** a jogos érdekünkön alapuló adatkezelés ellen, a közvetlen üzletszerzés ellen pedig bármikor;\n- bármikor **visszavonni a hozzájárulását**; ez nem érinti a visszavonás előtti adatkezelés jogszerűségét.\n\nJogai gyakorlásához hívjon minket a {phone} számon, keressen fel a szalonban, vagy írjon nekünk erre a címre: {address}. Kérhetjük, hogy igazolja a személyazonosságát, például a foglaláskor megadott telefonszámmal. Indokolatlan késedelem nélkül, de legkésőbb 30 napon belül válaszolunk. Összetett kérelem esetén ez a határidő további 60 nappal meghosszabbodhat; erről az első 30 napon belül értesítjük. Jogai gyakorlása főszabály szerint ingyenes."
+      },
+      "complaint": {
+        "heading": "Panasz a Biztosnál",
+        "body": "Ha úgy véli, hogy jogellenesen kezeljük a személyes adatait, panaszt tehet a felügyeleti hatóságnál:\n\n**A közérdekű információk és a személyes adatok védelmének biztosa** (Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti), Bulevar kralja Aleksandra 15, 11120 Belgrád, office@poverenik.rs, [www.poverenik.rs](https://www.poverenik.rs)\n\nÖrülnénk, ha előbb nekünk jelezné a problémát – egy telefonhívás vagy egy beszélgetés a szalonban gyakran mindent megold."
+      },
+      "security": {
+        "heading": "Hogyan védjük az adatait?",
+        "body": "Minden adat titkosított kapcsolaton (HTTPS) keresztül közlekedik. Az előjegyzési naptárat nyilvánosan nem elérhető adatbázisban tároljuk. A munkatársi fiókokat jelszó és jogosultsági szintek védik, így mindenki csak azt látja, amire a munkájához szüksége van, a foglalások módosítását pedig naplózzuk.\n\nA foglalási link kulcsként működik: aki birtokolja, megtekintheti és lemondhatja az időpontot, ezért kérjük, ne ossza meg másokkal."
+      },
+      "others": {
+        "heading": "Ha valaki más nevében foglal",
+        "body": "Ha más személynek – például gyermekének vagy egy családtagjának – foglal időpontot, kérjük, csak a foglaláshoz szükséges adatokat adja meg, és győződjön meg róla, hogy az érintett (gyermek esetében a szülő vagy a gondviselő) ezzel egyetért."
+      },
+      "changes": {
+        "heading": "A tájékoztató módosítása",
+        "body": "Ezt a tájékoztatót frissítjük, ha szolgáltatásaink, szolgáltatóink vagy a jogszabályok változnak. Az oldal tetején látható dátum mutatja a legutóbbi frissítést. Ha egy változás jelentősen érinti a már megadott adatai felhasználását, a hatálybalépés előtt tájékoztatjuk."
+      }
+    }
+  },
+  "cookies": {
+    "title": "Tájékoztató a sütikről",
+    "lede": "Weboldalunk csak néhány, a működéséhez szükséges sütit használ. Nincs analitikai, hirdetési vagy közösségimédia-süti – ezért nem is jelenik meg nálunk hozzájárulást kérő sütiablak.",
+    "sections": {
+      "what": {
+        "heading": "Mik azok a sütik?",
+        "body": "A sütik (cookie-k) kis szöveges fájlok, amelyeket egy weboldal a böngészőjében tárol. Egy részük feltétlenül szükséges – például egy Ön által választott beállítás megjegyzéséhez. Mások statisztikai vagy hirdetési célból követik a látogatók viselkedését. Mi csak az előbbi fajtát használjuk."
+      },
+      "list": {
+        "heading": "Az általunk használt sütik",
+        "body": "Az alábbi lista a weboldal által beállítható összes sütit tartalmazza. Mindegyiket maga a weboldal állítja be (belső sütik), és egyiket sem használjuk arra, hogy más weboldalakon kövessük Önt."
+      },
+      "consent": {
+        "heading": "Miért nem kérünk hozzájárulást?",
+        "body": "A Szerbiában érvényes szabályok szerint azok a sütik, amelyek egy Ön által kifejezetten kért szolgáltatás nyújtásához feltétlenül szükségesek – például a választott nyelv megjegyzése vagy a munkatársak bejelentkezve tartása –, hozzájárulás nélkül is használhatók, ha Önt világosan tájékoztatjuk róluk. Ezt a célt szolgálja ez az oldal.\n\nHa a jövőben hozzájáruláshoz kötött sütit – például analitikát – vezetnénk be, előbb kikérjük a hozzájárulását, és addig nem állítjuk be, amíg bele nem egyezik."
+      },
+      "thirdParty": {
+        "heading": "Külső szolgáltatások",
+        "body": "Nem ágyazunk be külső követőkódot, a betűtípusokat pedig saját szerverünkről töltjük be. A Google Térképre és a Google-értékelésekre mutató linkek a Google weboldalára visznek, ahol a Google saját süti- és adatvédelmi szabályai érvényesek. Ha az oldalon interaktív térkép is elérhető, az csak azután töltődik be a Google-tól, hogy Ön a megnyitására koppint – ekkor a Google saját sütiket állíthat be."
+      },
+      "storage": {
+        "heading": "Hasonló technológiák",
+        "body": "A fent felsorolt sütiken kívül a weboldal nem tárol az eszközén olyan adatot, amellyel felismerné vagy követné Önt. Ha a foglalási űrlap ideiglenesen megjegyzi a választásait a böngészőlapon, azokat csak az adott foglalás befejezéséhez használja, és a lap bezárásakor törlődnek."
+      },
+      "control": {
+        "heading": "Hogyan kezelheti a sütiket?",
+        "body": "A sütiket a böngésző beállításaiban bármikor törölheti vagy letilthatja. Ha a nyelvi sütit letiltja, a weboldal továbbra is működik – egyszerűen a böngésző nyelvét, illetve a megnyitott címet követi. A munkatársi bejelentkezési süti letiltása csak a munkatársakat érinti: ők ekkor nem tudnak belépni a foglaláskezelő felületre."
+      },
+      "changes": {
+        "heading": "A tájékoztató módosítása",
+        "body": "Ha változtatunk az általunk használt sütiken, frissítjük ezt a tájékoztatót. Az oldal tetején látható dátum mutatja a legfrissebb változatot."
+      }
+    },
+    "table": {
+      "name": "Süti",
+      "purpose": "Cél",
+      "duration": "Érvényesség",
+      "type": "Kategória",
+      "setWhen": "Mikor jön létre?",
+      "rows": {
+        "locale": {
+          "purpose": "Megjegyzi a választott nyelvet (magyar, szerb vagy angol), hogy a weboldal legközelebb is azon nyíljon meg.",
+          "duration": "1 év",
+          "type": "Feltétlenül szükséges (az Ön által választott beállítás)",
+          "setWhen": "Csak ha a böngészője nyelvétől eltérő nyelvet választ."
+        },
+        "staff": {
+          "purpose": "Bejelentkezve tartja a szalon munkatársait a foglaláskezelő felületen. Vendégeknél soha nem jön létre.",
+          "duration": "Kijelentkezésig, illetve a munkamenet lejártáig",
+          "type": "Feltétlenül szükséges (biztonság)",
+          "setWhen": "Csak amikor egy munkatárs bejelentkezik a /admin felületen."
+        }
+      }
+    }
+  },
+  "terms": {
+    "title": "Foglalási feltételek",
+    "lede": "Közérthetően arról, hogyan működik az online időpontfoglalás a Valentinóban. A foglalás véglegesítésével Ön elfogadja ezeket a feltételeket.",
+    "sampleNotice": "Előnézet: a weboldalon látható szolgáltatások, árak és a csapat egyelőre mintaadatok, a szalon még nem erősítette meg őket. Mielőtt ezekre alapozna, kérjük, egyeztessen a szalonnal a {phone} számon.",
+    "sections": {
+      "scope": {
+        "heading": "Kik vagyunk, és mire vonatkoznak a feltételek?",
+        "body": "A feltételek a weboldalon keresztül a Valentino fodrászatba ({address}) foglalt időpontokra vonatkoznak. Az üzlet és az adatkezelő adatait az [adatvédelmi tájékoztató](/privacy) tartalmazza. Értelemszerűen azokra az időpontokra is vonatkoznak, amelyeket munkatársaink rögzítenek, miután Ön telefonon vagy a szalonban foglalt."
+      },
+      "how": {
+        "heading": "Hogyan működik az online foglalás?",
+        "body": "- Válassza ki a részleget (férfi vagy női), egy vagy több szolgáltatást, a fodrászt – vagy azt, aki elsőként szabad – és egy szabad időpontot.\n- Adja meg a nevét és a telefonszámát. Az e-mail-cím és a megjegyzés nem kötelező.\n- Az időpont akkor foglalt, amikor megjelenik a visszaigazoló képernyő: ekkor már bekerült az előjegyzési naptárunkba. Addig nincs Önnek fenntartott időpont.\n- Ha megadta az e-mail-címét, és az e-mail-értesítések be vannak kapcsolva, e-mailben is megkapja a visszaigazolást.\n- Az online foglalás ingyenes. A weboldalon semmit sem kell fizetni.\n\nA szabad időpontok folyamatosan frissülnek, de előfordulhat, hogy amíg Ön az adatait tölti ki, valaki más lefoglalja ugyanazt az időpontot. Ilyenkor jelezzük, és választhat másikat."
+      },
+      "prices": {
+        "heading": "Árak és időtartamok",
+        "body": "A weboldalon szereplő árak irányárak, szerb dinárban (RSD). Ahol kezdő ár szerepel („-tól/-től”), a végső ár például a haj hosszától és sűrűségétől, illetve a szükséges anyag mennyiségétől függ; a fodrász még a munka megkezdése előtt megmondja az árat. Az időtartamok becsültek. A szolgáltatás díját helyben, a szalonban fizeti ki, a munka végeztével."
+      },
+      "consultation": {
+        "heading": "Konzultációhoz kötött szolgáltatások",
+        "body": "Egyes szolgáltatások csak előzetes konzultáció után foglalhatók, mert időtartamuk és áruk a haj állapotától függ. Ezeket a weboldalon jelöljük, és online nem foglalhatók – kérjük, hívjon minket a {phone} számon, vagy térjen be a szalonba."
+      },
+      "cancel": {
+        "heading": "Lemondás és időpontmódosítás",
+        "body": "Az időpontot legkésőbb {hours} órával előtte díjmentesen lemondhatja vagy módosíthatja a visszaigazoló képernyőn és – ha megadta e-mail-címét – a visszaigazoló e-mailben található linken. Kérjük, őrizze meg a linket: például tegye könyvjelzők közé a visszaigazoló oldalt, vagy vegye fel az időpontot a naptárába.\n\nMár kevesebb mint {hours} óra van hátra? Kérjük, minél előbb hívjon minket a {phone} számon, hogy az időpontot másnak felajánlhassuk."
+      },
+      "late": {
+        "heading": "Ha késik",
+        "body": "Kérjük, jelezze telefonon. Ha {minutes} percnél többet késik, előfordulhat, hogy rövidítenünk kell a szolgáltatást, vagy át kell tennünk az időpontot, hogy a következő vendégnek ne kelljen várnia."
+      },
+      "noShow": {
+        "heading": "Elmaradt időpontok",
+        "body": "Ha előzetes jelzés nélkül nem jön el, a jövőbeni foglalásait telefonos megerősítéshez köthetjük. Többszöri elmaradás után az online foglalás lehetőségét is korlátozhatjuk."
+      },
+      "salon": {
+        "heading": "Változás a mi oldalunkon",
+        "body": "Előfordulhat, hogy egy időpontot át kell tennünk vagy le kell mondanunk – például ha egy fodrászunk megbetegszik. Ilyenkor a lehető leghamarabb felhívjuk (vagy e-mailt írunk, ha megadta a címét), és új időpontot ajánlunk."
+      },
+      "data": {
+        "heading": "Az Ön adatai",
+        "body": "A megadott adatokat csak az időpont kezelésére használjuk, és – ha hozzájárul – arra, hogy híreket küldjünk a szalonról. Részleteket az [adatvédelmi tájékoztatóban](/privacy) talál."
+      },
+      "complaints": {
+        "heading": "Kérdések és panaszok",
+        "body": "Ha valami nincs rendben, kérjük, szóljon a szalonban, vagy hívjon minket a {phone} számon – mindent megteszünk, hogy orvosoljuk. Panaszát írásban is elküldheti erre a címre: {address}.\n\nFogyasztóként a fogyasztói jogviták bíróságon kívüli rendezését is igénybe veheti; az erre jogosult testületek jegyzékét a kereskedelemért felelős minisztérium teszi közzé."
+      },
+      "law": {
+        "heading": "Irányadó jog",
+        "body": "E feltételekre a Szerb Köztársaság jogszabályai, különösen a fogyasztóvédelmi törvény az irányadók. A feltételek semmiben sem korlátozzák az Önt fogyasztóként megillető törvényes jogokat."
+      }
+    }
+  }
+}

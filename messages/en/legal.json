@@ -1,1 +1,196 @@
-{}
+{
+  "ui": {
+    "eyebrow": "Legal information",
+    "breadcrumbLabel": "Breadcrumb",
+    "lastUpdated": "Last updated: {date}",
+    "draftBadge": "Draft",
+    "draftTitle": "Draft awaiting legal review",
+    "draftBody": "This text is still a draft: it is waiting for review by a lawyer and approval by the salon. Details marked “to be confirmed” will be filled in before the website goes live.",
+    "toc": "On this page",
+    "tocMobile": "Contents",
+    "tbc": "to be confirmed",
+    "backToTop": "Back to top",
+    "related": "More legal information",
+    "contactTitle": "Any questions?",
+    "contactBody": "Give us a call or drop by the salon during opening hours.",
+    "phoneLabel": "Phone",
+    "addressLabel": "Address",
+    "mapLink": "Open in Google Maps",
+    "previewLabel": "Preview"
+  },
+  "controller": {
+    "title": "Controller details",
+    "tradeName": "Business name",
+    "legalName": "Registered name",
+    "taxId": "Tax ID (PIB)",
+    "registrationNumber": "Registration number (MB)",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "note": "The registered name and identification numbers will be added from the extract of the Serbian Business Registers Agency (APR) before launch."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "lede": "What personal data Valentino processes when you use this website and book an appointment online – why we need it, how long we keep it and what your rights are under Serbia’s Law on Personal Data Protection (Official Gazette of the Republic of Serbia, No. 87/2018; “the Law”).",
+    "sections": {
+      "controller": {
+        "heading": "Who is responsible for your data",
+        "body": "The controller of your personal data is the Valentino hair salon, {address}. You can reach us by phone on {phone} or in person at the salon during opening hours. The full controller details are listed below.\n\nAs a small business whose core activity is not large-scale processing of personal data, we are not required to appoint a data protection officer. Questions about your data go straight to the salon."
+      },
+      "scope": {
+        "heading": "What this policy covers",
+        "body": "This policy applies to:\n\n- visits to this website;\n- appointments booked online, and appointments our staff enter into the booking system for you – for example when you book by phone or in the salon;\n- messages we send you about your booking.\n\nIt does not cover Google’s services. If you open our location in Google Maps, or read or write reviews on Google, Google’s own privacy policy applies."
+      },
+      "data": {
+        "heading": "What data we collect when you book",
+        "body": "We ask only for what we need to arrange your appointment:\n\n- **Name** – so we know who to expect.\n- **Phone number** – to recognise your booking and to reach you if something changes.\n- **Email address** (optional) – only if you would like the confirmation and your booking link by email as well.\n- **Note** (optional) – anything your stylist should know in advance. Please do not include health information or other sensitive details.\n- **Marketing consent** (optional) – a separate box that is unticked by default. Your booking never depends on it.\n\nTogether with the booking we store the appointment details: the service or services, the stylist, the date and time, the price shown at the time of booking, the language you used and the status of the booking (for example booked, cancelled, completed or missed). Our staff may add a short internal note – such as your preferred cut – to make your next visit easier.\n\nYour booking link contains a long, unguessable code that only you receive."
+      },
+      "technical": {
+        "heading": "Technical data when you visit",
+        "body": "Like any website, ours is delivered by a hosting provider that processes the technical data needed to serve pages securely: your IP address, browser type, the page requested and the time of the request.\n\nThe booking system also uses technical data to prevent misuse – for example, it limits how many booking attempts can be made in a short time. These counters are short-lived and are deleted regularly. When a booking is created, changed or cancelled, we log the action together with the time and the IP address, so that we can investigate any misuse.\n\nWe do not use analytics, advertising or social-media tracking, and we do not build profiles. Fonts and images are served from our own website rather than from third-party services. The few cookies we use are explained in the [cookie notice](/cookies)."
+      },
+      "purposes": {
+        "heading": "Why we use your data, and on what legal basis",
+        "body": "We process personal data only for the following purposes:\n\n- **Arranging your appointment** – taking and confirming the booking, contacting you about it, letting you cancel or reschedule, and keeping our appointment book. Legal basis: the processing is necessary to provide the service you have asked for (Article 12(1)(2) of the Law).\n- **News and offers from the salon** – only if you tick the marketing box. Legal basis: your consent (Article 12(1)(1)), which you can withdraw at any time.\n- **Security and preventing misuse** – protecting the booking system from spam, fraud and errors. Legal basis: our legitimate interest in a safe, reliable service (Article 12(1)(6)).\n- **Legal obligations** – where a law requires us to keep or disclose certain records. Legal basis: compliance with a legal obligation (Article 12(1)(3)).\n\nYour name and phone number are required for an online booking; without them we cannot take it. You can of course always book by phone instead. We do not make decisions about you by automated means, and we do not carry out profiling."
+      },
+      "recipients": {
+        "heading": "Who can see your data",
+        "body": "We never sell your data or pass it on for advertising. Inside the salon only staff can see bookings, and each person only as much as their work requires – a stylist, for example, sees their own appointments.\n\nWe use the following service providers (processors). They process data only on our instructions and under a data processing agreement:\n\n- **Vercel Inc.** – website hosting and delivery.\n- **Database hosting** – Supabase Inc. or Neon Inc. [[provider to be confirmed before launch]] – stores the appointment book.\n- **Resend, Inc.** – sends booking emails, only when email notifications are switched on and you have given us an email address.\n\nWe disclose data to public authorities only where the law requires us to."
+      },
+      "transfers": {
+        "heading": "Data processed outside Serbia",
+        "body": "Some of these providers are based in, or run data centres in, the European Union or the United States. Where personal data is transferred outside Serbia, we do so only under the conditions set by the Law: to countries considered to provide an adequate level of protection, or with appropriate safeguards such as standard contractual clauses. [[Data-centre regions and safeguards for each provider to be confirmed before launch.]]"
+      },
+      "retention": {
+        "heading": "How long we keep your data",
+        "body": "- **Bookings and customer details**: for {months, plural, one {# month} other {# months}} after your last appointment, so that we can see your history and answer any questions. After that we delete or anonymise them, keeping only figures that cannot identify you, such as the number of bookings per service.\n- **Marketing consent**: until you withdraw it. Once you do, we stop sending messages straight away.\n- **Security logs**: as long as the related booking, unless they are needed for longer to investigate a specific incident.\n- **Misuse-prevention counters**: a few days at most.\n\nWhere a law requires us to keep certain records for longer, we keep them for the period the law prescribes."
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": "Under the Law you have the right to:\n\n- **access** your data and receive a copy of it;\n- have inaccurate data **corrected** and incomplete data completed;\n- have your data **erased**, unless we are required to keep it;\n- **restrict** processing in certain cases – for example, while we check whether your data is accurate;\n- receive the data you gave us in a structured, commonly used, machine-readable format (**data portability**);\n- **object** to processing based on our legitimate interest, and to direct marketing at any time;\n- **withdraw your consent** at any time, without affecting the lawfulness of processing before the withdrawal.\n\nTo exercise any of these rights, call us on {phone}, visit the salon or write to us at {address}. We may ask you to confirm your identity, for example with the phone number you booked with. We will reply without undue delay and at the latest within 30 days. If a request is complex, this period may be extended by up to 60 days; if so, we will let you know within the first 30 days. As a rule, exercising your rights is free of charge."
+      },
+      "complaint": {
+        "heading": "Complaints to the Commissioner",
+        "body": "If you believe that we process your personal data unlawfully, you have the right to lodge a complaint with the supervisory authority:\n\n**Commissioner for Information of Public Importance and Personal Data Protection** (Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti), Bulevar kralja Aleksandra 15, 11120 Belgrade, office@poverenik.rs, [www.poverenik.rs](https://www.poverenik.rs)\n\nWe would appreciate the chance to sort out any concern with you first – a phone call or a chat in the salon often solves everything."
+      },
+      "security": {
+        "heading": "How we protect your data",
+        "body": "All data travels over an encrypted connection (HTTPS). The appointment book is stored in a database that is not publicly accessible. Staff accounts are protected by passwords and access levels, so each person sees only what their work requires, and changes to bookings are logged.\n\nYour booking link works like a key: anyone who has it can view and cancel the appointment, so please do not share it."
+      },
+      "others": {
+        "heading": "Booking for someone else",
+        "body": "If you book an appointment for another person – for example your child or a family member – please give us only the details needed for the booking and make sure that the person (or, for a child, a parent or guardian) agrees."
+      },
+      "changes": {
+        "heading": "Changes to this policy",
+        "body": "We will update this policy when our services, our providers or the law change. The date at the top of the page shows when it was last updated. If a change significantly affects how we use data you have already given us, we will let you know before it takes effect."
+      }
+    }
+  },
+  "cookies": {
+    "title": "Cookie notice",
+    "lede": "Our website uses only a few cookies that it needs in order to work. We use no analytics, advertising or social-media cookies – which is why you will not see a cookie consent pop-up here.",
+    "sections": {
+      "what": {
+        "heading": "What cookies are",
+        "body": "Cookies are small text files that a website stores in your browser. Some are strictly necessary – for example, to remember a setting you have chosen. Others track visitors’ behaviour for statistics or advertising. We use only the first kind."
+      },
+      "list": {
+        "heading": "Cookies we use",
+        "body": "The list below contains every cookie this website can set. All of them are set by this website itself (first-party cookies), and none of them is used to follow you across other websites."
+      },
+      "consent": {
+        "heading": "Why we do not ask for consent",
+        "body": "Under the rules that apply in Serbia, cookies that are strictly necessary to provide a service you have explicitly asked for – such as remembering your chosen language or keeping staff signed in – may be used without consent, as long as you are clearly informed about them. That is what this page is for.\n\nIf we ever add cookies that require consent, such as analytics, we will ask for your consent first and will not set them until you agree."
+      },
+      "thirdParty": {
+        "heading": "Third-party services",
+        "body": "We do not embed third-party tracking code, and our fonts are loaded from our own server. Links to Google Maps and Google reviews take you to Google’s website, where Google’s own cookie and privacy policies apply. Where the site offers an interactive map, it loads from Google only after you tap to open it, and Google may then set its own cookies."
+      },
+      "storage": {
+        "heading": "Similar technologies",
+        "body": "Apart from the cookies listed above, the website does not store information on your device to recognise or track you. If the booking form temporarily keeps your choices in the browser tab, they are used only to complete that booking and disappear when you close the tab."
+      },
+      "control": {
+        "heading": "How to manage cookies",
+        "body": "You can delete or block cookies at any time in your browser settings. If you block the language cookie, the website still works – it simply follows your browser’s language or the address you open. Blocking the staff sign-in cookie affects only staff, who then cannot sign in to the booking admin."
+      },
+      "changes": {
+        "heading": "Changes to this notice",
+        "body": "We will update this notice whenever we change the cookies we use. The date at the top of the page shows the latest version."
+      }
+    },
+    "table": {
+      "name": "Cookie",
+      "purpose": "Purpose",
+      "duration": "Duration",
+      "type": "Category",
+      "setWhen": "When it is set",
+      "rows": {
+        "locale": {
+          "purpose": "Remembers the language you chose (Hungarian, Serbian or English), so that the website opens in it next time.",
+          "duration": "1 year",
+          "type": "Strictly necessary (a setting you chose)",
+          "setWhen": "Only when you pick a language that differs from your browser’s language."
+        },
+        "staff": {
+          "purpose": "Keeps salon staff signed in to the booking admin. Never set for customers.",
+          "duration": "Until sign-out or until the session expires",
+          "type": "Strictly necessary (security)",
+          "setWhen": "Only when a member of staff signs in at /admin."
+        }
+      }
+    }
+  },
+  "terms": {
+    "title": "Booking terms",
+    "lede": "How online booking at Valentino works, in plain language. By confirming a booking you accept these terms.",
+    "sampleNotice": "Preview: the services, prices and team shown on this website are still sample data and have not yet been confirmed by the salon. Please check the details with the salon on {phone} before relying on them.",
+    "sections": {
+      "scope": {
+        "heading": "Who we are and what these terms cover",
+        "body": "These terms apply to appointments booked through this website with the Valentino hair salon, {address}. The business and controller details are listed in the [privacy policy](/privacy). Where relevant, the terms also apply to appointments that our staff enter for you after you book by phone or in the salon."
+      },
+      "how": {
+        "heading": "How online booking works",
+        "body": "- Choose the department (men’s or women’s), one or more services, your stylist – or whoever is free first – and an available time.\n- Enter your name and phone number. Your email address and a note are optional.\n- Your appointment is booked only when the confirmation screen appears: at that moment it has been saved in our appointment book. Until then, no time is reserved for you.\n- If you gave us an email address and email notifications are switched on, you will also receive the confirmation by email.\n- Online booking is free of charge. Nothing is paid on the website.\n\nAvailable times are updated live, but someone else may take the same time while you are filling in your details. If that happens, we will tell you and you can choose another time."
+      },
+      "prices": {
+        "heading": "Prices and durations",
+        "body": "Prices on the website are guide prices in Serbian dinars (RSD). Where a price is shown with “from”, the final price depends on things like the length and thickness of your hair and the amount of product needed; your stylist will tell you the price before starting. Durations are estimates. You pay in the salon once the service is finished."
+      },
+      "consultation": {
+        "heading": "Services that need a consultation",
+        "body": "Some services can only be booked after a consultation, because their duration and price depend on the condition of your hair. They are marked on the website and cannot be booked online – please call us on {phone} or drop by the salon."
+      },
+      "cancel": {
+        "heading": "Cancelling or changing an appointment",
+        "body": "You can cancel or reschedule free of charge up to {hours, plural, one {# hour} other {# hours}} before your appointment, using the link on the confirmation screen and in the confirmation email (if you gave us an email address). Please keep the link safe – for example, bookmark the confirmation page or add the appointment to your calendar.\n\nLess than {hours, plural, one {# hour} other {# hours}} to go? Please call us on {phone} as soon as you can, so that we can offer the time to someone else."
+      },
+      "late": {
+        "heading": "If you are running late",
+        "body": "Please let us know by phone. If you arrive more than {minutes, plural, one {# minute} other {# minutes}} late, we may need to shorten the service or move your appointment, so that the next client is not kept waiting."
+      },
+      "noShow": {
+        "heading": "Missed appointments",
+        "body": "If you miss an appointment without letting us know, we may ask you to confirm future bookings by phone. After repeated missed appointments, we may restrict online booking for you."
+      },
+      "salon": {
+        "heading": "Changes on our side",
+        "body": "Occasionally we may have to move or cancel an appointment – for example, if a stylist is ill. In that case we will contact you as soon as possible by phone (or by email, if you gave us one) and offer you another time."
+      },
+      "data": {
+        "heading": "Your data",
+        "body": "We use the details you give us only to manage your appointment and, if you agree, to send you news from the salon. You can read more in our [privacy policy](/privacy)."
+      },
+      "complaints": {
+        "heading": "Questions and complaints",
+        "body": "If something is not right, please tell us in the salon or call us on {phone} – we will do our best to put it right. You can also send a complaint in writing to {address}.\n\nAs a consumer you may also turn to out-of-court consumer dispute resolution; the list of the bodies that handle it is published by the ministry responsible for trade."
+      },
+      "law": {
+        "heading": "Applicable law",
+        "body": "These terms are governed by the law of the Republic of Serbia, in particular the Law on Consumer Protection. Nothing in them limits your statutory rights as a consumer."
+      }
+    }
+  }
+}

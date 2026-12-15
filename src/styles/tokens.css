@@ -1,40 +1,107 @@
 /*
- * Valentino design tokens (palette derived from the real salon photos, see docs/PLAN.md). Single source of truth.
- * Tailwind 4 reads these through @theme in globals.css.
+ * Valentino design tokens — palette taken from the real salon (docs/PLAN.md):
+ * saffron walls of the front room, the lime-green back room seen through the vaulted arch,
+ * gilded mirror frames, dark wood beam and cabinets, black studded chairs.
+ * Single source of truth. Tailwind 4 reads the @theme block (bg-saffron, text-espresso, …).
+ *
+ * Contrast (WCAG 2.2, checked with scripts/images/contrast.py):
+ *   charcoal/espresso on saffron 7.9 / 7.2 · umber on saffron 5.3 · ivory on espresso 14.5
+ *   saffron on espresso 7.2 · gilt on espresso 5.6 · ivory on green 7.2 · leaf on green 5.4
+ *   green on ivory 7.2 · walnut on ivory 8.1 · gilt-deep on ivory 5.7 · saffron-deep on ivory 5.4
+ *   NEVER: white/ivory on saffron, gilt or ochre as text on light, saffron text on green (< 4.5).
  */
 @theme {
-  /* Taken from the real salon: saffron walls, lime back room, gilded mirrors, wood + black chairs */
+  /* base surfaces */
   --color-ivory: #faf5ea;
   --color-butter: #f6e7bf;
+  --color-parchment: #efe2bf; /* hairline fills on butter */
+  /* the front room */
   --color-saffron: #e0a526;
-  --color-ochre: #c9861a;
+  --color-ochre: #c9861a; /* arch reveal / hover fills — not text on light */
+  --color-saffron-deep: #8a5a0c; /* saffron-family text on light */
+  --color-umber: #4a3418; /* secondary text on saffron */
+  /* the back room */
   --color-green: #3e5a2b;
-  --color-lime: #a6c43b; /* tiny accents only, never text */
-  --color-gilt: #b89456;
+  --color-green-deep: #2c4220;
+  --color-lime: #a6c43b; /* tiny accents only, never text on light */
+  --color-leaf: #cfe08a; /* text accents on green */
+  /* mirrors, wood, chairs */
+  --color-gilt: #b89456; /* hairlines + ornaments; text only on espresso/charcoal */
+  --color-gilt-deep: #7a5c26; /* gilt-family text on light */
   --color-walnut: #5b4636;
   --color-espresso: #2a211c;
   --color-charcoal: #1c1b1a;
-  --color-line: rgb(42 33 28 / 0.14);
-  --color-line-dark: rgb(244 239 231 / 0.16);
-  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
 
-:root {
+  --color-line: rgb(42 33 28 / 0.16);
+  --color-line-strong: rgb(42 33 28 / 0.32);
+  --color-line-dark: rgb(250 245 234 / 0.18);
 
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-  --radius-arch: 999px 999px 0 0;
+  --breakpoint-xs: 25rem; /* 400px */
+  --breakpoint-3xl: 112rem; /* 1792px */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-arch: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+:root {
+  /* type scale — fluid, 320 → 1920 px */
+  --text-hero: clamp(3.1rem, 1.55rem + 6.9vw, 9.25rem);
+  --text-d1: clamp(2.6rem, 1.6rem + 4.1vw, 6rem);
+  --text-d2: clamp(2.1rem, 1.45rem + 2.6vw, 4rem);
+  --text-d3: clamp(1.65rem, 1.3rem + 1.35vw, 2.6rem);
+  --text-d4: clamp(1.4rem, 1.22rem + 0.65vw, 1.85rem);
+  --text-lead: clamp(1.075rem, 1rem + 0.3vw, 1.3rem);
+  --text-body: 1rem;
+  --text-small: 0.9rem;
+  --text-micro: 0.8125rem;
+
+  /* spacing rhythm (8-pt base, fluid section spacing) */
+  --space-section: clamp(4.5rem, 3rem + 6vw, 10rem);
+  --space-block: clamp(2.5rem, 1.8rem + 2.8vw, 5rem);
+  --space-stack: clamp(1.25rem, 1rem + 1vw, 2rem);
+
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  /* a true vault: semicircular head on any width */
+  --radius-arch: 50vmax 50vmax 0 0 / 50vmax 50vmax 0 0;
+
   --dur-fast: 160ms;
   --dur-base: 320ms;
   --dur-slow: 720ms;
+  --dur-reveal: 1100ms;
 
-  --header-h: 72px;
-  --container: 1320px;
-  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 64px;
+  --container: 1360px;
+  --gutter: clamp(20px, 4.2vw, 56px);
+
+  /* surface contract: sections set these, components read them */
+  --surface: var(--color-ivory);
+  --on-surface: var(--color-charcoal);
+  --on-surface-muted: var(--color-walnut);
+  --accent: var(--color-green);
+  --hairline: var(--color-line);
+
+  --shadow-mirror: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 30px 60px -30px rgb(42 33 28 / 0.55);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+/* Metric-adjusted fallback so the display face swaps in without a layout jump */
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 84%;
+  ascent-override: 110%;
+  descent-override: 34%;
+  line-gap-override: 0%;
 }

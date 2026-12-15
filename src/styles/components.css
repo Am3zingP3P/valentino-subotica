@@ -1,0 +1,463 @@
+/* UI primitives: buttons, links, labels, frames, badges, prices. Colours come from the surface variables. */
+
+@layer components {
+  /* ---------- buttons ---------- */
+  .btn {
+    --_bg: var(--btn-bg, var(--color-espresso));
+    --_fg: var(--btn-fg, var(--color-ivory));
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--_bg);
+    color: var(--_fg);
+    /* the gilded mirror: a second hairline appears inside on hover */
+    box-shadow: inset 0 0 0 0 var(--_bg), inset 0 0 0 0 transparent;
+  }
+  .btn-primary:hover {
+    box-shadow:
+      inset 0 0 0 4px var(--_bg),
+      inset 0 0 0 5px var(--color-gilt);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--on-surface);
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+  .btn-sm {
+    min-height: 44px;
+    padding: 0 1.05rem;
+    font-size: 0.9rem;
+  }
+  .btn-lg {
+    min-height: 56px;
+    padding: 0 1.8rem;
+    font-size: 1rem;
+  }
+  .btn-block {
+    width: 100%;
+  }
+  .btn .btn-icon {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+  }
+
+  /* ---------- links ---------- */
+  .link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition:
+      text-decoration-color var(--dur-base) var(--ease-out),
+      text-underline-offset var(--dur-base) var(--ease-out);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.3em;
+  }
+  /* a hairline that sweeps in from the left, used in navigation and quiet CTAs */
+  .link-sweep {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+    transition: background-size 420ms var(--ease-out);
+  }
+  .link-sweep:hover,
+  .link-sweep[aria-current="page"] {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+  }
+  .link-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 44px;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+  }
+  .link-cta .link-cta-text {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 1px;
+    padding-bottom: 2px;
+    transition: background-size 420ms var(--ease-out);
+  }
+  .link-cta:hover .link-cta-text {
+    background-size: 35% 1px;
+  }
+  .link-cta .arch-dot {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .link-cta:hover .arch-dot {
+    transform: translateY(-2px);
+  }
+
+  /* ---------- section label: italic numeral, gilt hairline, sentence-case words ---------- */
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--on-surface-muted);
+  }
+  .label-no {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--numeral);
+    font-variant-numeric: lining-nums;
+  }
+  .label-rule {
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  /* ---------- frames ---------- */
+  .arch {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-arch);
+    isolation: isolate;
+  }
+  .arch-soft {
+    border-radius: 50vmax 50vmax var(--radius-sm) var(--radius-sm) / 50vmax 50vmax var(--radius-sm) var(--radius-sm);
+  }
+  /* double gilt hairline like the etched salon mirrors; the gap takes the surface colour */
+  .gilt {
+    --_gap: var(--frame-gap, 6px);
+    box-shadow:
+      0 0 0 1px var(--color-gilt),
+      0 0 0 var(--_gap) var(--surface, var(--color-ivory)),
+      0 0 0 calc(var(--_gap) + 1px) var(--color-gilt);
+  }
+  .gilt-inset {
+    position: relative;
+  }
+  .gilt-inset::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgb(232 205 150 / 0.75);
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .frame-img {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-parchment);
+  }
+  .frame-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .round {
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  /* ---------- badge ---------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2em 0.6em 0.22em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--on-surface);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-surface) 38%, transparent);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+  .badge::before {
+    content: "";
+    width: 0.42em;
+    height: 0.5em;
+    border-radius: 1em 1em 0 0;
+    background: currentColor;
+    opacity: 0.8;
+  }
+
+  /* ---------- price + duration ---------- */
+  .price {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .price-from {
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--on-surface-muted);
+    margin-right: 0.25em;
+  }
+  .duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--on-surface-muted);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- service rows ---------- */
+  .svc-list {
+    border-top: 1px solid var(--hairline);
+  }
+  .svc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1.25rem;
+    padding: 1.25rem 0 1.3rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .svc-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+  .svc-desc {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--on-surface-muted);
+    max-width: 52ch;
+  }
+  .svc-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+  .svc-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.35rem;
+  }
+  @media (min-width: 768px) {
+    .svc-row--book {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: start;
+    }
+    .svc-row--book .svc-desc {
+      grid-column: 1 / 2;
+    }
+    .svc-row--book .svc-actions {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+      align-self: center;
+    }
+  }
+
+  /* ---------- details / FAQ ---------- */
+  .faq {
+    border-top: 1px solid var(--hairline);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--hairline);
+    interpolate-size: allow-keywords;
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+    padding: 1rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq .faq-icon {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base);
+  }
+  .faq .faq-icon::before,
+  .faq .faq-icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 1.5px;
+    background: currentColor;
+    translate: -50% -50%;
+  }
+  .faq .faq-icon::after {
+    rotate: 90deg;
+    transition: rotate var(--dur-base) var(--ease-out);
+  }
+  .faq details[open] .faq-icon::after {
+    rotate: 0deg;
+  }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 380ms var(--ease-out),
+      content-visibility 380ms allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+  }
+  .faq .faq-body {
+    padding: 0 0 1.4rem;
+    max-width: 62ch;
+    color: var(--on-surface-muted);
+  }
+
+  /* ---------- chips / segmented control ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--on-surface);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    text-decoration: none;
+    background: transparent;
+    transition: background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base), color var(--dur-base);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover {
+    box-shadow: inset 0 0 0 1px var(--on-surface);
+  }
+  .chip[aria-pressed="true"],
+  .chip[data-state="active"] {
+    background: var(--on-surface);
+    color: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--on-surface);
+  }
+
+  /* ---------- small arch glyph used in links ---------- */
+  .arch-dot {
+    display: inline-block;
+    width: 0.62em;
+    height: 0.78em;
+    border-radius: 1em 1em 1px 1px;
+    border: 1.5px solid currentColor;
+    flex: none;
+  }
+
+  /* ---------- status pill ---------- */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+  .status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--status-color, currentColor);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-color, currentColor) 22%, transparent);
+  }
+  .status[data-open="true"] {
+    --status-color: var(--color-lime);
+  }
+  .status[data-open="false"] {
+    --status-color: var(--color-ochre);
+  }
+
+  /* ---------- hours table ---------- */
+  .hours {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours th,
+  .hours td {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    font-weight: 400;
+  }
+  .hours td {
+    text-align: right;
+  }
+  .hours tr[data-today="true"] th,
+  .hours tr[data-today="true"] td {
+    font-weight: 600;
+  }
+  .hours tr[data-today="true"] th::after {
+    content: attr(data-today-label);
+    margin-left: 0.6em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1em 0.5em;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1px currentColor;
+    vertical-align: 0.12em;
+  }
+}
