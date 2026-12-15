@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# per-agent build dirs, test output
+/.next-*/
+/test-results/
+/playwright-report/
+/blob-report/
+/.pglite/
+*.tsbuildinfo
+.env*.local
+/docs/references/

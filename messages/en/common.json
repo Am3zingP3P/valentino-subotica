@@ -1,0 +1,29 @@
+{
+  "skipToContent": "Skip to content",
+  "languageName": { "hu": "Magyar", "sr": "Srpski", "en": "English" },
+  "languageShort": { "hu": "HU", "sr": "SR", "en": "EN" },
+  "languageSwitcherLabel": "Choose language",
+  "nav": {
+    "home": "Home",
+    "men": "Men",
+    "women": "Women",
+    "services": "Services",
+    "team": "Team",
+    "gallery": "Gallery",
+    "about": "About",
+    "contact": "Contact",
+    "book": "Book",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "cta": { "book": "Book an appointment", "services": "Services", "call": "Call", "directions": "Get directions" },
+  "preview": {
+    "banner": "Preview: services, prices and team are samples until the salon confirms them.",
+    "sample": "Sample",
+    "samplePrices": "Sample prices – not yet confirmed by the salon"
+  },
+  "price": { "from": "from {price}", "onConsultation": "On consultation", "currency": "RSD" },
+  "duration": { "minutes": "{count} min" },
+  "hours": { "closed": "Closed", "today": "Today", "openNow": "Open now", "closedNow": "Closed now" },
+  "days": { "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday", "7": "Sunday" }
+}

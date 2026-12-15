@@ -1,0 +1,29 @@
+{
+  "skipToContent": "Ugrás a tartalomra",
+  "languageName": { "hu": "Magyar", "sr": "Srpski", "en": "English" },
+  "languageShort": { "hu": "HU", "sr": "SR", "en": "EN" },
+  "languageSwitcherLabel": "Nyelv kiválasztása",
+  "nav": {
+    "home": "Kezdőlap",
+    "men": "Férfi",
+    "women": "Női",
+    "services": "Szolgáltatások",
+    "team": "Csapat",
+    "gallery": "Galéria",
+    "about": "Rólunk",
+    "contact": "Kapcsolat",
+    "book": "Időpontfoglalás",
+    "menu": "Menü",
+    "close": "Bezárás"
+  },
+  "cta": { "book": "Időpontot foglalok", "services": "Szolgáltatások", "call": "Hívás", "directions": "Útvonaltervezés" },
+  "preview": {
+    "banner": "Előnézet: a szolgáltatások, árak és a csapat egyelőre mintaadatok, amíg a szalon jóvá nem hagyja őket.",
+    "sample": "Minta",
+    "samplePrices": "Minta árak – a szalon még nem erősítette meg"
+  },
+  "price": { "from": "{price} -tól", "onConsultation": "Konzultáció alapján", "currency": "RSD" },
+  "duration": { "minutes": "{count} perc" },
+  "hours": { "closed": "Zárva", "today": "Ma", "openNow": "Most nyitva", "closedNow": "Most zárva" },
+  "days": { "1": "Hétfő", "2": "Kedd", "3": "Szerda", "4": "Csütörtök", "5": "Péntek", "6": "Szombat", "7": "Vasárnap" }
+}

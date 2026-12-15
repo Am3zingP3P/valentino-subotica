@@ -1,0 +1,40 @@
+/*
+ * Valentino design tokens (palette derived from the real salon photos, see docs/PLAN.md). Single source of truth.
+ * Tailwind 4 reads these through @theme in globals.css.
+ */
+@theme {
+  /* Taken from the real salon: saffron walls, lime back room, gilded mirrors, wood + black chairs */
+  --color-ivory: #faf5ea;
+  --color-butter: #f6e7bf;
+  --color-saffron: #e0a526;
+  --color-ochre: #c9861a;
+  --color-green: #3e5a2b;
+  --color-lime: #a6c43b; /* tiny accents only, never text */
+  --color-gilt: #b89456;
+  --color-walnut: #5b4636;
+  --color-espresso: #2a211c;
+  --color-charcoal: #1c1b1a;
+  --color-line: rgb(42 33 28 / 0.14);
+  --color-line-dark: rgb(244 239 231 / 0.16);
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-arch: 999px 999px 0 0;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+
+  --header-h: 72px;
+  --container: 1320px;
+  --gutter: clamp(20px, 4vw, 48px);
+}

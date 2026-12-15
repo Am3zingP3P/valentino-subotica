@@ -1,0 +1,29 @@
+{
+  "skipToContent": "Pređi na sadržaj",
+  "languageName": { "hu": "Magyar", "sr": "Srpski", "en": "English" },
+  "languageShort": { "hu": "HU", "sr": "SR", "en": "EN" },
+  "languageSwitcherLabel": "Izbor jezika",
+  "nav": {
+    "home": "Početna",
+    "men": "Muškarci",
+    "women": "Žene",
+    "services": "Usluge",
+    "team": "Tim",
+    "gallery": "Galerija",
+    "about": "O nama",
+    "contact": "Kontakt",
+    "book": "Zakazivanje",
+    "menu": "Meni",
+    "close": "Zatvori"
+  },
+  "cta": { "book": "Zakaži termin", "services": "Usluge", "call": "Pozovi", "directions": "Uputstva za dolazak" },
+  "preview": {
+    "banner": "Pregled: usluge, cene i tim su za sada primeri, dok ih salon ne potvrdi.",
+    "sample": "Primer",
+    "samplePrices": "Primer cena – salon ih još nije potvrdio"
+  },
+  "price": { "from": "od {price}", "onConsultation": "Po dogovoru", "currency": "RSD" },
+  "duration": { "minutes": "{count} min" },
+  "hours": { "closed": "Zatvoreno", "today": "Danas", "openNow": "Sada otvoreno", "closedNow": "Sada zatvoreno" },
+  "days": { "1": "Ponedeljak", "2": "Utorak", "3": "Sreda", "4": "Četvrtak", "5": "Petak", "6": "Subota", "7": "Nedelja" }
+}
