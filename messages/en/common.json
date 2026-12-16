@@ -18,6 +18,7 @@
   },
   "cta": { "book": "Book an appointment", "services": "Services", "call": "Call", "directions": "Get directions" },
   "preview": {
+    "label": "Preview",
     "banner": "Preview: services, prices and team are samples until the salon confirms them.",
     "sample": "Sample",
     "samplePrices": "Sample prices – not yet confirmed by the salon"

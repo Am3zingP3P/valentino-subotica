@@ -5,6 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import "@fontsource-variable/cormorant-garamond/wght.css";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/onest/wght.css";
+import "@/styles/fonts-fix.css";
 import { hreflang, routing } from "@/i18n/routing";
 import { salon } from "@/content/salon";
 import { buildLayoutMetadata, siteViewport } from "@/lib/seo/metadata";
@@ -45,9 +46,9 @@ export default async function LocaleLayout({
             {t("skipToContent")}
           </a>
           {salon.sampleContent ? (
-            <div className="preview-banner" role="note">
+            <aside className="preview-banner" aria-label={t("preview.label")}>
               <div className="container-v">{t("preview.banner")}</div>
-            </div>
+            </aside>
           ) : null}
           <SiteHeader />
           <main id="main" tabIndex={-1}>

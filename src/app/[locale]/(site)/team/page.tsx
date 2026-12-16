@@ -36,7 +36,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
               .sort((a, b) => a.sort - b.sort);
             if (!members.length) return null;
             return (
-              <section key={d.id} aria-labelledby={`team-${d.id}`} className={i > 0 ? "mt-24" : undefined}>
+              <section key={d.id} aria-labelledby={`team-${d.id}`} className={i > 0 ? "team-dept mt-24" : "team-dept"}>
                 <div className="section-head">
                   <SectionLabel>{d.tagline[locale]}</SectionLabel>
                   <h2 id={`team-${d.id}`} className="t-d1">

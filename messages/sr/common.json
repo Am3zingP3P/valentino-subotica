@@ -18,6 +18,7 @@
   },
   "cta": { "book": "Zakaži termin", "services": "Usluge", "call": "Pozovi", "directions": "Uputstva za dolazak" },
   "preview": {
+    "label": "Pregled",
     "banner": "Pregled: usluge, cene i tim su za sada primeri, dok ih salon ne potvrdi.",
     "sample": "Primer",
     "samplePrices": "Primer cena – salon ih još nije potvrdio"

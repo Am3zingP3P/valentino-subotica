@@ -100,7 +100,8 @@ export function SuccessView({
       </span>
       <SectionLabel>{t("eyebrow")}</SectionLabel>
       <h1 className="bk-title" ref={headingRef} tabIndex={-1} data-step="outcome">
-        {t("title", { name: booking.customerName.split(" ")[0] })}
+        {/* Full name: the first word is the surname in Hungarian ("Kovács Anna"), so it cannot be used as a greeting. */}
+        {t("title", { name: booking.customerName })}
       </h1>
       <p className="bk-intro">
         {t("body")} {email ? t("emailSent", { email }) : null}

@@ -10,7 +10,7 @@ import { LinkButton, AnchorButton } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { SampleBadge } from "@/components/ui/Price";
 import { PhoneIcon } from "@/components/ui/Icons";
-import type { SalonImageId } from "./salon-images";
+import { salonImage, type SalonImageId } from "./salon-images";
 import { CtaBand, PageHero, ServiceRow, StaffCard } from "./blocks";
 import { StickyBookBar } from "./StickyBookBar";
 
@@ -152,7 +152,8 @@ export async function DepartmentPage({ dept, locale }: { dept: DepartmentId; loc
                 key={id}
                 id={id}
                 shape={i % 2 === 0 ? "arch" : "rect"}
-                ratio={i % 2 === 0 ? 0.75 : 0.9}
+                // rect slots follow a landscape photo's own ratio (up to 1.2) so small files are not blown up
+                ratio={i % 2 === 0 ? 0.75 : Math.min(1.2, Math.max(0.9, salonImage(id).width / salonImage(id).height))}
                 gilt={i % 2 === 0}
                 sizes="(min-width: 768px) 24vw, 46vw"
               />

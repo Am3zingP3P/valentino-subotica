@@ -81,7 +81,7 @@
     "invalid_email": "Please enter a valid e-mail address.",
     "invalid_phone": "Please enter a valid phone number.",
     "invalid_time": "Please choose a valid date and time.",
-    "invalid_hours": "Check the opening hours: the end must be after the start.",
+    "invalid_hours": "Check the times: the end must be after the start.",
     "invalid_break": "Breaks must be inside the working hours.",
     "invalid_range": "The end must be after the start.",
     "invalid_date": "Please choose a date.",

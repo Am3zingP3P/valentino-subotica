@@ -65,7 +65,7 @@ export function renderBookingEmail(
     `${t("directions")}: ${salon.googleDirectionsUrl}`,
     t("callUs", { phone: salon.phone.display }),
     "",
-    "— Valentino, " + address,
+    "– Valentino, " + address,
     t("footer"),
   ].join("\n");
 

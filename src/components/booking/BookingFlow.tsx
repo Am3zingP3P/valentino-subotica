@@ -55,7 +55,11 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
 
   // ---------- state derived from the URL (deep-linkable, back button works) ----------
   const servicesById = useMemo(() => new Map(catalog.services.map((s) => [s.id, s])), [catalog.services]);
-  const serviceIds = useMemo(() => [...new Set(sp.getAll("service"))].filter((id) => servicesById.has(id)), [sp, servicesById]);
+  // Only services that can really be booked online (deep links to consultation-only or inactive services are ignored).
+  const serviceIds = useMemo(
+    () => [...new Set(sp.getAll("service"))].filter((id) => { const s = servicesById.get(id); return !!s && s.active && !s.requiresConsultation; }),
+    [sp, servicesById],
+  );
   const selected = serviceIds.map((id) => servicesById.get(id)!) as Service[];
   const deptParam = sp.get("dept");
   const dept: DepartmentId | null =
@@ -151,7 +155,9 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
       staffParam && staffParam !== "any" && ids.length
         ? qualifiedStaff(catalog, next, next[0].department).some((m) => m.id === staffParam)
         : staffParam === "any";
-    navigate({ service: ids, staff: stillQualified ? staffParam : null, time: null }, true);
+    // Pin the step: without it a deep link (?dept=…) would jump to the next step on the first tap and
+    // make combining services impossible.
+    navigate({ service: ids, staff: stillQualified ? staffParam : null, time: null, step: "services" }, true);
   };
 
   const chooseStaff = (id: string) => navigate({ staff: id, time: null, step: "datetime" });

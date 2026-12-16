@@ -451,6 +451,20 @@
   .footer-note {
     max-width: 80ch;
   }
+  /* touch: every footer / menu link gets a 44px target (PLAN quality bar) */
+  @media (pointer: coarse) {
+    .footer-links li a,
+    .footer-legal a,
+    .footer-col .link,
+    .menu-col-head h3 a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .footer-col .mt-1 {
+      margin-top: 0;
+    }
+  }
 
   /* ================= sticky mobile booking bar ================= */
   .sticky-book {
@@ -720,7 +734,14 @@
     color: inherit;
     text-decoration: none;
     gap: 2rem;
-    align-content: space-between;
+    /* mirror on top, text below; the CTA sits at the bottom, so both cards' titles line up
+       even when one description is a line longer */
+    grid-template-rows: auto 1fr;
+  }
+  .dept-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .dept-link:focus-visible {
     outline-offset: -6px;
@@ -757,7 +778,8 @@
     max-width: 28em;
   }
   .dept-cta {
-    margin-top: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
   }
   .dept-men {
     --surface: var(--color-saffron);
@@ -824,6 +846,10 @@
     .menu-cols {
       grid-template-columns: 1fr 1fr;
     }
+  }
+  /* the dialog scrolls on short screens: keep the grain on the viewport, not on the first screenful */
+  .menu-dialog.grain::before {
+    position: fixed;
   }
   .menu-col-head {
     display: flex;
@@ -944,6 +970,8 @@
     letter-spacing: -0.04em;
     color: var(--color-espresso);
     margin-top: 1.5rem;
+    /* lining figures: Cormorant's default old-style 9 descends into the stars line below */
+    font-variant-numeric: lining-nums;
   }
   .reviews-stars {
     display: flex;
@@ -1166,6 +1194,24 @@
   @media (min-width: 1024px) {
     .staff-grid--4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* team page: department title on the left, cards on the right, so two sample profiles
+     do not leave two thirds of a wide row empty */
+  @media (min-width: 1024px) {
+    .team-dept {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+    .team-dept > .section-head {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      margin-bottom: 0;
+    }
+    .team-dept > .staff-grid--4 {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
     }
   }
   .staff-card {
@@ -1401,6 +1447,11 @@
     position: relative;
     min-height: 0;
   }
+  .lightbox-frame {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
   .lightbox-stage img {
     object-fit: contain;
   }
@@ -1464,7 +1515,9 @@
   }
   .boombox-stage {
     position: relative;
-    width: min(100%, 26rem);
+    /* the photo file is 290px wide: keep it near 1:1, and leave room on the right for the 3D accent
+       on narrow screens (it hangs 18% past the photo's edge) */
+    width: min(78%, 22rem);
   }
   /* the 3D boombox floats off the photo's top-right corner; without WebGL the photo stands alone */
   .boombox-stage > .boombox-3d {

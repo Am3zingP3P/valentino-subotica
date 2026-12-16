@@ -122,7 +122,7 @@
     "contact": "Kontakt",
     "note": "Napomena",
     "policy": "Termin možete besplatno otkazati ili pomeriti online najkasnije {hours, plural, one {# sat} few {# sata} other {# sati}} pre početka. Posle toga nas, molimo vas, pozovite.",
-    "payment": "Plaćate u salonu — nema online plaćanja.",
+    "payment": "Plaćate u salonu – nema online plaćanja.",
     "submit": "Potvrdi zakazivanje",
     "submitting": "Čuvamo vaš termin…"
   },
@@ -141,7 +141,7 @@
     "emailSent": "Detalje smo poslali i na {email}.",
     "addToCalendar": "Dodaj u kalendar",
     "manage": "Izmeni ili otkaži",
-    "manageHint": "Sačuvajte ovaj link — preko njega možete da izmenite ili otkažete termin:",
+    "manageHint": "Sačuvajte ovaj link – preko njega možete da izmenite ili otkažete termin:",
     "copy": "Kopiraj link",
     "copied": "Link je kopiran",
     "directions": "Kako do nas",
@@ -169,7 +169,7 @@
       "no_show": "Propušteno"
     },
     "deadline": "Online izmena ili otkazivanje moguće je do {deadline}.",
-    "tooLate": "Manje od {hours, plural, one {# sata} few {# sata} other {# sati}} pre termina izmene online više nisu moguće. Pozovite nas na {phone}.",
+    "tooLate": "Kada je do termina ostalo manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, izmene online više nisu moguće. Pozovite nas na {phone}.",
     "notReschedulable": "Ovaj termin ne može da se pomeri online. Pozovite nas na {phone}.",
     "inactive": "Ovaj termin više ne može da se menja.",
     "cancel": "Otkaži termin",
@@ -184,7 +184,7 @@
     "rescheduleSameStaff": "Novi termin je kod istog frizera.",
     "rescheduleConfirm": "Pomeri na {date}, {time}",
     "rescheduling": "Pomeramo termin…",
-    "rescheduled": "Gotovo — vaš termin je pomeren.",
+    "rescheduled": "Gotovo – vaš termin je pomeren.",
     "closeReschedule": "Zadrži trenutni termin",
     "bookAgain": "Zakaži novi termin",
     "addToCalendar": "Dodaj u kalendar"
@@ -201,7 +201,7 @@
       "intro": "Zdravo, {name}, vaš termin je pomeren. Novi detalji:"
     },
     "cancellation": {
-      "subject": "Vaš termin {date} je otkazan",
+      "subject": "Otkazan termin: {date}",
       "heading": "Vaš termin je otkazan",
       "intro": "Zdravo, {name}, vaš termin je otkazan. Nadamo se da se vidimo neki drugi put."
     },

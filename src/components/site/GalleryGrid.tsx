@@ -41,7 +41,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
         {(["all", "salon", "people"] as const).map((f) => (
           <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
             {t(`filters.${f}`)}
-            <span className="ml-2 opacity-60 t-num" aria-hidden="true">
+            <span className="ml-2 opacity-75 t-num" aria-hidden="true">
               {f === "all" ? photos.length : photos.filter((p) => p.category === f).length}
             </span>
           </button>
@@ -107,7 +107,18 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
             </div>
             <div className="lightbox-stage">
               {current ? (
-                <Image key={current.id} src={current.src} alt={current.alt} fill sizes="100vw" placeholder="blur" blurDataURL={current.blurDataURL} />
+                // the phone photos are small: never show them above ~1.25x their own pixels
+                <div className="lightbox-frame" style={{ maxWidth: Math.round(current.width * 1.25), maxHeight: Math.round(current.height * 1.25) }}>
+                  <Image
+                    key={current.id}
+                    src={current.src}
+                    alt={current.alt}
+                    fill
+                    sizes={`min(100vw, ${Math.round(current.width * 1.25)}px)`}
+                    placeholder="blur"
+                    blurDataURL={current.blurDataURL}
+                  />
+                </div>
               ) : null}
             </div>
             <div>

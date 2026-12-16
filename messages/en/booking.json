@@ -121,8 +121,8 @@
     "total": "Total",
     "contact": "Contact",
     "note": "Note",
-    "policy": "You can cancel or reschedule online free of charge up to {hours} hours before your appointment. After that, please call us.",
-    "payment": "You pay at the salon — no online payment.",
+    "policy": "You can cancel or reschedule online free of charge up to {hours, plural, one {# hour} other {# hours}} before your appointment. After that, please call us.",
+    "payment": "You pay at the salon – there is no online payment.",
     "submit": "Confirm booking",
     "submitting": "Saving your booking…"
   },
@@ -141,7 +141,7 @@
     "emailSent": "We've also sent the details to {email}.",
     "addToCalendar": "Add to calendar",
     "manage": "Change or cancel",
-    "manageHint": "Keep this link — you can use it to change or cancel your appointment:",
+    "manageHint": "Keep this link – you can use it to change or cancel your appointment:",
     "copy": "Copy link",
     "copied": "Link copied",
     "directions": "Get directions",
@@ -169,7 +169,7 @@
       "no_show": "Missed"
     },
     "deadline": "You can change or cancel online until {deadline}.",
-    "tooLate": "Online changes are no longer possible less than {hours} hours before the appointment. Please call us on {phone}.",
+    "tooLate": "Online changes are no longer possible less than {hours, plural, one {# hour} other {# hours}} before the appointment. Please call us on {phone}.",
     "notReschedulable": "This appointment can't be moved online. Please call us on {phone}.",
     "inactive": "This appointment can no longer be changed.",
     "cancel": "Cancel appointment",
@@ -184,7 +184,7 @@
     "rescheduleSameStaff": "The new time is with the same stylist.",
     "rescheduleConfirm": "Move to {date}, {time}",
     "rescheduling": "Moving your appointment…",
-    "rescheduled": "Done — your appointment has been moved.",
+    "rescheduled": "Done – your appointment has been moved.",
     "closeReschedule": "Keep the current time",
     "bookAgain": "Book a new appointment",
     "addToCalendar": "Add to calendar"
@@ -220,7 +220,7 @@
       "priceOnSite": "on consultation"
     },
     "manage": "Change or cancel",
-    "manageHint": "You can change or cancel online up to {hours} hours before the appointment.",
+    "manageHint": "You can change or cancel online up to {hours, plural, one {# hour} other {# hours}} before the appointment.",
     "directions": "Directions",
     "callUs": "Questions? Call us on {phone}.",
     "bookAgain": "Book again",

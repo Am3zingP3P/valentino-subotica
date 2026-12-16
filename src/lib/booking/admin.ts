@@ -338,9 +338,16 @@ export function slugify(value: string): string {
     .slice(0, 60);
 }
 
+/** Server-side length caps for translated texts (the form limits are only a convenience). */
+function l10nTooLong(value: L10n | null | undefined, max: number): boolean {
+  return !!value && Object.values(value).some((v) => typeof v !== "string" || v.length > max);
+}
+
 export async function saveService(db: Db, user: SessionUser, input: ServiceInput): Promise<AdminResult<{ id: string }>> {
   if (!can(user, "services.manage")) return { ok: false, error: "forbidden" };
   if (!input.name.hu?.trim() || !input.name.sr?.trim() || !input.name.en?.trim()) return { ok: false, error: "names_required" };
+  if (l10nTooLong(input.name, 120) || l10nTooLong(input.description, 400) || !["men", "women"].includes(input.department)) return { ok: false, error: "invalid" };
+  if (!Array.isArray(input.staffIds) || !Number.isInteger(input.sort)) return { ok: false, error: "invalid" };
   if (!(input.durationMin >= 5 && input.durationMin <= 600) || !(input.bufferMin >= 0 && input.bufferMin <= 120)) return { ok: false, error: "invalid_duration" };
   if (input.priceRsd != null && !(input.priceRsd >= 0 && input.priceRsd <= 1_000_000)) return { ok: false, error: "invalid_price" };
   const isNew = !input.id;
@@ -422,6 +429,9 @@ export async function saveStaff(db: Db, user: SessionUser, input: StaffInput): P
   if (!can(user, "staff.manage")) return { ok: false, error: "forbidden" };
   const name = input.displayName.trim();
   if (name.length < 1 || name.length > 80) return { ok: false, error: "invalid_name" };
+  if (l10nTooLong(input.role, 120) || l10nTooLong(input.bio, 1000) || !["men", "women", "both"].includes(input.department) || !Array.isArray(input.serviceIds)) {
+    return { ok: false, error: "invalid" };
+  }
   const isNew = !input.id;
   const base = slugify(name) || "staff";
   const id = input.id || `${base}-${randomUUID().slice(0, 4)}`;

@@ -721,7 +721,7 @@
   .adm-auth-card .adm-sub {
     text-align: center;
   }
-  .adm-auth-card a {
+  .adm-auth-card a:not(.adm-btn) {
     color: var(--color-green);
   }
 }

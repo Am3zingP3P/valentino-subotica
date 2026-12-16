@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <p className="t-lead t-muted">{t("placeBody2")}</p>
           </div>
           <div className="story-media">
-            <Photo id="wall-clock" shape="round" ratio={1} gilt sizes="(min-width: 1024px) 26vw, 70vw" className="w-[min(100%,24rem)]" />
+            <Photo id="wall-clock" shape="round" ratio={1} gilt sizes="(min-width: 1024px) 26vw, 70vw" className="w-[min(80%,18rem)]" />
           </div>
         </Container>
       </Section>

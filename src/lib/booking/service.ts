@@ -253,7 +253,15 @@ export async function createBooking(db: Db | null, raw: unknown, ctx: RequestCon
 
   const schedule = await loadSchedule(db, base.staffIds, range);
   const slot = freeStaffAt({ ...base, ...schedule }, input.date, input.time);
-  if (!slot) return { ok: false, code: "slot_taken", alternatives: await alternativesFor(db, catalog, sel, input.date, input.time, now) };
+  // A slot that looks taken may have been taken by a parallel copy of this very request (double tap):
+  // answer with that booking instead of "slot taken".
+  const taken = async (): Promise<WithNotify<CreateBookingResult>> =>
+    (await replayByKey(db, input, secret, now)) ?? {
+      ok: false,
+      code: "slot_taken",
+      alternatives: await alternativesFor(db, catalog, sel, input.date, input.time, now),
+    };
+  if (!slot) return taken();
 
   for (const staffId of orderCandidates(slot.staffIds, schedule.busy, input.date)) {
     try {
@@ -275,7 +283,7 @@ export async function createBooking(db: Db | null, raw: unknown, ctx: RequestCon
       throw error;
     }
   }
-  return { ok: false, code: "slot_taken", alternatives: await alternativesFor(db, catalog, sel, input.date, input.time, now) };
+  return taken();
 }
 
 async function replayByKey(db: Queryable, input: BookingInput, secret: string, now: Date): Promise<WithNotify<CreateBookingResult> | null> {

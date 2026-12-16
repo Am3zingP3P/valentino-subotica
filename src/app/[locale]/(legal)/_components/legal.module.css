@@ -459,3 +459,19 @@
     margin-top: 3rem;
   }
 }
+
+/* touch: 44px targets for breadcrumbs and the table of contents (PLAN quality bar) */
+@media (pointer: coarse) {
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .crumbs {
+    align-items: center;
+  }
+  .tocList a {
+    min-height: 44px;
+    align-content: center;
+  }
+}

@@ -44,6 +44,9 @@ export function Photo({
   const img = salonImage(id);
   const r = ratio ?? img.width / img.height;
   const shapeClass = shape === "rect" ? "" : shape === "round" ? "round" : shape;
+  // object-fit: cover in a frame narrower than the photo crops by height, so the browser needs a
+  // proportionally wider file than the frame width the caller described in `sizes`.
+  const coverScale = Math.max(1, img.width / img.height / r);
   return (
     <div
       className={cx("frame-img", shapeClass, gilt && "gilt", className)}
@@ -54,7 +57,7 @@ export function Photo({
           src={img.src}
           alt={decorative ? "" : t(id)}
           fill
-          sizes={sizes}
+          sizes={scaleSizes(sizes, coverScale)}
           placeholder={eager ? "empty" : "blur"}
           blurDataURL={img.blurDataURL}
           {...(eager ? { preload: true, fetchPriority: "high" as const } : { loading: "lazy" as const })}
@@ -64,4 +67,15 @@ export function Photo({
       </div>
     </div>
   );
+}
+
+/** Multiplies every source-size length in a `sizes` string (e.g. "(min-width: 1024px) 22vw, 60vw"). */
+function scaleSizes(sizes: string, k: number) {
+  if (k <= 1.02) return sizes;
+  return sizes
+    .split(",")
+    .map((part) =>
+      part.replace(/(\d+(?:\.\d+)?)(vw|px)\s*$/, (_, n: string, unit: string) => `${Math.round(Number(n) * k)}${unit}`),
+    )
+    .join(",");
 }

@@ -18,6 +18,7 @@
   },
   "cta": { "book": "Időpontot foglalok", "services": "Szolgáltatások", "call": "Hívás", "directions": "Útvonaltervezés" },
   "preview": {
+    "label": "Előnézet",
     "banner": "Előnézet: a szolgáltatások, árak és a csapat egyelőre mintaadatok, amíg a szalon jóvá nem hagyja őket.",
     "sample": "Minta",
     "samplePrices": "Minta árak – a szalon még nem erősítette meg"

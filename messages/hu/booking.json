@@ -84,7 +84,7 @@
     "name": "Teljes név",
     "phone": "Telefonszám",
     "phoneHint": "Például 064 123 4567 vagy +36 30 123 4567. Csak akkor hívjuk, ha valami változik.",
-    "email": "E-mail",
+    "email": "E-mail-cím",
     "emailHint": "A visszaigazoláshoz és egy előző napi emlékeztetőhöz.",
     "optional": "nem kötelező",
     "note": "Megjegyzés a szalonnak",
@@ -201,7 +201,7 @@
       "intro": "Kedves {name}! Az időpontját áthelyeztük. Az új részletek:"
     },
     "cancellation": {
-      "subject": "A(z) {date} napi időpontját lemondtuk",
+      "subject": "Lemondott időpont: {date}",
       "heading": "Időpontját lemondtuk",
       "intro": "Kedves {name}! Az időpontját lemondtuk. Reméljük, máskor találkozunk."
     },

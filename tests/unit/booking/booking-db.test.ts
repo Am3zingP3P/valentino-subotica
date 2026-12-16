@@ -132,6 +132,19 @@ describe("createBooking", () => {
     expect(n).toBe(1);
   });
 
+  it("double tap: two simultaneous first requests with the same idempotency key → both succeed, one booking", async () => {
+    for (const staffId of ["sample-barber-1", "any"]) {
+      await db.query(sql`delete from appointment_services`);
+      await db.query(sql`delete from appointments`);
+      const body = input({ staffId });
+      const [a, b] = await Promise.all([createBooking(db, body, ctx()), createBooking(db, body, ctx())]);
+      expect(a.ok && b.ok).toBe(true);
+      if (a.ok && b.ok) expect(a.manageToken).toBe(b.manageToken);
+      const [{ n }] = await db.query<{ n: number }>(sql`select count(*)::int as n from appointments`);
+      expect(n).toBe(1);
+    }
+  });
+
   it("respects the cleanup buffer between appointments", async () => {
     expect((await createBooking(db, input(), ctx())).ok).toBe(true);
     const next = await createBooking(db, input({ time: "10:30" }), ctx());
