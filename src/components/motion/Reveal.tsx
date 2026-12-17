@@ -9,7 +9,7 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
-import { isIntroDone, prefersReducedMotion, subscribeIntro } from "./intro";
+import { isIntroDone, isPageCovered, prefersReducedMotion, subscribeIntro, subscribePageLift } from "./intro";
 
 /**
  * Reveals (skill §Motion 3), played once via IntersectionObserver.
@@ -28,11 +28,14 @@ function useReveal(waitForIntro: boolean) {
     }
     let seen = false;
     let ready = !waitForIntro || isIntroDone();
+    // during a page-curtain navigation, hold everything until the curtain starts to lift
+    let lifted = !isPageCovered();
     const play = () => {
-      if (seen && ready) {
+      if (seen && ready && lifted) {
         el.dataset.in = "true";
         io.disconnect();
         unsub();
+        unsubLift();
       }
     };
     const io = new IntersectionObserver(
@@ -49,9 +52,14 @@ function useReveal(waitForIntro: boolean) {
       ready = true;
       play();
     });
+    const unsubLift = subscribePageLift(() => {
+      lifted = true;
+      play();
+    });
     return () => {
       io.disconnect();
       unsub();
+      unsubLift();
     };
   }, [waitForIntro]);
   return ref;

@@ -108,10 +108,6 @@
     padding-bottom: 2px;
     transition: background-size var(--dur-base) var(--ease-out);
   }
-  .pg-link:hover .pg-link-text {
-    background-size: 0% 1px;
-    background-position: 100% 100%;
-  }
   .pg-link .btn-arrow {
     transition: transform var(--dur-base) var(--ease-out);
   }

@@ -150,9 +150,6 @@
     padding-bottom: 2px;
     transition: background-size 420ms var(--ease-out);
   }
-  .link-cta:hover .link-cta-text {
-    background-size: 35% 1px;
-  }
   .link-cta .arch-dot,
   .link-cta .btn-arrow {
     transition: transform var(--dur-base) var(--ease-out);

@@ -47,11 +47,11 @@ export function MapBlock({ className }: { className?: string }) {
               <circle r="36" fill="none" stroke="rgb(239 233 225 / 0.12)" />
               <circle r="9" fill="none" stroke="#a39a8f" strokeWidth="1.2" />
               <circle r="2.5" fill="#a39a8f" />
-              <text y="-66" textAnchor="middle" fontSize="13" fill="#a39a8f">
+              <text y="-66" textAnchor="middle" fontSize="13" fill="#c9c0b4">
                 {t("park")}
               </text>
             </g>
-            <text x="300" y="325" fontSize="13" fill="#a39a8f">
+            <text x="300" y="325" fontSize="13" fill="#c9c0b4">
               {t("square")}
             </text>
             {/* pin: the arch */}
@@ -64,7 +64,7 @@ export function MapBlock({ className }: { className?: string }) {
               </text>
             </g>
             {/* compass */}
-            <g transform="translate(760 410)" fill="#a39a8f" fontSize="12">
+            <g transform="translate(760 410)" fill="#c9c0b4" fontSize="12">
               <path d="M0 -24L5 -8L0 -11L-5 -8Z" />
               <text x="0" y="8" textAnchor="middle">
                 N

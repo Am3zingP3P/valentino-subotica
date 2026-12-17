@@ -79,7 +79,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       />
       <section className="world-dark pg-frame">
         <div className="container-v">
-          <div className="world-cream pg-panel">
+          <div className="world-cream pg-panel" data-settle="">
             <ServicesTabs panels={panels} tabsLabel={t("tabsLabel")} categoriesLabel={t("categoriesLabel")} />
           </div>
         </div>

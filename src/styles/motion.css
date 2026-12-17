@@ -159,23 +159,132 @@ html.js[data-intro="done"] [data-wm-reveal] .v-wordmark-letter {
     animation: arch-open 1300ms var(--ease-arch) 80ms both;
   }
 
-  @supports (animation-timeline: view()) {
-    .reveal-unveil {
-      animation: unveil linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
+  /* micro: underline redraw — retracts to the right, draws back in from the left */
+  .pg-link:hover .pg-link-text,
+  .link-cta:hover .link-cta-text,
+  .link-draw:hover {
+    animation: ul-redraw 640ms var(--ease-out) both;
   }
+}
 
-  ::view-transition-old(.page) {
-    animation: vt-fade-out 180ms var(--ease-out) both;
+/* ---------- page curtain (PageCurtain.tsx) ---------- */
+.pt-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  color: var(--color-fog);
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate3d(0, 110%, 0);
+  will-change: transform;
+  contain: layout style;
+}
+.pt-curtain[data-state="on"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* arched leading / trailing edges: ellipses centred on the panel's top and bottom lines */
+.pt-edge {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 18vh;
+  border-radius: 50%;
+  background: inherit;
+  transform: scaleY(0);
+}
+.pt-edge-top {
+  top: -9vh;
+}
+.pt-edge-bottom {
+  bottom: -9vh;
+}
+/* hairline ember rim on the leading arch, like the arch frames */
+.pt-edge-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border-top: 1px solid color-mix(in srgb, var(--color-ember) 70%, transparent);
+}
+/* the mark only shows if a slow network keeps the curtain down */
+.pt-mark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.2em;
+  font-weight: 600;
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+  letter-spacing: -0.03em;
+  opacity: 0;
+}
+.pt-curtain[data-state="on"] .pt-mark {
+  animation: pt-mark 400ms var(--ease-out) 500ms both;
+}
+@keyframes pt-mark {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
-  ::view-transition-new(.page) {
-    animation: vt-fade-in 420ms var(--ease-out) 80ms both;
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- photo unveil (ScrollFx.tsx): clip from the bottom + settle 1.12 → 1, once ---------- */
+html.js [data-unveil] {
+  transition:
+    clip-path 1100ms cubic-bezier(0.77, 0, 0.18, 1),
+    transform 1500ms var(--ease-out);
+  transition-delay: var(--uv-delay, 0ms);
+}
+html.js [data-unveil="armed"] {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.12);
+}
+html.js [data-unveil="in"] {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+/* ---------- dark → cream panels that settle in (ScrollFx.tsx scrubs the scale) ---------- */
+[data-settle] {
+  transform-origin: 50% 0;
+}
+section.pg-chapter[data-settle] {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+@keyframes ul-redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+  46% {
+    background-position: 0% 100%;
+    background-size: 0% 1px;
+  }
+  100% {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pt-curtain {
+    display: none;
+  }
+  html.js [data-unveil] {
+    clip-path: none !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {

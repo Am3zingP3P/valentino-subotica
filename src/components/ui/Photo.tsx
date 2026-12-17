@@ -26,6 +26,7 @@ export function Photo({
   eager = false,
   reveal = true,
   decorative = false,
+  parallax = false,
   position,
   className,
   imgClassName,
@@ -42,6 +43,8 @@ export function Photo({
   eager?: boolean;
   reveal?: boolean;
   decorative?: boolean;
+  /** large photos: drift the image ±40px max while scrolling (ScrollFx) */
+  parallax?: boolean;
   /** object-position, e.g. "50% 30%" */
   position?: string;
   className?: string;
@@ -66,6 +69,7 @@ export function Photo({
     <div
       className={cx("frame-img", shapeClass, gilt && "gilt", tone === "hover" && "photo-hover", className)}
       style={{ aspectRatio: String(r), ...style }}
+      data-parallax={parallax || undefined}
     >
       <div className={cx("absolute inset-0", reveal && "reveal-unveil")}>
         <Image

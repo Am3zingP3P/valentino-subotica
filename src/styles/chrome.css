@@ -183,6 +183,28 @@
   .nav-link[aria-current="page"]::after {
     transform: scale(1);
   }
+  /* JS: one sliding dot replaces the per-link dots (SiteHeader) */
+  .nav-desktop {
+    position: relative;
+  }
+  .nav-desktop ul[data-indicator] .nav-link::after {
+    display: none;
+  }
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 4px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--color-ember);
+    pointer-events: none;
+    transform: translateX(var(--x, 0)) scale(var(--s, 0));
+    transition: transform 520ms var(--ease-out);
+  }
+  .nav-desktop ul:not([data-indicator]) + .nav-indicator {
+    display: none;
+  }
   .header-actions {
     display: flex;
     align-items: center;

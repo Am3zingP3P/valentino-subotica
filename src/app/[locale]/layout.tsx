@@ -11,6 +11,8 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Loader } from "@/components/motion/Loader";
+import { PageCurtain } from "@/components/motion/PageCurtain";
+import { ScrollFx } from "@/components/motion/ScrollFx";
 import { INTRO_SCRIPT } from "@/components/motion/intro";
 
 export function generateStaticParams() {
@@ -58,6 +60,8 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter />
+            <PageCurtain />
+            <ScrollFx />
           </SmoothScroll>
         </NextIntlClientProvider>
       </body>

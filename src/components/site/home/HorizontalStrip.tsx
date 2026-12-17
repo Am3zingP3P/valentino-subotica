@@ -36,7 +36,8 @@ export function HorizontalStrip({
     const items = Array.from(track.children) as HTMLElement[];
 
     const setProgress = (p: number) => {
-      if (barRef.current) barRef.current.style.transform = `scaleX(${Math.max(0.02, p).toFixed(4)})`;
+      if (barRef.current)
+        barRef.current.style.transform = `scaleX(${Math.max(0.02, p).toFixed(4)})`;
       if (counterRef.current) {
         const i = Math.min(count, Math.max(1, Math.round(p * (count - 1)) + 1));
         counterRef.current.textContent = String(i).padStart(2, "0");
@@ -47,7 +48,8 @@ export function HorizontalStrip({
     const onNativeScroll = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
       setProgress(max > 0 ? viewport.scrollLeft / max : 0);
-      const mid = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
+      const mid =
+        viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
       let best: HTMLElement | null = null;
       let bestD = Infinity;
       for (const el of items) {
@@ -61,7 +63,8 @@ export function HorizontalStrip({
       const coarse = window.matchMedia("(hover: none)").matches;
       for (const el of items) {
         const photo = el.querySelector<HTMLElement>(".photo-hover");
-        if (photo) photo.dataset.active = coarse && el === best ? "true" : "false";
+        if (photo)
+          photo.dataset.active = coarse && el === best ? "true" : "false";
       }
     };
 
@@ -80,13 +83,17 @@ export function HorizontalStrip({
     }
 
     (async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
         section.dataset.pinned = "true";
-        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const distance = () =>
+          Math.max(0, track.scrollWidth - viewport.clientWidth);
         const tween = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
@@ -125,28 +132,39 @@ export function HorizontalStrip({
   }, [count]);
 
   return (
-    <section ref={sectionRef} className={`world-dark ${s.strip}`} aria-labelledby={labelledBy}>
-      <div className={`container-v ${s.stripHead}`}>{head}</div>
-      <div
-        ref={viewportRef}
-        className={s.stripViewport}
-        role="region"
-        aria-label={label}
-        tabIndex={0}
+    // GSAP wraps the pinned section in a pin-spacer; this wrapper keeps React's own DOM node outermost so
+    // unmounting on a route change never calls removeChild on a moved node.
+    <div>
+      <section
+        ref={sectionRef}
+        className={`world-dark ${s.strip}`}
+        aria-labelledby={labelledBy}
       >
-        <ul ref={trackRef} className={s.stripTrack}>
-          {children}
-        </ul>
-      </div>
-      <div className={`container-v ${s.stripFoot}`} aria-hidden="true">
-        <span className={s.stripCounter}>
-          <span ref={counterRef}>01</span>
-          <span className={s.stripTotal}> / {String(count).padStart(2, "0")}</span>
-        </span>
-        <span className={s.stripBar}>
-          <span ref={barRef} />
-        </span>
-      </div>
-    </section>
+        <div className={`container-v ${s.stripHead}`}>{head}</div>
+        <div
+          ref={viewportRef}
+          className={s.stripViewport}
+          role="region"
+          aria-label={label}
+          tabIndex={0}
+        >
+          <ul ref={trackRef} className={s.stripTrack}>
+            {children}
+          </ul>
+        </div>
+        <div className={`container-v ${s.stripFoot}`} aria-hidden="true">
+          <span className={s.stripCounter}>
+            <span ref={counterRef}>01</span>
+            <span className={s.stripTotal}>
+              {" "}
+              / {String(count).padStart(2, "0")}
+            </span>
+          </span>
+          <span className={s.stripBar}>
+            <span ref={barRef} />
+          </span>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -174,6 +174,11 @@
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
+.heroActions :global(.btn-secondary) {
+  background-color: rgb(12 11 10 / 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
 
 .callWord {
   display: none;
@@ -333,7 +338,8 @@
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgb(239 233 225 / 0.72);
+  color: rgb(239 233 225 / 0.92);
+  text-shadow: 0 1px 10px rgb(12 11 10 / 0.8), 0 1px 2px rgb(12 11 10 / 0.6);
   text-decoration: none;
 }
 .scrollCue:hover {
@@ -1211,13 +1217,33 @@
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+.ctaTitle {
+  text-shadow: 0 2px 32px rgb(12 11 10 / 0.7), 0 1px 3px rgb(12 11 10 / 0.5);
+}
 .ctaTitle :global(.headline-l2) {
-  color: var(--color-taupe-dark);
+  /* lighter taupe: the warm ink sits in the same hue band as taupe-dark */
+  color: #cdb79e;
 }
 .ctaLead {
   max-width: 28rem;
-  color: rgb(239 233 225 / 0.8);
+  color: rgb(239 233 225 / 0.94);
   font-size: 1.125rem;
+  text-shadow: 0 1px 14px rgb(12 11 10 / 0.85), 0 1px 2px rgb(12 11 10 / 0.6);
+}
+/* local shade behind the copy block so ember swirls never run straight behind the words */
+.ctaInner::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 60% at 50% 52%, rgb(12 11 10 / 0.66) 0%, rgb(12 11 10 / 0.4) 55%, rgb(12 11 10 / 0) 100%);
+}
+/* outline button over moving ink: give it a solid-enough ground */
+.ctaActions :global(.btn-secondary) {
+  background-color: rgb(12 11 10 / 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .ctaActions {
   display: flex;

@@ -36,3 +36,20 @@ export function subscribeIntro(cb: () => void) {
 export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+/**
+ * Page curtain (PageCurtain.tsx): while the ink curtain covers the screen during a client navigation,
+ * `<html data-pt="cover">` is set and reveals hold; `valentino:pt-lift` fires as the curtain starts to lift
+ * so the new page's hero copy rises in with it.
+ */
+export const PT_LIFT_EVENT = "valentino:pt-lift";
+
+export function isPageCovered() {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.dataset.pt === "cover";
+}
+
+export function subscribePageLift(cb: () => void) {
+  window.addEventListener(PT_LIFT_EVENT, cb);
+  return () => window.removeEventListener(PT_LIFT_EVENT, cb);
+}

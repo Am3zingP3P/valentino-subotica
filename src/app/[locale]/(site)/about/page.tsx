@@ -26,6 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const CHAPTERS = ["square", "building", "rooms", "regulars"] as const;
 type Chapter = (typeof CHAPTERS)[number];
+/** cream chapters that follow a dark band: rounded panel that settles in (ScrollFx) */
+const SETTLE = new Set<Chapter>(["square", "rooms"]);
 
 /** Square names as used by the official tourist board (docs/RESEARCH.md #6). */
 const SQUARE_NAMES = [
@@ -54,6 +56,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       id={id}
       className={cx(cream ? "world-cream" : "world-dark", "pg-chapter section-pad")}
       aria-labelledby={`${id}-title`}
+      data-settle={cream && SETTLE.has(id) ? "" : undefined}
     >
       <div className="container-v pg-chapter-grid">
         <div className="pg-chapter-side">
@@ -138,10 +141,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         false,
         <div className="pg-pair">
           <RevealItem as="figure">
-            <Photo id="arch-and-beam" tone="hover" sizes="(min-width: 1024px) 30vw, 46vw" />
+            <Photo id="arch-and-beam" tone="hover" parallax sizes="(min-width: 1024px) 30vw, 46vw" />
           </RevealItem>
           <RevealItem as="figure" index={1}>
-            <Photo id="yellow-wall-arch" tone="hover" sizes="(min-width: 1024px) 30vw, 46vw" />
+            <Photo id="yellow-wall-arch" tone="hover" parallax sizes="(min-width: 1024px) 30vw, 46vw" />
           </RevealItem>
         </div>,
       )}
@@ -194,7 +197,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </span>
           </RevealItem>
           <RevealItem className="w-full">
-            <Photo id="people-thumbs-up" tone="hover" sizes="(min-width: 1024px) 60vw, 92vw" />
+            <Photo id="people-thumbs-up" tone="hover" parallax sizes="(min-width: 1024px) 60vw, 92vw" />
           </RevealItem>
         </>,
       )}

@@ -29,7 +29,7 @@ export async function ServicesPreview({ catalog }: { catalog: Catalog }) {
       .slice(0, 4);
 
   return (
-    <section className={`world-cream ${s.slab}`} aria-labelledby="home-svc-title">
+    <section className={`world-cream ${s.slab}`} aria-labelledby="home-svc-title" data-settle="">
       <div className="container-v">
         <div className={s.head}>
           <div className={s.headMain}>

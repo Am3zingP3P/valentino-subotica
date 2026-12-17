@@ -90,6 +90,48 @@ export function SiteHeader({ preview = false }: { preview?: boolean }) {
     return () => mq.removeEventListener("change", onChange);
   }, [close]);
 
+  // nav active indicator: one ember dot that slides to the hovered / focused link and back to the current page
+  const navRef = useRef<HTMLUListElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const ul = navRef.current;
+    const dot = dotRef.current;
+    if (!ul || !dot) return;
+    ul.dataset.indicator = "true";
+    const moveTo = (link: Element | null) => {
+      if (!link) {
+        dot.style.setProperty("--s", "0");
+        return;
+      }
+      const a = link.getBoundingClientRect();
+      const u = (ul.parentElement ?? ul).getBoundingClientRect();
+      dot.style.setProperty("--x", `${a.left - u.left + a.width / 2 - 2}px`);
+      dot.style.setProperty("--s", "1");
+    };
+    const home = () => moveTo(ul.querySelector('.nav-link[aria-current="page"]'));
+    // first placement without a slide
+    dot.style.transition = "none";
+    home();
+    requestAnimationFrame(() => (dot.style.transition = ""));
+    document.fonts?.ready.then(home).catch(() => {});
+    const onOver = (e: Event) => {
+      const link = (e.target as Element).closest?.(".nav-link");
+      if (link) moveTo(link);
+    };
+    ul.addEventListener("pointerover", onOver);
+    ul.addEventListener("focusin", onOver);
+    ul.addEventListener("pointerleave", home);
+    ul.addEventListener("focusout", home);
+    window.addEventListener("resize", home);
+    return () => {
+      ul.removeEventListener("pointerover", onOver);
+      ul.removeEventListener("focusin", onOver);
+      ul.removeEventListener("pointerleave", home);
+      ul.removeEventListener("focusout", home);
+      window.removeEventListener("resize", home);
+    };
+  }, [pathname]);
+
   const isActive = (href: AppPathname) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
@@ -106,7 +148,7 @@ export function SiteHeader({ preview = false }: { preview?: boolean }) {
         <Wordmark label={ts("a11y.homeLink")} />
 
         <nav aria-label={ts("a11y.mainNav")} className="nav-desktop">
-          <ul>
+          <ul ref={navRef}>
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="nav-link" aria-current={isActive(item.href) ? "page" : undefined}>
@@ -115,6 +157,7 @@ export function SiteHeader({ preview = false }: { preview?: boolean }) {
               </li>
             ))}
           </ul>
+          <span ref={dotRef} className="nav-indicator" aria-hidden="true" />
         </nav>
 
         <div className="header-actions">

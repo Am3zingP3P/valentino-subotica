@@ -17,7 +17,7 @@ export default async function NotFound() {
       <div className="container-v">
         <div className="pg-notice-inner">
           <SectionTag no={t("label")}>Valentino</SectionTag>
-          <Headline as="h1" id="nf-title" className="pg-h1" first={t("title1")} second={t("title2")} />
+          <Headline as="h1" id="nf-title" className="pg-h1" first={t("title1")} second={t("title2")} reveal />
           <p className="pg-lead">{t("body")}</p>
           <div className="pg-actions">
             <LinkButton href="/" size="lg">
