@@ -7,8 +7,9 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { getDb, sql, type Db } from "@/lib/db";
-import { assertUser, AuthError, type Capability, type SessionUser } from "@/lib/auth";
+import { getDb, isDemoMode, sql, type Db } from "@/lib/db";
+import { DEMO_ADMIN, DEMO_OWNER_ID } from "@/lib/db/demo-seed";
+import { assertUser, AuthError, getCurrentUser, type Capability, type SessionUser } from "@/lib/auth";
 import { ADMIN_LOCALE_COOKIE } from "@/lib/auth/locale";
 import { dummyVerify, verifyPassword } from "@/lib/auth/password";
 import { SESSION_COOKIE, cookieOptions, sessionKey, signSession } from "@/lib/auth/session";
@@ -69,12 +70,45 @@ export async function loginAction(_prev: FormState, form: FormData): Promise<For
   redirect("/admin");
 }
 
+/**
+ * Logout revokes the session on the server: bumping session_version invalidates every token issued for this
+ * account (this device and any copied/stolen cookie). Exception: the shared demo owner in demo mode — there only
+ * the cookie is removed, so one visitor logging out does not sign out everyone else watching the demo.
+ */
 export async function logoutAction() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  if (jar.get(SESSION_COOKIE)?.value) {
+    const user = await getCurrentUser().catch(() => null);
+    const db = user ? await getDb().catch(() => null) : null;
+    if (user && db && !(isDemoMode() && user.id === DEMO_OWNER_ID)) {
+      await db.query(sql`update staff_users set session_version = session_version + 1, updated_at = now() where id = ${user.id}`);
+      await audit(db, { actorType: "staff", actorId: user.id, actorLabel: `${user.name} (${user.role})`, action: "auth.logout", entity: "staff_user", entityId: user.id, ip: await clientIp() }).catch(() => {});
+    }
+  }
+  jar.delete(SESSION_COOKIE);
   redirect("/admin/login");
 }
 
+/** Demo mode only: one-click sign-in as the seeded demo owner (no password). Refused outside demo mode. */
+export async function enterDemoAction(): Promise<FormState> {
+  if (!isDemoMode()) return { error: "forbidden" };
+  const db = await getDb().catch(() => null);
+  if (!db) return { error: "no_database" };
+  const key = await sessionKey(db);
+  if (!key.ok) return { error: "notConfigured" };
+  // Self-heal if a visitor deactivated / demoted the demo owner on this instance.
+  const [user] = await db.query<{ id: string; session_version: number }>(
+    sql`update staff_users set active = true, role = 'owner', updated_at = now() where id = ${DEMO_OWNER_ID} returning id, session_version`,
+  );
+  if (!user) return { error: "generic" };
+  (await cookies()).set(SESSION_COOKIE, await signSession(key.key, { sub: user.id, sv: user.session_version }), cookieOptions());
+  await db.query(sql`update staff_users set last_login_at = now() where id = ${user.id}`);
+  await audit(db, { actorType: "staff", actorId: user.id, actorLabel: `${DEMO_ADMIN.name} (owner)`, action: "auth.login", entity: "staff_user", entityId: user.id, data: { demo: true }, ip: await clientIp() });
+  redirect("/admin");
+}
+
 export async function setupOwnerAction(_prev: FormState, form: FormData): Promise<FormState> {
+  if (isDemoMode()) return { error: "alreadyDone" };
   const expected = process.env.ADMIN_SETUP_TOKEN;
   if (!expected || expected.length < 12) return { error: "setupNotConfigured" };
   const db = await getDb().catch(() => null);

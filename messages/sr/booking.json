@@ -226,5 +226,10 @@
     "bookAgain": "Zakaži ponovo",
     "footer": "Ovaj e-mail ste dobili jer ste zakazali termin u Valentinu u Subotici.",
     "icsTitle": "Valentino – {services}"
+  },
+  "demo": {
+    "label": "Demo režim",
+    "ribbon": "Ovo je prikaz online zakazivanja. Pravi termin se ne kreira i ne šaljemo e-poruke.",
+    "successBody": "Ovo je bio demo: u kalendaru salona nije kreiran pravi termin i nije poslata e-poruka. Na pravom sajtu ovde stoji potvrda stvarnog termina."
   }
 }

@@ -327,5 +327,15 @@
   "departments": {
     "men": "Men's barbering",
     "women": "Women's salon"
+  },
+  "demo": {
+    "label": "Demo mode",
+    "ribbon": "Sample data held in memory. Changes are not kept permanently and no e-mails are sent.",
+    "panelTitle": "Demo access",
+    "panelBody": "This preview runs on demo data. Enter with one click, or sign in with the demo credentials.",
+    "enter": "Enter demo admin",
+    "entering": "Opening…",
+    "credentials": "Demo credentials",
+    "setupNotNeeded": "Demo mode: no setup needed – a demo owner account already exists."
   }
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { getDb } from "@/lib/db";
+import { getDb, isDemoMode } from "@/lib/db";
 import { getAdminLocale } from "@/lib/auth/locale";
 import { ownerExists } from "@/lib/booking/admin";
 import { SetupForm } from "@/components/admin/AuthForms";
@@ -19,7 +19,15 @@ export default async function SetupPage() {
           <span>{t("brand")}</span>
         </p>
         <h1>{t("setup.title")}</h1>
-        {!db ? (
+        {isDemoMode() ? (
+          <>
+            <p className="adm-sub">{t("setup.alreadyDone")}</p>
+            <p className="adm-msg adm-msg--info">{t("demo.setupNotNeeded")}</p>
+            <Link className="adm-btn" href="/admin/login" style={{ width: "100%" }}>
+              {t("setup.toLogin")}
+            </Link>
+          </>
+        ) : !db ? (
           <p className="adm-sub">{t("errors.no_database")}</p>
         ) : done ? (
           <>

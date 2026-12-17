@@ -1,7 +1,12 @@
 export { cx } from "./cx";
 export { Section, Container, type Tone } from "./Section";
+export { SectionTag } from "./SectionTag";
 export { SectionLabel } from "./SectionLabel";
+export { Headline } from "./Headline";
 export { LinkButton, AnchorButton, Button } from "./Button";
+export { Chip } from "./Chip";
+export { GlassCard } from "./GlassCard";
+export { ArchFrame } from "./ArchFrame";
 export { Photo } from "./Photo";
 export { Price, Duration, SampleBadge, formatRsd } from "./Price";
 export * from "./Icons";

@@ -7,6 +7,8 @@
  * Env: ADMIN_SETUP_TOKEN (the server's), ADMIN_EMAIL / ADMIN_PASSWORD (owner; created through /admin/setup on a
  * fresh database, otherwise must already exist). Each project creates its own reception + stylist users, so the
  * per-e-mail login rate limit (8 / 15 min) is only touched once per project for the owner.
+ * Demo mode (BOOKING_DB=demo / production without DATABASE_URL): set E2E_DEMO=1 — the owner is the seeded demo
+ * account (demo@example.com / valentino-demo), /admin/setup is closed and the cron route is a no-op.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -26,7 +28,12 @@ import {
 
 const A = ADMIN.hu;
 const SETUP_TOKEN = process.env.ADMIN_SETUP_TOKEN ?? "qa-setup-token";
-const OWNER = { email: process.env.ADMIN_EMAIL ?? "owner@valentino.test", password: process.env.ADMIN_PASSWORD ?? "owner-password-123", name: "QA Owner" };
+const DEMO = process.env.E2E_DEMO === "1";
+const OWNER = {
+  email: process.env.ADMIN_EMAIL ?? (DEMO ? "demo@example.com" : "owner@valentino.test"),
+  password: process.env.ADMIN_PASSWORD ?? (DEMO ? "valentino-demo" : "owner-password-123"),
+  name: "QA Owner",
+};
 const run = Math.random().toString(36).slice(2, 8);
 
 test.describe.configure({ mode: "serial" });
@@ -72,8 +79,29 @@ test("signed out: /admin redirects to the login page; admin routes refuse", asyn
   await page.goto("/admin/services");
   await expect(page).toHaveURL(/\/admin\/login$/);
   expect((await request.get(`/api/admin/export?from=${belgradeToday()}&to=${belgradeToday(7)}`)).status()).toBe(401);
-  expect((await request.get("/api/cron/reminders")).status()).toBe(401);
-  expect((await request.get("/api/cron/reminders", { headers: { authorization: "Bearer wrong" } })).status()).toBe(401);
+  if (DEMO) {
+    // Demo mode: the reminder cron is a no-op (no secret needed, nothing is ever sent).
+    const cron = await request.get("/api/cron/reminders");
+    expect(cron.status()).toBe(200);
+    expect(await cron.json()).toMatchObject({ skipped: "demo mode", sent: 0 });
+  } else {
+    expect((await request.get("/api/cron/reminders")).status()).toBe(401);
+    expect((await request.get("/api/cron/reminders", { headers: { authorization: "Bearer wrong" } })).status()).toBe(401);
+  }
+});
+
+test("demo mode: login shows the demo access panel; one click enters the admin with the demo ribbon", async ({ browser }) => {
+  test.skip(!DEMO, "demo mode only");
+  const context = await newIsolatedContext(browser);
+  const page = await context.newPage();
+  await page.goto("/admin/login");
+  await expect(page.getByTestId("demo-notice")).toBeVisible();
+  await expect(page.getByText("demo@example.com")).toBeVisible();
+  await page.getByTestId("enter-demo").click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByTestId("demo-notice")).toContainText(A.demo.label);
+  await expect(page.locator(".adm-appt").first()).toBeVisible({ timeout: 15_000 });
+  await context.close();
 });
 
 test("setup: wrong token refused; right token creates the owner once, then the page is closed", async ({ browser }) => {
@@ -480,11 +508,15 @@ test("password change signs out other sessions; logout ends the session", async 
   await c2.addCookies([{ ...session, value: session.value.slice(0, -3) + "abc" }]);
   await p2.goto("/admin");
   await expect(p2).toHaveURL(/\/admin\/login$/);
-  // Logout.
+  // Logout revokes the session on the server: the old cookie no longer works anywhere.
+  const before = (await c1.cookies()).find((c) => c.name === "vlt_admin")!;
   await p1.getByRole("button", { name: A.nav.logout }).click();
   await expect(p1).toHaveURL(/\/admin\/login$/);
   await p1.goto("/admin");
   await expect(p1).toHaveURL(/\/admin\/login$/);
+  await c2.addCookies([before]);
+  await p2.goto("/admin");
+  await expect(p2).toHaveURL(/\/admin\/login$/);
   users.reception.password = newPw;
   await c1.close();
   await c2.close();

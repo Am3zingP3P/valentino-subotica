@@ -61,6 +61,14 @@ export function CloseIcon(p: P) {
   );
 }
 
+export function ArrowIcon(p: P) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 export function ChevronIcon({ dir = "right", ...p }: P & { dir?: "left" | "right" }) {
   return (
     <svg {...base} {...p} style={{ transform: dir === "left" ? "scaleX(-1)" : undefined, ...p.style }}>

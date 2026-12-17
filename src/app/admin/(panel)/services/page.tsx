@@ -24,7 +24,7 @@ export default async function ServicesPage() {
           + {t("services.new")}
         </Link>
       </div>
-      {c.services.some((s) => s.isSample) ? <p className="adm-msg adm-msg--err" style={{ marginBottom: "1rem" }}>{t("services.sampleNote")}</p> : null}
+      {c.services.some((s) => s.isSample) ? <p className="adm-msg adm-msg--info" style={{ marginBottom: "1rem" }}>{t("services.sampleNote")}</p> : null}
       {c.departments.map((d) => (
         <section key={d.id} style={{ marginBottom: "1.5rem" }}>
           <h2 style={{ margin: "0 0 0.5rem" }}>{l10n(d.name, locale)}</h2>

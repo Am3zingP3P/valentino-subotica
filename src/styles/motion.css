@@ -1,9 +1,103 @@
 /*
- * Motion: one orchestrated page-load moment (hero lines rise, the arch opens), masked image unveils
- * on scroll (CSS scroll-driven animations where supported, static elsewhere), and view transitions
- * between pages. Everything is off under prefers-reduced-motion.
+ * Motion — v2 (skill §Motion library). Hidden start states only apply under `html.js` (set by the inline
+ * intro script) and are released by the React reveal components (data-armed → data-in). If the bundle never
+ * hydrates, a fallback animation shows everything after ~3 s. Everything is static under reduced motion.
  */
 
+/* ---------- reveals ---------- */
+.rl-line {
+  display: block;
+  overflow: hidden;
+  /* room for accents above (Ő, Č, Ž) and descenders below at line-height .95 */
+  padding-block: 0.2em 0.14em;
+  margin-block: -0.2em -0.14em;
+}
+.rl-inner {
+  display: block;
+  transition: transform 900ms var(--ease-line);
+  transition-delay: calc(var(--rv-delay, 0ms) + var(--i, 0) * 120ms);
+}
+.rw-word {
+  display: inline-block;
+  transition:
+    transform 700ms var(--ease-word),
+    opacity 700ms var(--ease-word);
+  transition-delay: calc(var(--rv-delay, 0ms) + var(--i, 0) * 35ms);
+}
+[data-reveal="item"] {
+  transition:
+    transform 800ms var(--ease-out),
+    opacity 800ms var(--ease-out);
+  transition-delay: calc(var(--rv-delay, 0ms) + var(--i, 0) * 100ms);
+}
+
+html.js [data-reveal="lines"]:not([data-in]) .rl-inner {
+  transform: translateY(110%);
+}
+html.js [data-reveal="words"]:not([data-in]) .rw-word {
+  opacity: 0;
+  transform: translateY(24px);
+}
+html.js [data-reveal="item"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(var(--rv-dist, 36px));
+}
+
+/* never hidden forever: no hydration → show after 3 s */
+html.js [data-reveal="lines"]:not([data-armed]) .rl-inner,
+html.js [data-reveal="words"]:not([data-armed]) .rw-word,
+html.js [data-reveal="item"]:not([data-armed]) {
+  animation: rv-show 1ms linear 3s forwards;
+}
+@keyframes rv-show {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- wordmark letters (after the intro) ---------- */
+[data-wm-reveal] {
+  overflow: hidden;
+  padding-block: 0.08em 0.02em;
+}
+html.js[data-intro="pending"] [data-wm-reveal] .v-wordmark-letter {
+  transform: translateY(105%);
+  animation: rv-show 1ms linear 4s forwards;
+}
+html.js[data-intro="done"] [data-wm-reveal] .v-wordmark-letter {
+  animation: wm-rise 1100ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+}
+@keyframes wm-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- liquid photo reveal (layered so utilities like `absolute inset-0` win) ---------- */
+@layer components {
+  .liquid {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink-3);
+  }
+  .liquid-base {
+    object-fit: cover;
+  }
+  .liquid-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
+
+/* ---------- legacy v1 keyframes still used by unconverted pages ---------- */
 @keyframes rise {
   from {
     transform: translateY(105%);
@@ -32,8 +126,8 @@
 }
 @keyframes unveil {
   from {
-    clip-path: inset(22% 0 0 0);
-    transform: scale(1.08);
+    clip-path: inset(18% 0 0 0);
+    transform: scale(1.06);
   }
   to {
     clip-path: inset(0 0 0 0);
@@ -54,7 +148,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-title .line-inner {
-    animation: rise 1000ms var(--ease-out) both;
+    animation: rise 1000ms var(--ease-line) both;
     animation-delay: calc(120ms + var(--d, 0ms));
   }
   .rise {
@@ -73,7 +167,6 @@
     }
   }
 
-  /* page-to-page: a short cross-fade with a small rise (React <ViewTransition> in each page) */
   ::view-transition-old(.page) {
     animation: vt-fade-out 180ms var(--ease-out) both;
   }
@@ -90,6 +183,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  html.js [data-reveal] .rl-inner,
+  html.js [data-reveal] .rw-word,
+  html.js [data-reveal="item"],
+  html.js [data-wm-reveal] .v-wordmark-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

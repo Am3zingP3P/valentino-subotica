@@ -368,7 +368,7 @@ export function TimeOffManager({ staffId, items, today }: { staffId: string; ite
     <div className="adm-form">
       {items.length === 0 ? <p className="adm-hint">{t("staff.noTimeOff")}</p> : null}
       {items.map((o) => (
-        <div key={o.id} className="adm-actions" style={{ justifyContent: "space-between", borderBottom: "1px solid var(--color-line)", paddingBottom: "0.5rem" }}>
+        <div key={o.id} className="adm-actions" style={{ justifyContent: "space-between", borderBottom: "1px solid var(--color-line-light, #ddd4c7)", paddingBottom: "0.5rem" }}>
           <span>
             {formatInstant(o.startsAt, locale)} – {formatInstant(o.endsAt, locale)}
             {o.reason ? <span className="adm-muted"> · {o.reason}</span> : null}
@@ -514,7 +514,7 @@ export function UserCreateForm({ staff }: { staff: { id: string; name: string }[
         </Field>
       </div>
       <Field label={t("users.password")} hint={t("setup.passwordHint")}>
-        <input className="adm-input" type="text" required minLength={10} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} autoComplete="off" />
+        <input className="adm-input" type="password" required minLength={10} value={v.password} onChange={(e) => setV({ ...v, password: e.target.value })} autoComplete="new-password" />
       </Field>
       <Msg message={message} />
       <div>
@@ -564,7 +564,7 @@ export function UserRowEditor({ user, staff }: { user: { id: string; role: RoleT
         <button type="button" className="adm-btn adm-btn--sm" disabled={pending} onClick={() => run(() => updateUserAction(user.id, v), t("common.saved"))}>
           {t("common.save")}
         </button>
-        <input className="adm-input" style={{ maxWidth: "14rem", minHeight: 36 }} type="text" placeholder={t("users.resetPassword")} aria-label={t("users.resetPassword")} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="off" />
+        <input className="adm-input" style={{ maxWidth: "14rem", minHeight: 36 }} type="password" placeholder={t("users.resetPassword")} aria-label={t("users.resetPassword")} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
         <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={pending || pw.length < 10} onClick={() => run(() => setPasswordAction(user.id, pw), t("common.saved"), () => setPw(""))}>
           {t("users.resetPassword")}
         </button>

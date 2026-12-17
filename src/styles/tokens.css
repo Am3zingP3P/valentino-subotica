@@ -1,107 +1,157 @@
 /*
- * Valentino design tokens — palette taken from the real salon (docs/PLAN.md):
- * saffron walls of the front room, the lime-green back room seen through the vaulted arch,
- * gilded mirror frames, dark wood beam and cabinets, black studded chairs.
- * Single source of truth. Tailwind 4 reads the @theme block (bg-saffron, text-espresso, …).
+ * Valentino v2 design tokens — the valentino-design-system skill is the source of truth.
+ * Dark, clean, cinematic: near-black ink and cream surfaces, one ember accent, Onest + JetBrains Mono.
  *
- * Contrast (WCAG 2.2, checked with scripts/images/contrast.py):
- *   charcoal/espresso on saffron 7.9 / 7.2 · umber on saffron 5.3 · ivory on espresso 14.5
- *   saffron on espresso 7.2 · gilt on espresso 5.6 · ivory on green 7.2 · leaf on green 5.4
- *   green on ivory 7.2 · walnut on ivory 8.1 · gilt-deep on ivory 5.7 · saffron-deep on ivory 5.4
- *   NEVER: white/ivory on saffron, gilt or ochre as text on light, saffron text on green (< 4.5).
+ * Contrast (WCAG 2.2): fog on ink 16.3 · muted-dark on ink 7.1 · taupe-dark on ink 6.0 · ember on ink 6.0
+ *   ink on cream 16.7 · muted-light on cream 4.8 · ember-deep on cream 5.4 · taupe-light on cream 3.7 (≥24px only)
+ *   NEVER: ember text on cream (use ember-deep), yellow or green surfaces.
  */
 @theme {
-  /* base surfaces */
-  --color-ivory: #faf5ea;
-  --color-butter: #f6e7bf;
-  --color-parchment: #efe2bf; /* hairline fills on butter */
-  /* the front room */
-  --color-saffron: #e0a526;
-  --color-ochre: #c9861a; /* arch reveal / hover fills — not text on light */
-  --color-saffron-deep: #8a5a0c; /* saffron-family text on light */
-  --color-umber: #4a3418; /* secondary text on saffron */
-  /* the back room */
-  --color-green: #3e5a2b;
-  --color-green-deep: #2c4220;
-  --color-lime: #a6c43b; /* tiny accents only, never text on light */
-  --color-leaf: #cfe08a; /* text accents on green */
-  /* mirrors, wood, chairs */
-  --color-gilt: #b89456; /* hairlines + ornaments; text only on espresso/charcoal */
-  --color-gilt-deep: #7a5c26; /* gilt-family text on light */
-  --color-walnut: #5b4636;
-  --color-espresso: #2a211c;
-  --color-charcoal: #1c1b1a;
+  --color-ink: #0c0b0a; /* dark page */
+  --color-ink-2: #151210; /* raised dark panel, scrolled header */
+  --color-ink-3: #1e1a17; /* dark cards, inputs on dark */
+  --color-fog: #efe9e1; /* text and buttons on dark */
+  --color-muted-dark: #a39a8f; /* body on dark */
+  --color-taupe-dark: #a08b75; /* headline second line on dark */
+  --color-cream: #f2ece3; /* light page */
+  --color-cream-2: #e9e2d7; /* helper: raised panel / quiet fill on cream */
+  --color-muted-light: #6f665c; /* body on cream */
+  --color-taupe-light: #8b7660; /* second line on cream, >= 24px only */
+  --color-ember: #c97b36; /* the only accent */
+  --color-ember-deep: #8e4f1c; /* accent text on cream */
+  --color-line-dark: rgb(239 233 225 / 0.12);
+  --color-line-light: #ddd4c7;
 
-  --color-line: rgb(42 33 28 / 0.16);
-  --color-line-strong: rgb(42 33 28 / 0.32);
-  --color-line-dark: rgb(250 245 234 / 0.18);
+  /* alpha helpers */
+  --color-fog-6: rgb(239 233 225 / 0.06);
+  --color-fog-10: rgb(239 233 225 / 0.1);
+  --color-fog-20: rgb(239 233 225 / 0.2);
+  --color-fog-40: rgb(239 233 225 / 0.4);
+  --color-fog-60: rgb(239 233 225 / 0.6);
+  --color-ink-6: rgb(12 11 10 / 0.06);
+  --color-ink-10: rgb(12 11 10 / 0.1);
+  --color-ink-20: rgb(12 11 10 / 0.2);
+  --color-ink-55: rgb(12 11 10 / 0.55);
+  --color-ink-80: rgb(12 11 10 / 0.8);
+  --color-ember-10: rgb(201 123 54 / 0.1);
+  --color-ember-20: rgb(201 123 54 / 0.2);
+  --color-ember-40: rgb(201 123 54 / 0.4);
 
-  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
-  --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ---- LEGACY ALIASES (v1 names → v2 palette). Do not use in new code; removed once pages are converted. ---- */
+  --color-ivory: #f2ece3; /* → cream */
+  --color-butter: #e9e2d7; /* → cream-2 */
+  --color-parchment: #ddd4c7; /* → line-light */
+  --color-saffron: #c97b36; /* → ember (accent use); saffron SURFACES are remapped to ink in CSS */
+  --color-ochre: #c97b36; /* → ember */
+  --color-saffron-deep: #8e4f1c; /* → ember-deep */
+  --color-umber: #6f665c; /* → muted-light */
+  --color-green: #8e4f1c; /* accent text on light → ember-deep; green SURFACES are remapped to ink-2 */
+  --color-green-deep: #0c0b0a; /* → ink */
+  --color-lime: #c97b36; /* → ember */
+  --color-leaf: #c97b36; /* → ember */
+  --color-gilt: #a08b75; /* hairlines/ornaments → taupe-dark */
+  --color-gilt-deep: #6f665c; /* → muted-light */
+  --color-walnut: #6f665c; /* → muted-light */
+  --color-espresso: #151210; /* → ink-2 */
+  --color-charcoal: #0c0b0a; /* → ink */
+  --color-line: #ddd4c7; /* → line-light */
+  --color-line-strong: #c9bfb1;
 
-  --breakpoint-xs: 25rem; /* 400px */
-  --breakpoint-3xl: 112rem; /* 1792px */
+  --font-sans: "Onest Variable", "Onest Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: var(--font-sans); /* legacy alias — no serif in v2 */
+
+  --radius-card: 2rem;
+  --radius-card-sm: 1.25rem;
+  --radius-btn: 0.25rem;
+
+  --breakpoint-sm: 40rem; /* 640 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 90rem; /* 1440 */
+  --breakpoint-xs: 25rem; /* legacy 400 */
+  --breakpoint-3xl: 112rem; /* legacy 1792 */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-line: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-word: cubic-bezier(0.165, 0.84, 0.44, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-arch: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 :root {
-  /* type scale — fluid, 320 → 1920 px */
-  --text-hero: clamp(3.1rem, 1.55rem + 6.9vw, 9.25rem);
-  --text-d1: clamp(2.6rem, 1.6rem + 4.1vw, 6rem);
-  --text-d2: clamp(2.1rem, 1.45rem + 2.6vw, 4rem);
-  --text-d3: clamp(1.65rem, 1.3rem + 1.35vw, 2.6rem);
-  --text-d4: clamp(1.4rem, 1.22rem + 0.65vw, 1.85rem);
-  --text-lead: clamp(1.075rem, 1rem + 0.3vw, 1.3rem);
+  /* type scale (rem): 0.75 label · 0.875 small · 1 body · 1.25 lead · 2 h3 · 3 h2 · 4.5 h1 (mobile 2.5) · 13 wordmark */
+  --text-label: 0.75rem;
+  --text-small: 0.875rem;
   --text-body: 1rem;
-  --text-small: 0.9rem;
+  --text-lead: 1.25rem;
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-h2: clamp(2.1rem, 1.6rem + 1.8vw, 3rem);
+  --text-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-wordmark: 13rem;
+
+  /* legacy scale names, re-specced */
+  --text-hero: var(--text-h1);
+  --text-d1: var(--text-h1);
+  --text-d2: var(--text-h2);
+  --text-d3: var(--text-h3);
+  --text-d4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
   --text-micro: 0.8125rem;
 
-  /* spacing rhythm (8-pt base, fluid section spacing) */
-  --space-section: clamp(4.5rem, 3rem + 6vw, 10rem);
-  --space-block: clamp(2.5rem, 1.8rem + 2.8vw, 5rem);
+  /* spacing */
+  --space-section: 5rem;
+  --space-block: clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);
   --space-stack: clamp(1.25rem, 1rem + 1vw, 2rem);
 
-  --radius-xs: 2px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-  /* a true vault: semicircular head on any width */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 2rem;
   --radius-arch: 50vmax 50vmax 0 0 / 50vmax 50vmax 0 0;
 
   --dur-fast: 160ms;
   --dur-base: 320ms;
   --dur-slow: 720ms;
-  --dur-reveal: 1100ms;
+  --dur-reveal: 900ms;
 
-  --header-h: 64px;
-  --container: 1360px;
-  --gutter: clamp(20px, 4.2vw, 56px);
+  --header-h: 4rem;
+  --container: 88rem;
+  --gutter: 1.25rem;
 
-  /* surface contract: sections set these, components read them */
-  --surface: var(--color-ivory);
-  --on-surface: var(--color-charcoal);
-  --on-surface-muted: var(--color-walnut);
-  --accent: var(--color-green);
-  --hairline: var(--color-line);
+  /* surface contract (dark is the default world) */
+  --surface: var(--color-ink);
+  --on-surface: var(--color-fog);
+  --on-surface-muted: var(--color-muted-dark);
+  --taupe: var(--color-taupe-dark);
+  --accent: var(--color-ember);
+  --accent-text: var(--color-ember);
+  --hairline: var(--color-line-dark);
+  --btn-bg: var(--color-fog);
+  --btn-fg: var(--color-ink);
+  --focus-ring: var(--color-ember);
+  --numeral: var(--color-ember);
 
-  --shadow-mirror: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 30px 60px -30px rgb(42 33 28 / 0.55);
+  --shadow-mirror: 0 30px 60px -30px rgb(0 0 0 / 0.6);
 }
 
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
 @media (min-width: 1024px) {
   :root {
-    --header-h: 76px;
+    --header-h: 4.75rem;
+    --space-section: 7rem;
   }
 }
 
-/* Metric-adjusted fallback so the display face swaps in without a layout jump */
+/* Metric-matched fallback so Onest swaps in without a layout jump */
 @font-face {
-  font-family: "Cormorant Fallback";
-  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 84%;
-  ascent-override: 110%;
-  descent-override: 34%;
+  font-family: "Onest Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 103%;
+  ascent-override: 98%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }

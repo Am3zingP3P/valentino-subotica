@@ -1,46 +1,50 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { AppPathname as AnyPathname, Locale } from "@/i18n/routing";
-type AppPathname = Exclude<AnyPathname, "/book/manage/[token]">;
 import { salon } from "@/content/salon";
-import { ArchMark, CloseIcon, PhoneIcon } from "@/components/ui/Icons";
+import { ArrowIcon, PhoneIcon } from "@/components/ui/Icons";
+import { LiveStatus } from "@/components/motion/LiveStatus";
+import { startSmoothScroll, stopSmoothScroll } from "@/components/motion/SmoothScroll";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
+type AppPathname = Exclude<AnyPathname, "/book/manage/[token]">;
+
+// Team stays out of navigation until the salon confirms names, roles and consent.
 const NAV: { href: AppPathname; key: string }[] = [
   { href: "/men", key: "men" },
   { href: "/women", key: "women" },
   { href: "/services", key: "services" },
-  { href: "/team", key: "team" },
   { href: "/gallery", key: "gallery" },
+  { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
 ];
 
-const MENU_EXTRA: { href: AppPathname; key: string }[] = [{ href: "/about", key: "about" }];
-
+/** Small header logo: VALENTINO in Onest 600 with an ember dot. */
 export function Wordmark({ label }: { label: string }) {
   return (
-    <Link href="/" className="wordmark" aria-label={label}>
-      <ArchMark className="wordmark-mark" />
-      <span className="wordmark-text" aria-hidden="true">
-        Valentino
-      </span>
+    <Link href="/" className="logo" aria-label={label}>
+      <span aria-hidden="true">Valentino</span>
+      <span className="logo-dot" aria-hidden="true" />
     </Link>
   );
 }
 
-export function SiteHeader() {
+/** `preview`: show the honest "sample content" strip above the bar (salon.sampleContent). */
+export function SiteHeader({ preview = false }: { preview?: boolean }) {
   const t = useTranslations("common.nav");
+  const tc = useTranslations("common.chrome");
   const ts = useTranslations("site");
+  const tp = useTranslations("common.preview");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
-  // solid background once the page has scrolled
+  // ink-2 + blur once the page has scrolled
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -66,9 +70,10 @@ export function SiteHeader() {
 
   const openMenu = () => {
     const d = dialogRef.current;
-    if (!d) return;
-    d.showModal();
+    if (!d || d.open) return;
+    d.showModal(); // native modal: focus trap, Escape, inert page
     document.documentElement.classList.add("menu-open");
+    stopSmoothScroll();
     setOpen(true);
   };
 
@@ -88,7 +93,15 @@ export function SiteHeader() {
   const isActive = (href: AppPathname) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header ref={headerRef} className="site-header" data-scrolled="false">
+    <header ref={headerRef} className="site-header" data-scrolled="false" data-preview={preview || undefined}>
+      {preview ? (
+        <aside className="preview-strip" aria-label={tp("label")}>
+          <div className="container-v preview-strip-inner">
+            <span className="tag-dot" aria-hidden="true" />
+            <span className="preview-strip-text">{tp("banner")}</span>
+          </div>
+        </aside>
+      ) : null}
       <div className="container-v header-inner">
         <Wordmark label={ts("a11y.homeLink")} />
 
@@ -96,11 +109,7 @@ export function SiteHeader() {
           <ul>
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="link-sweep nav-link"
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
+                <Link href={item.href} className="nav-link" aria-current={isActive(item.href) ? "page" : undefined}>
                   {t(item.key)}
                 </Link>
               </li>
@@ -110,8 +119,13 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <LanguageSwitcher className="lang-desktop" />
-          <Link href="/book" className="btn btn-primary btn-sm header-book" aria-current={isActive("/book") ? "page" : undefined}>
+          <Link
+            href="/book"
+            className="btn btn-primary btn-sm header-book"
+            aria-current={isActive("/book") ? "page" : undefined}
+          >
             {ts("header.book")}
+            <ArrowIcon className="btn-arrow" />
           </Link>
           <button
             type="button"
@@ -121,11 +135,12 @@ export function SiteHeader() {
             aria-controls="site-menu"
             onClick={openMenu}
           >
+            <span className="menu-btn-label mono">{tc("menu")}</span>
             <span className="menu-btn-lines" aria-hidden="true">
               <span />
               <span />
             </span>
-            <span className="sr-only">{ts("a11y.openMenu")}</span>
+            <span className="sr-only">{tc("openMenu")}</span>
           </button>
         </div>
       </div>
@@ -133,61 +148,69 @@ export function SiteHeader() {
       <dialog
         id="site-menu"
         ref={dialogRef}
-        className="menu-dialog surface-saffron grain"
+        className="menu-dialog world-dark"
         aria-label={ts("menuPanel.title")}
         onClose={() => {
           document.documentElement.classList.remove("menu-open");
+          startSmoothScroll();
           setOpen(false);
-        }}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) close();
         }}
       >
         <div className="menu-panel">
-          <div className="menu-top">
+          <div className="menu-top container-v">
             <Wordmark label={ts("a11y.homeLink")} />
             <button type="button" className="menu-close" onClick={close}>
-              <CloseIcon width={22} height={22} />
-              <span className="sr-only">{ts("a11y.closeMenu")}</span>
+              <span className="mono" aria-hidden="true">
+                {t("close")}
+              </span>
+              <span className="menu-close-x" aria-hidden="true" />
+              <span className="sr-only">{tc("closeMenu")}</span>
             </button>
           </div>
 
-          <nav aria-label={ts("a11y.mainNav")} className="menu-nav">
-            <ul>
-              {[{ href: "/" as AppPathname, key: "home" }, ...NAV, ...MENU_EXTRA].map((item, i) => (
-                <li key={item.href} style={{ ["--i" as string]: i }}>
-                  <Link
-                    href={item.href}
-                    className="menu-link"
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    onClick={close}
-                  >
-                    {t(item.key)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="container-v menu-body">
+            <nav aria-label={ts("a11y.mainNav")} className="menu-nav">
+              <ol>
+                {[{ href: "/" as AppPathname, key: "home" }, ...NAV].map((item, i) => (
+                  <li key={item.href} style={{ ["--i" as string]: i } as CSSProperties}>
+                    <Link
+                      href={item.href}
+                      className="menu-link"
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={close}
+                    >
+                      <span className="menu-link-no mono" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="menu-link-text">{t(item.key)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
 
-          <div className="menu-foot">
-            <div>
-              <p className="menu-foot-title">{ts("menuPanel.language")}</p>
-              <LanguageSwitcher className="lang-menu" onNavigate={close} />
-            </div>
-            <Link href="/book" className="btn btn-primary btn-lg btn-block" onClick={close}>
-              {t("book")}
-            </Link>
-            <div className="menu-visit">
-              <p className="menu-foot-title">{ts("menuPanel.visit")}</p>
-              <p>
-                {salon.address.street}
-                <br />
-                {salon.address.postalCode} {salon.address.city[locale]}
-              </p>
-              <a className="link-cta" href={`tel:${salon.phone.e164}`}>
-                <PhoneIcon width={18} height={18} />
-                <span className="link-cta-text">{salon.phone.display}</span>
-              </a>
+            <div className="menu-foot">
+              <Link href="/book" className="btn btn-primary btn-lg btn-block" onClick={close}>
+                {t("book")}
+                <ArrowIcon className="btn-arrow" />
+              </Link>
+              <div className="menu-foot-grid">
+                <div>
+                  <p className="menu-foot-title mono">{tc("language")}</p>
+                  <LanguageSwitcher className="lang-menu" onNavigate={close} />
+                </div>
+                <div>
+                  <p className="menu-foot-title mono">{tc("visit")}</p>
+                  <p className="menu-visit">
+                    {salon.address.street}, {salon.address.city[locale]}
+                  </p>
+                  <a className="link-cta menu-phone" href={`tel:${salon.phone.e164}`}>
+                    <PhoneIcon width={16} height={16} />
+                    <span className="link-cta-text">{salon.phone.display}</span>
+                  </a>
+                </div>
+              </div>
+              <LiveStatus className="menu-status" />
             </div>
           </div>
         </div>

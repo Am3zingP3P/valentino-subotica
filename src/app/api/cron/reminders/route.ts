@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { isDemoMode, getDb } from "@/lib/db";
 import { safeEqual } from "@/lib/booking/security";
 import { claimDueReminders, releaseReminder } from "@/lib/booking/reminders";
 import { siteOrigin } from "@/lib/booking/urls";
@@ -15,6 +15,8 @@ export const maxDuration = 60;
  * Idempotent: an appointment is claimed before sending and released again only if the send fails.
  */
 export async function GET(request: NextRequest) {
+  // Demo mode: in-memory fake data, e-mails are never sent — nothing to do (and no CRON_SECRET needed).
+  if (isDemoMode()) return Response.json({ ok: true, skipped: "demo mode", sent: 0 });
   const secret = process.env.CRON_SECRET;
   const auth = request.headers.get("authorization") ?? "";
   if (!secret || !safeEqual(auth, `Bearer ${secret}`)) return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });

@@ -3,11 +3,11 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { salon } from "@/content/salon";
-import { getDb } from "@/lib/db";
+import { getDb, isDemoMode } from "@/lib/db";
 import { getBookingByToken } from "@/lib/booking/service";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ManageBooking } from "@/components/booking/ManageBooking";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { DemoNotice } from "@/components/booking/DemoNotice";
 import "@/components/booking/booking.css";
 
 export const dynamic = "force-dynamic";
@@ -35,17 +35,21 @@ export default async function ManagePage({ params }: { params: Promise<{ locale:
     unavailable = true;
   }
 
-  if (booking) return <ManageBooking initial={booking} token={token} />;
+  if (booking) return <ManageBooking initial={booking} token={token} demo={isDemoMode()} />;
 
   return (
-    <section className="bk surface-ivory">
-      <div className="container-v">
+    <section className="bk" data-header="cream">
+      <div className="bk-wrap">
+        {isDemoMode() ? <DemoNotice /> : null}
         <div className="bk-done">
-          <SectionLabel>{t("eyebrow")}</SectionLabel>
+          <p className="bk-eyebrow">
+            <span className="bk-dot" aria-hidden="true" />
+            {t("eyebrow")}
+          </p>
           <h1 className="bk-title">{unavailable ? t("title") : t("notFoundTitle")}</h1>
           <p className="bk-intro">{unavailable ? t("notConnected", { phone: salon.phone.display }) : t("notFound", { phone: salon.phone.display })}</p>
           <div className="bk-actions">
-            <a className="btn btn-primary" href={`tel:${salon.phone.e164}`}>
+            <a className="bk-btn bk-btn--primary" href={`tel:${salon.phone.e164}`}>
               {salon.phone.display}
             </a>
           </div>

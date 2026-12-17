@@ -1,5 +1,7 @@
 {
-  "meta": { "title": "Valentino · Szalonkezelő" },
+  "meta": {
+    "title": "Valentino · Szalonkezelő"
+  },
   "brand": "Szalonkezelő",
   "nav": {
     "calendar": "Naptár",
@@ -16,7 +18,11 @@
     "main": "Adminisztrációs menü",
     "signedInAs": "Bejelentkezve: {name}"
   },
-  "roles": { "owner": "Tulajdonos", "reception": "Recepció", "stylist": "Fodrász" },
+  "roles": {
+    "owner": "Tulajdonos",
+    "reception": "Recepció",
+    "stylist": "Fodrász"
+  },
   "status": {
     "booked": "Lefoglalva",
     "confirmed": "Megerősítve",
@@ -231,7 +237,11 @@
     "deleteConfirm": "Törli ezt a szolgáltatást? A meglévő foglalások adatai megmaradnak. Ideiglenes elrejtéshez inkább vegye ki az „Aktív” jelölést.",
     "categories": "Kategóriák",
     "newCategory": "Új kategória",
-    "lang": { "hu": "Magyar", "sr": "Szerb", "en": "Angol" },
+    "lang": {
+      "hu": "Magyar",
+      "sr": "Szerb",
+      "en": "Angol"
+    },
     "sampleNote": "Mintaadatok: cserélje le a szalon valódi szolgáltatásaira és áraira."
   },
   "staff": {
@@ -314,5 +324,18 @@
     "to": "Vége",
     "download": "CSV letöltése"
   },
-  "departments": { "men": "Férfi fodrászat", "women": "Női fodrászat" }
+  "departments": {
+    "men": "Férfi fodrászat",
+    "women": "Női fodrászat"
+  },
+  "demo": {
+    "label": "Demó mód",
+    "ribbon": "Minta adatok a memóriában. A módosítások nem maradnak meg tartósan, e-mailt nem küldünk.",
+    "panelTitle": "Demó belépés",
+    "panelBody": "Ez a bemutató minta adatokkal fut. Lépjen be egy kattintással, vagy jelentkezzen be a demó adatokkal.",
+    "enter": "Belépés a demó adminba",
+    "entering": "Megnyitás…",
+    "credentials": "Demó belépési adatok",
+    "setupNotNeeded": "Demó módban nincs szükség beállításra – a demó tulajdonosi fiók már létezik."
+  }
 }

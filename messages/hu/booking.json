@@ -226,5 +226,10 @@
     "bookAgain": "Új foglalás",
     "footer": "Ezt az e-mailt azért kapja, mert időpontot foglalt a szabadkai Valentinóban.",
     "icsTitle": "Valentino – {services}"
+  },
+  "demo": {
+    "label": "Demó mód",
+    "ribbon": "Ez az online foglalás bemutatója. Valódi időpont nem jön létre, e-mailt nem küldünk.",
+    "successBody": "Ez bemutató volt: a szalon naptárában nem jött létre valódi időpont, és e-mailt sem küldtünk. Az éles oldalon itt a valódi foglalás visszaigazolása jelenik meg."
   }
 }

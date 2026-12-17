@@ -1,28 +1,29 @@
-/* UI primitives: buttons, links, labels, frames, badges, prices. Colours come from the surface variables. */
+/* UI primitives — v2. Colours come from the world variables (base.css). */
 
 @layer components {
-  /* ---------- buttons ---------- */
+  /* ---------- buttons: rectangular, label + arrow ---------- */
   .btn {
-    --_bg: var(--btn-bg, var(--color-espresso));
-    --_fg: var(--btn-fg, var(--color-ivory));
+    --_bg: var(--btn-bg, var(--color-fog));
+    --_fg: var(--btn-fg, var(--color-ink));
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6em;
-    min-height: 48px;
-    padding: 0 1.4rem;
-    border-radius: var(--radius-xs);
+    gap: 0.75em;
+    min-height: 44px;
+    padding: 0.8rem 1.25rem;
+    border-radius: var(--radius-btn);
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: 0.005em;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
     text-decoration: none;
     text-align: center;
     text-wrap: balance;
     cursor: pointer;
     user-select: none;
+    border: 0;
     transition:
       background-color var(--dur-base) var(--ease-out),
       color var(--dur-base) var(--ease-out),
@@ -30,40 +31,55 @@
       transform var(--dur-fast) var(--ease-out);
     -webkit-tap-highlight-color: transparent;
   }
-  .btn-sm,
-  .chip {
-    white-space: nowrap;
-  }
   .btn:active {
     transform: translateY(1px);
   }
   .btn-primary {
     background: var(--_bg);
     color: var(--_fg);
-    /* the gilded mirror: a second hairline appears inside on hover */
-    box-shadow: inset 0 0 0 0 var(--_bg), inset 0 0 0 0 transparent;
   }
   .btn-primary:hover {
-    box-shadow:
-      inset 0 0 0 4px var(--_bg),
-      inset 0 0 0 5px var(--color-gilt);
+    background: color-mix(in srgb, var(--_bg) 86%, var(--color-ember));
   }
   .btn-secondary {
     background: transparent;
     color: var(--on-surface);
-    box-shadow: inset 0 0 0 1px currentColor;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-surface) 40%, transparent);
   }
   .btn-secondary:hover {
-    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+    box-shadow: inset 0 0 0 1px var(--on-surface);
+    background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--on-surface);
+    padding-inline: 0.5rem;
+  }
+  .btn-ghost:hover {
+    color: var(--accent-text);
+  }
+  /* forced tones */
+  .btn-tone-dark {
+    --btn-bg: var(--color-fog);
+    --btn-fg: var(--color-ink);
+    --on-surface: var(--color-fog);
+    --accent-text: var(--color-ember);
+  }
+  .btn-tone-cream {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-cream);
+    --on-surface: var(--color-ink);
+    --accent-text: var(--color-ember-deep);
   }
   .btn-sm {
     min-height: 44px;
-    padding: 0 1.05rem;
-    font-size: 0.9rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
   }
   .btn-lg {
     min-height: 56px;
-    padding: 0 1.8rem;
+    padding: 1rem 1.6rem;
     font-size: 1rem;
   }
   .btn-block {
@@ -74,6 +90,16 @@
     height: 1.05em;
     flex: none;
   }
+  .btn-arrow {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .btn:hover .btn-arrow,
+  .btn:focus-visible .btn-arrow {
+    transform: translateX(3px);
+  }
 
   /* ---------- links ---------- */
   .link {
@@ -81,16 +107,14 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     transition:
       text-decoration-color var(--dur-base) var(--ease-out),
-      text-underline-offset var(--dur-base) var(--ease-out);
+      color var(--dur-base) var(--ease-out);
   }
   .link:hover {
-    text-decoration-color: currentColor;
-    text-underline-offset: 0.3em;
+    text-decoration-color: var(--accent);
   }
-  /* a hairline that sweeps in from the left, used in navigation and quiet CTAs */
   .link-sweep {
     position: relative;
     display: inline-flex;
@@ -98,7 +122,7 @@
     gap: 0.5em;
     color: inherit;
     text-decoration: none;
-    background-image: linear-gradient(currentColor, currentColor);
+    background-image: linear-gradient(var(--accent), var(--accent));
     background-repeat: no-repeat;
     background-position: 100% 100%;
     background-size: 0% 1px;
@@ -129,37 +153,67 @@
   .link-cta:hover .link-cta-text {
     background-size: 35% 1px;
   }
-  .link-cta .arch-dot {
+  .link-cta .arch-dot,
+  .link-cta .btn-arrow {
     transition: transform var(--dur-base) var(--ease-out);
   }
   .link-cta:hover .arch-dot {
     transform: translateY(-2px);
   }
+  .link-cta:hover .btn-arrow {
+    transform: translateX(3px);
+  }
 
-  /* ---------- section label: italic numeral, gilt hairline, sentence-case words ---------- */
+  /* ---------- section tag: [02] LABEL ---------- */
+  .tag,
   .label {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: var(--text-small);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
     font-weight: 500;
-    letter-spacing: 0.01em;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--on-surface-muted);
   }
+  .tag-no,
   .label-no {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 600;
-    font-size: 1.35rem;
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.1em;
+    padding: 0.28em 0.45em 0.24em;
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
     line-height: 1;
-    color: var(--numeral);
-    font-variant-numeric: lining-nums;
+  }
+  .tag-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--color-ember);
+    flex: none;
   }
   .label-rule {
-    width: 2.25rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.55;
+    display: none;
+  }
+
+  /* ---------- two-line headline ---------- */
+  .headline {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .headline-l2 {
+    color: var(--taupe);
+  }
+  .headline > .headline-line {
+    display: block;
   }
 
   /* ---------- frames ---------- */
@@ -172,13 +226,12 @@
   .arch-soft {
     border-radius: 50vmax 50vmax var(--radius-sm) var(--radius-sm) / 50vmax 50vmax var(--radius-sm) var(--radius-sm);
   }
-  /* double gilt hairline like the etched salon mirrors; the gap takes the surface colour */
+  .shape-card {
+    border-radius: var(--radius-card);
+  }
+  /* legacy "gilt" = thin ember rim */
   .gilt {
-    --_gap: var(--frame-gap, 6px);
-    box-shadow:
-      0 0 0 1px var(--color-gilt),
-      0 0 0 var(--_gap) var(--surface, var(--color-ivory)),
-      0 0 0 calc(var(--_gap) + 1px) var(--color-gilt);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ember) 70%, transparent);
   }
   .gilt-inset {
     position: relative;
@@ -187,7 +240,7 @@
     content: "";
     position: absolute;
     inset: 8px;
-    border: 1px solid rgb(232 205 150 / 0.75);
+    border: 1px solid color-mix(in srgb, var(--color-ember) 55%, transparent);
     border-radius: inherit;
     pointer-events: none;
     z-index: 2;
@@ -195,7 +248,7 @@
   .frame-img {
     position: relative;
     overflow: hidden;
-    background: var(--color-parchment);
+    background: var(--color-ink-3);
   }
   .frame-img img {
     width: 100%;
@@ -207,54 +260,123 @@
     overflow: hidden;
   }
 
+  /* photo pair: mono base, colour on hover/focus */
+  .photo-color {
+    opacity: 0;
+    transition: opacity 700ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .photo-hover:hover .photo-color,
+    a:hover .photo-hover .photo-color,
+    button:hover .photo-hover .photo-color {
+      opacity: 1;
+    }
+  }
+  .photo-hover:focus-within .photo-color,
+  a:focus-visible .photo-hover .photo-color,
+  button:focus-visible .photo-hover .photo-color,
+  .photo-hover[data-active="true"] .photo-color {
+    opacity: 1;
+  }
+
+  /* arch frame: semicircular top via mask, thin ember rim */
+  .arch-frame {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  .arch-frame-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50cqi 50cqi 0 0;
+    background: var(--color-ink-3);
+  }
+  .arch-frame-mask > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .arch-frame-mask img {
+    object-fit: cover;
+  }
+  .arch-frame[data-rim="true"]::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid color-mix(in srgb, var(--color-ember) 75%, transparent);
+    border-bottom: 0;
+    border-radius: calc(50cqi + 6px) calc(50cqi + 6px) 0 0;
+    pointer-events: none;
+  }
+
+  /* ---------- glass card (hero only) ---------- */
+  .glass {
+    background: rgb(12 11 10 / 0.55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-line-dark);
+    border-radius: var(--radius-card-sm);
+    color: var(--color-fog);
+  }
+
   /* ---------- badge ---------- */
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
-    padding: 0.2em 0.6em 0.22em;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
+    gap: 0.45em;
+    padding: 0.3em 0.6em 0.26em;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
     white-space: nowrap;
-    color: var(--on-surface);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-surface) 38%, transparent);
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--on-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--hairline);
   }
   .badge::before {
     content: "";
-    width: 0.42em;
-    height: 0.5em;
-    border-radius: 1em 1em 0 0;
-    background: currentColor;
-    opacity: 0.8;
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--color-ember);
   }
 
-  /* ---------- price + duration ---------- */
+  /* ---------- price + duration: mono ---------- */
   .price {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums lining-nums;
     font-weight: 500;
     white-space: nowrap;
   }
   .price-from {
-    font-size: 0.8em;
+    font-size: 0.85em;
     font-weight: 400;
     color: var(--on-surface-muted);
-    margin-right: 0.25em;
+    margin-right: 0.35em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
   .duration {
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
     color: var(--on-surface-muted);
-    font-size: var(--text-small);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  /* ---------- service rows ---------- */
+  /* ---------- service rows (legacy markup, v2 look) ---------- */
   .svc-list {
     border-top: 1px solid var(--hairline);
   }
@@ -264,12 +386,22 @@
     gap: 0.35rem 1.25rem;
     padding: 1.25rem 0 1.3rem;
     border-bottom: 1px solid var(--hairline);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      padding var(--dur-base) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .svc-row:hover {
+      background: color-mix(in srgb, var(--on-surface) 4%, transparent);
+      padding-inline: 1rem;
+    }
   }
   .svc-name {
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.7rem);
-    font-weight: 600;
-    line-height: 1.12;
+    font-family: var(--font-sans);
+    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
   .svc-desc {
     grid-column: 1 / -1;
@@ -282,7 +414,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.1rem;
+    gap: 0.2rem;
   }
   .svc-actions {
     grid-column: 1 / -1;
@@ -325,10 +457,11 @@
     padding: 1rem 0;
     cursor: pointer;
     list-style: none;
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
-    font-weight: 600;
-    line-height: 1.2;
+    font-family: var(--font-sans);
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
   }
   .faq summary::-webkit-details-marker {
     display: none;
@@ -338,7 +471,7 @@
     flex: none;
     width: 28px;
     height: 28px;
-    border-radius: 999px;
+    border-radius: 2px;
     box-shadow: inset 0 0 0 1px var(--hairline);
     transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base);
   }
@@ -376,34 +509,49 @@
     color: var(--on-surface-muted);
   }
 
-  /* ---------- chips / segmented control ---------- */
+  /* ---------- chips ---------- */
   .chip {
     display: inline-flex;
     align-items: center;
+    gap: 0.5em;
     min-height: 44px;
     padding: 0 1rem;
+    border: 0;
     border-radius: 999px;
-    font-size: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--on-surface);
     box-shadow: inset 0 0 0 1px var(--hairline);
     text-decoration: none;
     background: transparent;
-    transition: background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base), color var(--dur-base);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base),
+      color var(--dur-base);
     cursor: pointer;
     white-space: nowrap;
   }
-  .chip:hover {
+  span.chip {
+    cursor: default;
+    min-height: 32px;
+    padding: 0 0.75rem;
+  }
+  button.chip:hover,
+  a.chip:hover {
     box-shadow: inset 0 0 0 1px var(--on-surface);
   }
   .chip[aria-pressed="true"],
-  .chip[data-state="active"] {
+  .chip[aria-selected="true"],
+  .chip[data-state="active"],
+  .chip[data-active="true"] {
     background: var(--on-surface);
     color: var(--surface);
     box-shadow: inset 0 0 0 1px var(--on-surface);
   }
 
-  /* ---------- small arch glyph used in links ---------- */
   .arch-dot {
     display: inline-block;
     width: 0.62em;
@@ -413,27 +561,61 @@
     flex: none;
   }
 
-  /* ---------- status pill ---------- */
-  .status {
+  /* ---------- status (legacy pill) + live status ---------- */
+  .status,
+  .live-status {
     display: inline-flex;
     align-items: center;
-    gap: 0.55em;
-    font-size: var(--text-small);
+    gap: 0.6em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
   }
-  .status::before {
+  .status::before,
+  .live-dot {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 99px;
-    background: var(--status-color, currentColor);
+    flex: none;
+    background: var(--status-color, var(--on-surface-muted));
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-color, currentColor) 22%, transparent);
   }
-  .status[data-open="true"] {
-    --status-color: var(--color-lime);
+  .status[data-open="true"],
+  .live-status[data-open="true"] {
+    --status-color: var(--color-ember);
   }
-  .status[data-open="false"] {
-    --status-color: var(--color-ochre);
+  .status[data-open="false"],
+  .live-status[data-open="false"] {
+    --status-color: var(--on-surface-muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-status[data-open="true"] .live-dot {
+      animation: live-pulse 2.4s var(--ease-out) infinite;
+    }
+  }
+  @keyframes live-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ember) 45%, transparent);
+    }
+    60% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+  .live-sep {
+    width: 1px;
+    height: 0.9em;
+    background: var(--hairline);
+  }
+  .live-clock {
+    color: var(--on-surface-muted);
+  }
+  .live-placeholder {
+    visibility: hidden;
   }
 
   /* ---------- hours table ---------- */
@@ -443,25 +625,60 @@
   }
   .hours th,
   .hours td {
-    padding: 0.6rem 0;
+    padding: 0.7rem 0;
     border-bottom: 1px solid var(--hairline);
     text-align: left;
     font-weight: 400;
   }
   .hours td {
     text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
   }
   .hours tr[data-today="true"] th,
   .hours tr[data-today="true"] td {
     font-weight: 600;
+    color: var(--on-surface);
   }
   .today-tag {
     margin-left: 0.6em;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.1em 0.55em;
-    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15em 0.5em;
+    border-radius: 2px;
+    color: var(--accent-text);
     box-shadow: inset 0 0 0 1px currentColor;
     vertical-align: 0.12em;
+  }
+
+  /* ---------- wordmark ---------- */
+  .v-wordmark {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.78;
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .v-wordmark-fit {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .v-wordmark-fit > .v-wordmark {
+    font-size: 18.8cqi;
+    margin-inline: -0.02em;
+  }
+  .v-wordmark[data-wm]::before,
+  .v-wordmark-letter::before {
+    content: attr(data-wm);
+  }
+  .v-wordmark-letter {
+    display: inline-block;
   }
 }

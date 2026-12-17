@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { salon } from "@/content/salon";
 import { getCatalog } from "@/lib/catalog";
+import { isDemoMode } from "@/lib/db";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { BookingFlow, type PublicCatalog } from "@/components/booking/BookingFlow";
 
@@ -30,8 +31,8 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   };
   const sample = salon.sampleContent || catalog.services.some((s) => s.isSample);
   return (
-    <Suspense fallback={<div className="bk surface-ivory" aria-busy="true" />}>
-      <BookingFlow catalog={publicCatalog} sample={sample} phone={salon.phone} />
+    <Suspense fallback={<div className="bk" data-header="cream" aria-busy="true" />}>
+      <BookingFlow catalog={publicCatalog} sample={sample} phone={salon.phone} demo={isDemoMode()} />
     </Suspense>
   );
 }

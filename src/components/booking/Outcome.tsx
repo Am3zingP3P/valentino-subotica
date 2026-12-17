@@ -7,8 +7,7 @@ import { salon } from "@/content/salon";
 import { formatDateLong, l10n } from "@/lib/booking/format";
 import type { PublicBooking } from "@/lib/booking/public-types";
 import { icsPath, managePath } from "@/lib/booking/urls";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { CalendarGlyph, CheckIcon, PhoneGlyph, useDurationText, useLoc, usePriceText } from "./bits";
+import { ArrowIcon, CalendarGlyph, CheckIcon, PhoneGlyph, useDurationText, useLoc, usePriceText } from "./bits";
 
 export function BookingDetailsList({ booking }: { booking: PublicBooking }) {
   const t = useTranslations("booking.review");
@@ -22,7 +21,7 @@ export function BookingDetailsList({ booking }: { booking: PublicBooking }) {
         <dt>{t("when")}</dt>
         <dd>
           <strong>
-            {formatDateLong(booking.date, locale)}, {booking.time}–{booking.endTime}
+            {formatDateLong(booking.date, locale)}, <span className="bk-mono">{booking.time}–{booking.endTime}</span>
           </strong>
         </dd>
         <span />
@@ -42,12 +41,12 @@ export function BookingDetailsList({ booking }: { booking: PublicBooking }) {
       </div>
       <div className="bk-review-row">
         <dt>{t("duration")}</dt>
-        <dd>{duration(booking.durationMin)}</dd>
+        <dd className="bk-mono">{duration(booking.durationMin)}</dd>
         <span />
       </div>
       <div className="bk-review-row">
         <dt>{t("total")}</dt>
-        <dd>{price(booking.totalPriceRsd, booking.priceFrom)}</dd>
+        <dd className="bk-mono">{price(booking.totalPriceRsd, booking.priceFrom)}</dd>
         <span />
       </div>
     </dl>
@@ -59,12 +58,12 @@ export function VisitBlock() {
   const locale = useLoc();
   return (
     <div className="bk-visit">
-      <p style={{ margin: 0, fontWeight: 600 }}>{t("address")}</p>
-      <p style={{ margin: 0 }}>
+      <p className="bk-visit-label">{t("address")}</p>
+      <p className="bk-visit-addr">
         {salon.name}, {salon.address.street}, {salon.address.postalCode} {salon.address.city[locale]}
       </p>
-      <div className="bk-actions" style={{ margin: "0.5rem 0 0" }}>
-        <a className="btn btn-secondary btn-sm" href={salon.googleDirectionsUrl} target="_blank" rel="noopener noreferrer">
+      <div className="bk-actions bk-actions--tight">
+        <a className="bk-btn bk-btn--secondary bk-btn--sm" href={salon.googleDirectionsUrl} target="_blank" rel="noopener noreferrer">
           {t("directions")}
         </a>
         <a className="bk-tel" href={`tel:${salon.phone.e164}`}>
@@ -81,7 +80,9 @@ export function SuccessView({
   email,
   headingRef,
   onAnother,
+  demo = false,
 }: {
+  demo?: boolean;
   booking: PublicBooking;
   token: string;
   email: string | null;
@@ -89,6 +90,7 @@ export function SuccessView({
   onAnother: () => void;
 }) {
   const t = useTranslations("booking.success");
+  const td = useTranslations("booking.demo");
   const locale = useLoc();
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? `${window.location.origin}${managePath(locale, token)}` : managePath(locale, token);
@@ -98,26 +100,36 @@ export function SuccessView({
       <span className="bk-done-mark" aria-hidden="true">
         <CheckIcon size={26} />
       </span>
-      <SectionLabel>{t("eyebrow")}</SectionLabel>
+      <p className="bk-eyebrow">
+        <span className="bk-dot" aria-hidden="true" />
+        {demo ? <span className="bk-demo-inline">{td("label")} · </span> : null}
+        {t("eyebrow")}
+      </p>
       <h1 className="bk-title" ref={headingRef} tabIndex={-1} data-step="outcome">
         {/* Full name: the first word is the surname in Hungarian ("Kovács Anna"), so it cannot be used as a greeting. */}
         {t("title", { name: booking.customerName })}
       </h1>
-      <p className="bk-intro">
-        {t("body")} {email ? t("emailSent", { email }) : null}
-      </p>
-      <div style={{ marginTop: "1.5rem" }}>
+      {demo ? (
+        <p className="bk-intro" data-testid="demo-outcome">
+          {td("successBody")}
+        </p>
+      ) : (
+        <p className="bk-intro">
+          {t("body")} {email ? t("emailSent", { email }) : null}
+        </p>
+      )}
+      <div className="bk-mt-lg">
         <BookingDetailsList booking={booking} />
       </div>
       <div className="bk-actions">
-        <a className="btn btn-primary" href={icsPath(token)} download>
+        <a className="bk-btn bk-btn--primary" href={icsPath(token)} download>
           <CalendarGlyph /> {t("addToCalendar")}
         </a>
-        <Link className="btn btn-secondary" href={{ pathname: "/book/manage/[token]", params: { token } }}>
-          {t("manage")}
+        <Link className="bk-btn bk-btn--secondary" href={{ pathname: "/book/manage/[token]", params: { token } }}>
+          {t("manage")} <ArrowIcon size={16} />
         </Link>
       </div>
-      <p className="bk-field-hint" style={{ marginBottom: "0.5rem" }}>
+      <p className="bk-field-hint bk-mb-sm">
         {t("manageHint")}
       </p>
       <div className="bk-linkbox">
@@ -142,7 +154,7 @@ export function SuccessView({
         </span>
       </div>
       <VisitBlock />
-      <p style={{ marginTop: "1.5rem" }}>
+      <p className="bk-mt-lg">
         <button type="button" className="bk-back" onClick={onAnother}>
           {t("bookAnother")}
         </button>
@@ -171,13 +183,13 @@ export function NotConnectedView({
       </h1>
       <p className="bk-intro">{t("body")}</p>
       <div className="bk-actions">
-        <a className="btn btn-primary btn-lg" href={`tel:${phone.e164}`}>
+        <a className="bk-btn bk-btn--primary bk-btn--lg" href={`tel:${phone.e164}`}>
           <PhoneGlyph /> {t("call", { phone: phone.display })}
         </a>
       </div>
       {lines.length ? (
         <div className="bk-alert bk-alert--info">
-          <p style={{ fontWeight: 600 }}>{t("choice")}</p>
+          <p className="bk-strong">{t("choice")}</p>
           {lines.map((l) => (
             <p key={l}>{l}</p>
           ))}

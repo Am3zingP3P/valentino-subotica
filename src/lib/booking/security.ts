@@ -1,6 +1,10 @@
 /** Tokens, secrets, rate limiting and audit logging (DB-backed so it works on serverless). */
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { json, sql, type Queryable } from "@/lib/db/sql";
+import { isDemoConfig } from "@/lib/db/config";
+
+/** Fixed, clearly-named manage-token secret used ONLY in demo mode (never with a real DATABASE_URL). */
+export const DEMO_TOKEN_SECRET = "valentino-demo-mode-not-for-production:manage-token";
 
 const secretCache = new WeakMap<object, string>();
 
@@ -11,6 +15,8 @@ const secretCache = new WeakMap<object, string>();
 export async function getServerSecret(db: Queryable & object): Promise<string> {
   const fromEnv = process.env.BOOKING_TOKEN_SECRET;
   if (fromEnv && fromEnv.length >= 16) return fromEnv;
+  // Demo mode (no DATABASE_URL): fixed demo secret so manage links work on every serverless instance.
+  if (isDemoConfig()) return DEMO_TOKEN_SECRET;
   const cached = secretCache.get(db);
   if (cached) return cached;
   await db.query(sql`

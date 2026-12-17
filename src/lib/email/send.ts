@@ -1,7 +1,9 @@
 /**
  * E-mail via the Resend REST API (no SDK). Without RESEND_API_KEY every send is skipped silently
  * (logged once) — the booking itself, the confirmation page and the .ics download still work.
+ * In demo mode nothing is ever sent (logged only).
  */
+import { isDemoConfig } from "@/lib/db/config";
 
 export interface EmailAttachment {
   filename: string;
@@ -26,10 +28,15 @@ export type SendResult = { sent: true; id?: string } | { sent: false; skipped: t
 let warned = false;
 
 export function emailEnabled(): boolean {
-  return Boolean(process.env.RESEND_API_KEY);
+  return Boolean(process.env.RESEND_API_KEY) && !isDemoConfig();
 }
 
 export async function sendEmail(message: EmailMessage, fetchImpl: typeof fetch = fetch): Promise<SendResult> {
+  if (isDemoConfig()) {
+    // Demo mode: never send — only log what would have gone out (no addresses, they are fake anyway).
+    console.info(`[email] demo mode — not sent: "${message.subject}"${message.attachments?.length ? ` (+${message.attachments.length} attachment)` : ""}`);
+    return { sent: false, skipped: true };
+  }
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     if (!warned) {

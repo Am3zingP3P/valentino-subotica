@@ -12,8 +12,8 @@ import { createPgliteDb, createPostgresDb, migrate, resolveDbConfig } from "../s
 
 async function main() {
   const config = resolveDbConfig({ ...process.env, BOOKING_DB: process.env.BOOKING_DB || "pglite" });
-  if (config.kind === "none") {
-    console.error("No database configured. Set DATABASE_URL (or POSTGRES_URL).");
+  if (config.kind === "none" || config.kind === "demo") {
+    console.error("No persistent database configured (demo/none mode is in-memory). Set DATABASE_URL (or POSTGRES_URL).");
     process.exit(1);
   }
   const db = config.kind === "postgres" ? createPostgresDb(config.url) : await createPgliteDb(config.dataDir);

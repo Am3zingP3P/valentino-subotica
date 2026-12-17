@@ -1,5 +1,7 @@
 {
-  "meta": { "title": "Valentino · Upravljanje salonom" },
+  "meta": {
+    "title": "Valentino · Upravljanje salonom"
+  },
   "brand": "Upravljanje salonom",
   "nav": {
     "calendar": "Kalendar",
@@ -16,7 +18,11 @@
     "main": "Administrativni meni",
     "signedInAs": "Prijavljeni ste kao {name}"
   },
-  "roles": { "owner": "Vlasnik", "reception": "Recepcija", "stylist": "Frizer" },
+  "roles": {
+    "owner": "Vlasnik",
+    "reception": "Recepcija",
+    "stylist": "Frizer"
+  },
   "status": {
     "booked": "Zakazano",
     "confirmed": "Potvrđeno",
@@ -231,7 +237,11 @@
     "deleteConfirm": "Obrisati ovu uslugu? Postojeći termini zadržavaju svoje podatke. Da biste je privremeno sakrili, radije isključite „Aktivna”.",
     "categories": "Kategorije",
     "newCategory": "Nova kategorija",
-    "lang": { "hu": "Mađarski", "sr": "Srpski", "en": "Engleski" },
+    "lang": {
+      "hu": "Mađarski",
+      "sr": "Srpski",
+      "en": "Engleski"
+    },
     "sampleNote": "Primer podataka: zamenite ih stvarnim uslugama i cenama salona."
   },
   "staff": {
@@ -314,5 +324,18 @@
     "to": "Do",
     "download": "Preuzmi CSV"
   },
-  "departments": { "men": "Muško odeljenje", "women": "Žensko odeljenje" }
+  "departments": {
+    "men": "Muško odeljenje",
+    "women": "Žensko odeljenje"
+  },
+  "demo": {
+    "label": "Demo režim",
+    "ribbon": "Primer podataka u memoriji. Izmene se ne čuvaju trajno i ne šaljemo e-poruke.",
+    "panelTitle": "Demo pristup",
+    "panelBody": "Ovaj prikaz radi sa demo podacima. Uđite jednim klikom ili se prijavite demo podacima.",
+    "enter": "Uđi u demo admin",
+    "entering": "Otvaranje…",
+    "credentials": "Demo podaci za prijavu",
+    "setupNotNeeded": "U demo režimu podešavanje nije potrebno – demo nalog vlasnika već postoji."
+  }
 }

@@ -226,5 +226,10 @@
     "bookAgain": "Book again",
     "footer": "You're receiving this e-mail because you booked an appointment at Valentino in Subotica.",
     "icsTitle": "Valentino – {services}"
+  },
+  "demo": {
+    "label": "Demo mode",
+    "ribbon": "This is a preview of online booking. No real appointment is created and no e-mail is sent.",
+    "successBody": "This was a demo: no real appointment was created in the salon's calendar and no e-mail was sent. On the live site this screen confirms the real booking."
   }
 }

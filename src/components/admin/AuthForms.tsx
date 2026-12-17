@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { loginAction, setupOwnerAction } from "@/app/admin/actions";
+import { enterDemoAction, loginAction, setupOwnerAction } from "@/app/admin/actions";
 import { useErrorText } from "./ui";
 
 export function LoginForm({ showSetup }: { showSetup: boolean }) {
@@ -83,5 +83,46 @@ export function SetupForm() {
         {pending ? t("submitting") : t("submit")}
       </button>
     </form>
+  );
+}
+
+/** Demo mode only: one-click entry + the visible demo credentials. */
+export function DemoAccessPanel({ email, password }: { email: string; password: string }) {
+  const t = useTranslations("admin.demo");
+  const tl = useTranslations("admin.login");
+  const errorText = useErrorText();
+  const [state, action, pending] = useActionState(enterDemoAction, undefined);
+  return (
+    <section className="adm-demo-panel" aria-labelledby="adm-demo-title">
+      <p className="adm-demo-panel-tag">
+        <span className="adm-demo-dot" aria-hidden="true" /> {t("label")}
+      </p>
+      <h2 id="adm-demo-title">{t("panelTitle")}</h2>
+      <p className="adm-sub">{t("panelBody")}</p>
+      {state?.error ? (
+        <p className="adm-msg adm-msg--err" role="alert">
+          {errorText(state.error)}
+        </p>
+      ) : null}
+      <form action={action}>
+        <button className="adm-btn adm-btn--ember" type="submit" disabled={pending} data-testid="enter-demo">
+          {pending ? t("entering") : t("enter")} <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <dl className="adm-demo-creds" aria-label={t("credentials")}>
+        <div>
+          <dt>{tl("email")}</dt>
+          <dd>
+            <code>{email}</code>
+          </dd>
+        </div>
+        <div>
+          <dt>{tl("password")}</dt>
+          <dd>
+            <code>{password}</code>
+          </dd>
+        </div>
+      </dl>
+    </section>
   );
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { can, requireUser } from "@/lib/auth";
+import { isDemoMode } from "@/lib/db";
 import { getAdminLocale } from "@/lib/auth/locale";
 import { AdminShell, type NavItem } from "@/components/admin/AdminShell";
 
@@ -19,7 +20,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
     { href: "/admin/account", key: "account" },
   ];
   return (
-    <AdminShell items={items} userName={user.name} roleLabel={t(`roles.${user.role}`)}>
+    <AdminShell items={items} userName={user.name} roleLabel={t(`roles.${user.role}`)} demo={isDemoMode()}>
       {children}
     </AdminShell>
   );

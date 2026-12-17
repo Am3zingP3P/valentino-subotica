@@ -61,7 +61,7 @@ for (const loc of LOCALES) {
     await clickContinue(page, loc);
     await expectStep(page, "staff");
     const barber = (await page.locator("button.bk-option .bk-option-title").nth(1).textContent())!.trim();
-    const chosen = await completeToReview(page, loc, { staff: barber, name: "Kovács Anna", email: "qa@example.com" });
+    const chosen = await completeToReview(page, loc, { staff: barber, slot: { dayIndex: 2 }, name: "Kovács Anna", email: "qa@example.com" });
     await expect(page.locator(".bk-review")).toContainText(barber);
     await expect(page.locator(".bk-review")).toContainText(chosen.time);
     await expect(page.getByText(msg(t.review.payment))).toBeVisible();
@@ -69,7 +69,13 @@ for (const loc of LOCALES) {
 
     const { managePath } = await submitAndExpectSuccess(page, loc);
     await expect(page.locator("[data-step='outcome']")).toContainText("Kovács");
-    await expect(page.getByText(msg(t.success.emailSent, { email: "qa@example.com" }))).toBeVisible();
+    if (process.env.E2E_DEMO === "1") {
+      // Demo mode: the outcome must say it is a demo (no real appointment, no e-mail).
+      await expect(page.getByTestId("demo-outcome")).toHaveText(t.demo.successBody);
+      await expect(page.getByTestId("demo-notice")).toBeVisible();
+    } else {
+      await expect(page.getByText(msg(t.success.emailSent, { email: "qa@example.com" }))).toBeVisible();
+    }
     await page.screenshot({ path: `/home/claude/valentino-shots/qa-b/success-${loc}-${test.info().project.name}.png`, fullPage: true });
 
     // .ics: valid, correct UTC times for Europe/Belgrade.
@@ -104,7 +110,7 @@ for (const loc of LOCALES) {
       await slot.click();
       return { date, time };
     })();
-    await page.locator(".bk-actions .btn-primary").first().click();
+    await page.locator(".bk-actions .bk-btn--primary").first().click();
     await expect(page.getByText(t.manage.rescheduled)).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("main")).toContainText(moved.time);
     const ics2 = parseIcs(await (await request.get(icsHref)).text());

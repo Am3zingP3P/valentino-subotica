@@ -8,6 +8,19 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Cache Components is intentionally OFF (see docs/CONTRACT.md §Rendering). Static pages use generateStaticParams + revalidate.
   poweredByHeader: false,
+  // Booking demo mode runs PGlite (Postgres in WASM) inside the serverless functions. Keep it external so
+  // Node loads it from node_modules with its wasm/data files instead of bundling it.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // Make sure the WASM binary, the data bundle and the btree_gist extension are traced into every function
+  // (they are loaded via new URL(..., import.meta.url) at runtime, which tracing may miss).
+  outputFileTracingIncludes: {
+    "/**": [
+      "./node_modules/@electric-sql/pglite/dist/*.{js,cjs,wasm,data}",
+      "./node_modules/@electric-sql/pglite/dist/btree_gist.tar.gz",
+      "./node_modules/@electric-sql/pglite/dist/contrib/btree_gist.{js,cjs}",
+      "./node_modules/@electric-sql/pglite/package.json",
+    ],
+  },
   async headers() {
     const base = [
       { key: "X-Content-Type-Options", value: "nosniff" },

@@ -6,19 +6,35 @@
 import { SignJWT, jwtVerify } from "jose";
 import { getServerSecret } from "@/lib/booking/security";
 import type { Db } from "@/lib/db/sql";
+import { isDemoConfig } from "@/lib/db/config";
 
 export const SESSION_COOKIE = "vlt_admin";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const ISSUER = "valentino-admin";
 
+/** Fixed, clearly-named fallback used ONLY in demo mode (in-memory fake data, no DATABASE_URL). */
+const DEMO_SESSION_SECRET = "valentino-demo-mode-not-for-production:session";
+let warnedDemoKey = false;
+
 export type SecretState = { ok: true; key: Uint8Array } | { ok: false; reason: "missing_auth_secret" };
 
-/** AUTH_SECRET is required in production. In development a DB-stored random secret is used as a fallback. */
+/**
+ * AUTH_SECRET is required in production. In development a DB-stored random secret is used as a fallback.
+ * In demo mode the fallback is the fixed demo token secret (identical on every instance), so a demo session
+ * stays valid when the next request lands on another serverless instance. Demo data is fake and in memory.
+ */
 export async function sessionKey(db: Db): Promise<SecretState> {
   const secret = process.env.AUTH_SECRET;
   if (secret && secret.length >= 32) return { ok: true, key: new TextEncoder().encode(secret) };
   const production = Boolean(process.env.VERCEL) || process.env.NODE_ENV === "production";
-  if (production) return { ok: false, reason: "missing_auth_secret" };
+  if (production && !isDemoConfig()) return { ok: false, reason: "missing_auth_secret" };
+  if (isDemoConfig()) {
+    if (!warnedDemoKey) {
+      warnedDemoKey = true;
+      console.warn("[auth] demo mode: AUTH_SECRET not set — using the fixed demo session secret (never used with a real DATABASE_URL).");
+    }
+    return { ok: true, key: new TextEncoder().encode(DEMO_SESSION_SECRET) };
+  }
   return { ok: true, key: new TextEncoder().encode("dev-session:" + (await getServerSecret(db))) };
 }
 

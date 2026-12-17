@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { salon } from "@/content/salon";
 import type { DepartmentId } from "@/lib/types";
-import { PhoneIcon } from "@/components/ui/Icons";
+import { ArrowIcon, PhoneIcon } from "@/components/ui/Icons";
 
 /**
  * Mobile-only booking bar for department/service pages. Hides while scrolling down, returns on scroll up.
@@ -40,14 +40,15 @@ export function StickyBookBar({ dept }: { dept?: DepartmentId }) {
   }, []);
 
   return (
-    <div ref={ref} className="sticky-book surface-espresso" data-hidden="false" role="region" aria-label={t("label")}>
-        <a className="btn btn-secondary sticky-call" href={`tel:${salon.phone.e164}`}>
-          <PhoneIcon className="btn-icon" />
-          {t("call")}
-        </a>
-        <Link href={dept ? { pathname: "/book", query: { dept } } : "/book"} className="btn btn-primary sticky-cta">
-          {t("book")}
-        </Link>
-      </div>
+    <div ref={ref} className="sticky-book world-dark-2" data-hidden="false" role="region" aria-label={t("label")}>
+      <a className="btn btn-secondary sticky-call" href={`tel:${salon.phone.e164}`}>
+        <PhoneIcon className="btn-icon" />
+        {t("call")}
+      </a>
+      <Link href={dept ? { pathname: "/book", query: { dept } } : "/book"} className="btn btn-primary sticky-cta">
+        {t("book")}
+        <ArrowIcon className="btn-arrow" />
+      </Link>
+    </div>
   );
 }

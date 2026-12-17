@@ -1,25 +1,28 @@
-/* Base element styles, surfaces and layout primitives. */
+/* Base element styles, worlds (surfaces) and layout primitives — v2. */
 
 @layer base {
   html {
+    /* fluid root size, clamped so user settings still apply (skill: never a pure vw root) */
+    font-size: clamp(100%, 0.2vw + 0.85rem, 125%);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: calc(var(--header-h) + 16px);
-    background: var(--color-espresso); /* overscroll matches the footer */
-    color-scheme: light;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    background: var(--color-ink);
+    color-scheme: dark;
   }
 
   body {
     min-height: 100dvh;
-    background: var(--color-ivory);
-    color: var(--color-charcoal);
+    background: var(--color-ink);
+    color: var(--color-fog);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.6;
+    font-weight: 400;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "kern", "liga";
+    font-variant-numeric: lining-nums;
     overflow-x: clip;
   }
 
@@ -29,13 +32,13 @@
   }
 
   ::selection {
-    background: var(--color-saffron);
-    color: var(--color-charcoal);
+    background: var(--color-ember);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus-ring, var(--color-green));
-    outline-offset: 3px;
+    outline: 2px solid var(--focus-ring, var(--color-ember));
+    outline-offset: 2px;
     border-radius: 2px;
   }
 
@@ -43,12 +46,11 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.012em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     text-wrap: balance;
-    font-optical-sizing: auto;
   }
 
   p {
@@ -74,10 +76,28 @@
   abbr[title] {
     text-decoration: none;
   }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
 }
 
 @layer components {
-  /* ---------- surfaces: sections set colours, components read the variables ---------- */
+  /* ---------- worlds: sections set colours, components read the variables ---------- */
+  .world-dark,
+  .world-dark-2,
+  .world-cream,
   .surface-ivory,
   .surface-butter,
   .surface-saffron,
@@ -86,60 +106,52 @@
     background: var(--surface);
     color: var(--on-surface);
   }
-  .surface-ivory {
-    --surface: var(--color-ivory);
-    --on-surface: var(--color-charcoal);
-    --on-surface-muted: var(--color-walnut);
-    --accent: var(--color-green);
-    --numeral: var(--color-gilt-deep);
-    --hairline: var(--color-line);
-    --btn-bg: var(--color-espresso);
-    --btn-fg: var(--color-ivory);
-    --focus-ring: var(--color-green);
-  }
-  .surface-butter {
-    --surface: var(--color-butter);
-    --on-surface: var(--color-charcoal);
-    --on-surface-muted: var(--color-walnut);
-    --accent: var(--color-green);
-    --numeral: var(--color-gilt-deep);
-    --hairline: rgb(42 33 28 / 0.18);
-    --btn-bg: var(--color-espresso);
-    --btn-fg: var(--color-butter);
-    --focus-ring: var(--color-green);
-  }
-  .surface-saffron {
-    --surface: var(--color-saffron);
-    --on-surface: var(--color-charcoal);
-    --on-surface-muted: var(--color-umber);
-    --accent: var(--color-espresso);
-    --numeral: var(--color-umber);
-    --hairline: rgb(42 33 28 / 0.28);
-    --btn-bg: var(--color-espresso);
-    --btn-fg: var(--color-butter);
-    --focus-ring: var(--color-charcoal);
-  }
-  .surface-green {
-    --surface: var(--color-green);
-    --on-surface: var(--color-ivory);
-    --on-surface-muted: var(--color-butter);
-    --accent: var(--color-leaf);
-    --numeral: var(--color-leaf);
-    --hairline: rgb(250 245 234 / 0.22);
-    --btn-bg: var(--color-butter);
-    --btn-fg: var(--color-green-deep);
-    --focus-ring: var(--color-leaf);
-  }
+  .world-dark,
+  .surface-saffron,
   .surface-espresso {
-    --surface: var(--color-espresso);
-    --on-surface: var(--color-ivory);
-    --on-surface-muted: rgb(246 231 191 / 0.86);
-    --accent: var(--color-saffron);
-    --numeral: var(--color-gilt);
+    --surface: var(--color-ink);
+    --on-surface: var(--color-fog);
+    --on-surface-muted: var(--color-muted-dark);
+    --taupe: var(--color-taupe-dark);
+    --accent: var(--color-ember);
+    --accent-text: var(--color-ember);
+    --numeral: var(--color-ember);
     --hairline: var(--color-line-dark);
-    --btn-bg: var(--color-saffron);
-    --btn-fg: var(--color-espresso);
-    --focus-ring: var(--color-saffron);
+    --btn-bg: var(--color-fog);
+    --btn-fg: var(--color-ink);
+    --focus-ring: var(--color-ember);
+    color-scheme: dark;
+  }
+  .world-dark-2,
+  .surface-green {
+    --surface: var(--color-ink-2);
+    --on-surface: var(--color-fog);
+    --on-surface-muted: var(--color-muted-dark);
+    --taupe: var(--color-taupe-dark);
+    --accent: var(--color-ember);
+    --accent-text: var(--color-ember);
+    --numeral: var(--color-ember);
+    --hairline: var(--color-line-dark);
+    --btn-bg: var(--color-fog);
+    --btn-fg: var(--color-ink);
+    --focus-ring: var(--color-ember);
+    color-scheme: dark;
+  }
+  .world-cream,
+  .surface-ivory,
+  .surface-butter {
+    --surface: var(--color-cream);
+    --on-surface: var(--color-ink);
+    --on-surface-muted: var(--color-muted-light);
+    --taupe: var(--color-taupe-light);
+    --accent: var(--color-ember);
+    --accent-text: var(--color-ember-deep);
+    --numeral: var(--color-ember-deep);
+    --hairline: var(--color-line-light);
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-cream);
+    --focus-ring: var(--color-ember-deep);
+    color-scheme: light;
   }
 
   /* ---------- layout ---------- */
@@ -157,7 +169,7 @@
   .grid-12 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(16px, 2vw, 32px);
+    column-gap: var(--gutter);
   }
   .grid-12 > * {
     min-width: 0;
@@ -173,45 +185,52 @@
     }
   }
 
+  .hairline {
+    border-top: 1px solid var(--hairline);
+  }
+
   /* ---------- type ---------- */
-  .t-hero {
-    font-family: var(--font-display);
-    font-size: var(--text-hero);
-    line-height: 0.9;
-    letter-spacing: -0.025em;
-    font-weight: 500;
-  }
+  .t-display,
+  .t-h1,
+  .t-hero,
   .t-d1 {
-    font-family: var(--font-display);
-    font-size: var(--text-d1);
+    font-family: var(--font-sans);
+    font-size: var(--text-h1);
+    font-weight: 600;
     line-height: 0.95;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    letter-spacing: -0.03em;
   }
+  .t-h2,
   .t-d2 {
-    font-family: var(--font-display);
-    font-size: var(--text-d2);
-    line-height: 1;
-    letter-spacing: -0.015em;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
   }
+  .t-h3,
   .t-d3 {
-    font-family: var(--font-display);
-    font-size: var(--text-d3);
-    line-height: 1.06;
-    letter-spacing: -0.01em;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
   .t-d4 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: var(--text-d4);
-    line-height: 1.12;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
   .t-lead {
     font-size: var(--text-lead);
     line-height: 1.55;
     max-width: 38em;
+  }
+  .t-body {
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.55;
   }
   .t-small {
     font-size: var(--text-small);
@@ -221,11 +240,27 @@
     font-size: var(--text-micro);
     line-height: 1.5;
   }
+  .t-label,
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
   .t-muted {
     color: var(--on-surface-muted);
   }
+  .t-taupe {
+    color: var(--taupe);
+  }
+  .t-accent {
+    color: var(--accent-text);
+  }
   .t-italic {
-    font-style: italic;
+    font-style: normal;
   }
   .t-num {
     font-variant-numeric: tabular-nums lining-nums;
@@ -234,7 +269,16 @@
     max-width: 62ch;
   }
 
-  /* ---------- the grain of a phone photo printed on paper ---------- */
+  .ember-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--color-ember);
+    flex: none;
+  }
+
+  /* film grain: very light, dark worlds only */
   .grain {
     position: relative;
     isolation: isolate;
@@ -245,15 +289,15 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.16;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .13 0 0 0 0 .11 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
   }
-  .surface-green.grain::before,
-  .surface-espresso.grain::before {
-    mix-blend-mode: soft-light;
-    opacity: 0.35;
+  .world-cream.grain::before,
+  .surface-ivory.grain::before,
+  .surface-butter.grain::before {
+    opacity: 0;
   }
 
   .sr-only-focusable:not(:focus):not(:focus-within) {
@@ -266,5 +310,15 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+@layer base {
+  /* headings / main focused programmatically (route changes, booking steps) don't need a ring */
+  h1[tabindex="-1"]:focus,
+  h2[tabindex="-1"]:focus,
+  h3[tabindex="-1"]:focus,
+  main[tabindex="-1"]:focus {
+    outline: none;
   }
 }

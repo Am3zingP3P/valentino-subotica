@@ -197,7 +197,7 @@ function DayView({ data, onOpen }: { data: CalData; onOpen: (id: string) => void
 
   return (
     <>
-      {special ? <p className="adm-msg adm-msg--err" style={{ marginBottom: "0.75rem" }}>{special.closed ? t("calendar.closed") : t("calendar.special", { hours: `${special.open}–${special.close}` })}</p> : null}
+      {special ? <p className="adm-msg adm-msg--info" style={{ marginBottom: "0.75rem" }}>{special.closed ? t("calendar.closed") : t("calendar.special", { hours: `${special.open}–${special.close}` })}</p> : null}
       {data.staff.length > 1 ? <p className="adm-hint" style={{ marginBottom: "0.5rem" }}>{t("calendar.scrollHint")}</p> : null}
       <div className="adm-day" role="region" aria-label={formatDateLong(data.date, locale)} tabIndex={0}>
         <div className="adm-day-grid" style={{ ["--cols" as string]: data.staff.length }}>
@@ -241,10 +241,13 @@ function DayView({ data, onOpen }: { data: CalData; onOpen: (id: string) => void
                   .filter((a) => a.staffId === s.id)
                   .map((a) => (
                     <button key={a.id} type="button" className="adm-appt" data-status={a.status} style={{ top: y(a.startMin), height: Math.max(26, y(a.endMin) - y(a.startMin) - 2) }} onClick={() => onOpen(a.id)}>
-                      <b>
-                        {hm(a.startMin)}–{hm(a.endMin)} · {a.customerName}
-                      </b>
-                      <span>{a.services.map((x) => x.name.hu).join(" + ")}</span>
+                      <span className="adm-appt-top">
+                        <span className="t">
+                          {hm(a.startMin)}–{hm(a.endMin)}
+                        </span>
+                        <b>{a.customerName}</b>
+                      </span>
+                      <span className="adm-appt-svc">{a.services.map((x) => l10n(x.name, locale)).join(" + ")}</span>
                       <span className="sr-only">{t(`status.${a.status}`)}</span>
                     </button>
                   ))}
@@ -275,7 +278,7 @@ function WeekView({ data, onOpen, q }: { data: CalData; onOpen: (id: string) => 
             {!win ? <p className="adm-hint">{t("calendar.closed")}</p> : items.length === 0 ? <p className="adm-hint">{t("calendar.empty")}</p> : null}
             {items.map((a) => (
               <button key={a.id} type="button" className="adm-week-item" data-status={a.status} onClick={() => onOpen(a.id)}>
-                <b>{hm(a.startMin)}</b> {a.customerName}
+                <b className="adm-mono">{hm(a.startMin)}</b> {a.customerName}
                 <br />
                 <span className="adm-muted">
                   {staffName.get(a.staffId)} · {t(`status.${a.status}`)}

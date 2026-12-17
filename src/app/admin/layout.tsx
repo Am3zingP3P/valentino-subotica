@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import "@fontsource-variable/cormorant-garamond/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/onest/wght.css";
 import { loadMessages } from "@/i18n/request";
 import { getAdminLocale } from "@/lib/auth/locale";

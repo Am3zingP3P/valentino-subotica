@@ -190,3 +190,37 @@ Full report: **docs/QA.md**. 21 pages × 10 viewports (320→1920 + 844×390): 0
 **Fixed**: "4,9" old-style 9 overlapping the stars line (lining-nums); gallery count contrast; preview banner now an `<aside>` landmark (`common.preview.label` added in 3 locales); Cormorant's tall lowercase caron (č š ž) via a 1.7 KB override font (`scripts/fonts/caron_fix.py`, `public/fonts/`, `src/styles/fonts-fix.css`); `Photo` scales `sizes` for cover crops; small photos no longer blown up (men's photo row, About boombox/clock/hero, lightbox capped at 1.25×); About 3D boombox no longer clipped on phones; team page split layout ≥1024; department card titles aligned; 44 px touch targets on coarse pointers (footer, legal); menu grain seam; skip link only on `:focus-visible`.
 
 **Open / requests**: Lead/SITE — fonts are 170–222 KB per page (consider dropping/subsetting the Cormorant italic file); first-load JS 162–183 KB gz (framework baseline); 404 streamed HTML lacks `lang` until hydration (Next behaviour); set `NEXT_PUBLIC_SITE_URL`. BOOKING — /book first-load JS 214 KB. 3D — `THREE.Clock` warning comes from R3F internals.
+
+## v2 FOUNDATION — 17 Dec 2026
+Tokens, base CSS, UI primitives, motion library and site chrome rebuilt to the v2 design system. API reference for
+page agents: **docs/V2-PRIMITIVES.md**.
+
+**Files**: `src/styles/{tokens,base,components,chrome,sections,motion}.css` (chrome.css new; sections.css now only legacy
+page sections recoloured; fonts-fix.css + `public/fonts/cormorant-caron-fix-*` deleted), `src/app/globals.css`,
+`src/app/[locale]/layout.tsx`, `src/components/ui/{Button,SectionTag,SectionLabel,Headline,Chip,GlassCard,ArchFrame,Photo,Price,Section,Icons,index}.tsx`,
+`src/components/motion/{intro.ts,SmoothScroll,Loader,Reveal,spring,LiquidReveal,Wordmark,LiveStatus}.tsx`,
+`src/components/site/{SiteHeader,SiteFooter,StickyBookBar}.tsx`, `messages/*/common.json` (+`status`, +`chrome`).
+
+**Behaviour**: dark default body (ink/fog), ember selection + 2px focus ring; legacy colour names remapped (no yellow/green
+anywhere); header fixed (transparent → ink-2 blur on scroll; `data-header="cream"` / legacy light `data-top` → cream
+header), honest preview strip inside the header while `salon.sampleContent`; `<main>` padded by `--header-total`
+unless a section has `data-header-overlay`; Team removed from header/menu/footer nav; full-screen menu dialog
+(focus trap, Escape, Lenis stopped); footer ink with rounded top, live status, hours, wordmark 13rem @5 %; loader on
+first visit per session (all marketing pages; never booking/admin/reduced motion) driven by an inline head script
+(`html.js` + `data-intro`), CSS fallback lifts it if JS never loads; reveals are progressive (no-JS: 0/23 hidden).
+
+**Verified**: `npx tsc --noEmit` clean; `npx vitest run` 116/116; Playwright 390/1024/1440 on /hu, /sr, /hu/szolgaltatasok,
+/en/about, /hu/galeria, /hu/foglalas, /en/contact: 0 overflow, 0 console errors; axe (wcag2a/aa/21aa/22aa) 0 violations
+on /hu, /hu/szolgaltatasok, /sr/kontakt, /en/about + a temporary primitives page (removed); ő ű č ć š ž đ render in
+Onest and JetBrains Mono; LiquidReveal paints colour on pointer move and auto-strokes on touch; reduced motion → no
+loader, no Lenis, everything visible.
+
+**Notes / requests**
+- BOOKING: `src/app/admin/layout.tsx` still imports `@fontsource-variable/cormorant-garamond` — swap to
+  `@fontsource-variable/onest/wght.css` + `@fontsource-variable/jetbrains-mono/wght.css` (`--font-display` is Onest now).
+  `<main>` already has header padding: the booking hero shows a large empty band above "Online foglalás" — drop any
+  extra top padding meant for the old sticky header.
+- HOME: `sr` date in the hero rating renders Cyrillic ("децембар") — format with `sr-Latn-RS`.
+- Lead: `@fontsource-variable/cormorant-garamond` can be removed from package.json once admin stops importing it.
+  `.next-foundation` entries were added to tsconfig.json by `next dev` (left in place per contract).
+- `formatRsd` now forces grouping (`useGrouping: "always"`) so HU 4-digit prices read "2 500" as in CONTENT.md.

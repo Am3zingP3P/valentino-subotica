@@ -1,7 +1,15 @@
 {
   "skipToContent": "Pređi na sadržaj",
-  "languageName": { "hu": "Magyar", "sr": "Srpski", "en": "English" },
-  "languageShort": { "hu": "HU", "sr": "SR", "en": "EN" },
+  "languageName": {
+    "hu": "Magyar",
+    "sr": "Srpski",
+    "en": "English"
+  },
+  "languageShort": {
+    "hu": "HU",
+    "sr": "SR",
+    "en": "EN"
+  },
   "languageSwitcherLabel": "Izbor jezika",
   "nav": {
     "home": "Početna",
@@ -16,15 +24,62 @@
     "menu": "Meni",
     "close": "Zatvori"
   },
-  "cta": { "book": "Zakaži termin", "services": "Usluge", "call": "Pozovi", "directions": "Uputstva za dolazak" },
+  "cta": {
+    "book": "Zakaži termin",
+    "services": "Usluge",
+    "call": "Pozovi",
+    "directions": "Uputstva za dolazak"
+  },
   "preview": {
     "label": "Pregled",
     "banner": "Pregled: usluge, cene i tim su za sada primeri, dok ih salon ne potvrdi.",
     "sample": "Primer",
     "samplePrices": "Primer cena – salon ih još nije potvrdio"
   },
-  "price": { "from": "od {price}", "onConsultation": "Po dogovoru", "currency": "RSD" },
-  "duration": { "minutes": "{count} min" },
-  "hours": { "closed": "Zatvoreno", "today": "Danas", "openNow": "Sada otvoreno", "closedNow": "Sada zatvoreno" },
-  "days": { "1": "Ponedeljak", "2": "Utorak", "3": "Sreda", "4": "Četvrtak", "5": "Petak", "6": "Subota", "7": "Nedelja" }
+  "price": {
+    "from": "od {price}",
+    "onConsultation": "Po dogovoru",
+    "currency": "RSD"
+  },
+  "duration": {
+    "minutes": "{count} min"
+  },
+  "hours": {
+    "closed": "Zatvoreno",
+    "today": "Danas",
+    "openNow": "Sada otvoreno",
+    "closedNow": "Sada zatvoreno"
+  },
+  "days": {
+    "1": "Ponedeljak",
+    "2": "Utorak",
+    "3": "Sreda",
+    "4": "Četvrtak",
+    "5": "Petak",
+    "6": "Subota",
+    "7": "Nedelja"
+  },
+  "status": {
+    "label": "Radno vreme sada",
+    "open": "Otvoreno",
+    "closed": "Zatvoreno",
+    "openUntil": "Otvoreno · do {time}",
+    "closedOpensToday": "Zatvoreno · otvaramo danas u {time}",
+    "closedOpensDay": "Zatvoreno · otvaramo: {day} u {time}",
+    "localTime": "{city}"
+  },
+  "chrome": {
+    "menu": "Meni",
+    "closeMenu": "Zatvori meni",
+    "openMenu": "Otvori meni",
+    "navigation": "Navigacija",
+    "language": "Jezik",
+    "visit": "Posetite nas",
+    "hours": "Radno vreme",
+    "explore": "Stranice",
+    "call": "Pozovite",
+    "directions": "Putanja",
+    "scrollTop": "Nazad na vrh",
+    "loading": "Učitavanje"
+  }
 }

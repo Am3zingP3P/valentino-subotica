@@ -72,7 +72,7 @@ export async function pickSlot(page: Page, opts: { spread?: number; dayIndex?: n
 }
 
 export async function clickContinue(page: Page, loc: Loc) {
-  await page.locator(".bk-foot-actions .btn-primary", { hasText: BOOKING[loc].nav.continue }).click();
+  await page.locator(".bk-foot-actions .bk-btn--primary", { hasText: BOOKING[loc].nav.continue }).click();
 }
 
 export async function fillDetails(page: Page, d: { name: string; phone: string; email?: string; note?: string }) {

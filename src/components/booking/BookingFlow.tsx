@@ -1,5 +1,6 @@
 "use client";
 
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./booking.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
@@ -11,11 +12,14 @@ import type { BookingField, CreateBookingResult, FieldErrorCode, PublicBooking, 
 import { canAddService, qualifiedStaff, resolveSelection } from "@/lib/booking/selection";
 import { formatDateLong, formatDateShort, l10n } from "@/lib/booking/format";
 import { BOOKING_RULES } from "@/lib/booking/config";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AlertIcon, ArrowIcon, CheckIcon, PhoneGlyph, initials, useDurationText, useLoc, usePriceText } from "./bits";
+import Image from "next/image";
+import { salonImage } from "@/components/site/salon-images";
+import { salonMonoData } from "@/components/site/salon-images-mono.generated";
+import { AlertIcon, ArrowIcon, CheckIcon, PhoneGlyph, initials, pad2, useDurationText, useLoc, usePriceText } from "./bits";
 import { DateTimePicker } from "./DateTimePicker";
 import { DetailsForm, validateDetails, type DetailsState } from "./DetailsForm";
 import { NotConnectedView, SuccessView } from "./Outcome";
+import { DemoNotice } from "./DemoNotice";
 
 export type PublicCatalog = Pick<Catalog, "departments" | "categories" | "services" | "staff">;
 
@@ -23,6 +27,8 @@ interface Props {
   catalog: PublicCatalog;
   sample: boolean;
   phone: { display: string; e164: string };
+  /** Demo mode: show the demo label; the success screen says no real appointment was created. */
+  demo?: boolean;
 }
 
 const STEPS = ["department", "services", "staff", "datetime", "details", "review"] as const;
@@ -44,7 +50,20 @@ function newKey(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export function BookingFlow({ catalog, sample, phone }: Props) {
+/** Mono photos for the department cards (no people; colour only through hover elsewhere on the site). */
+const DEPT_PHOTO: Partial<Record<DepartmentId, { src: string; blur: string; width: number; height: number }>> = (() => {
+  const pick = (id: keyof typeof salonMonoData) => {
+    const meta = salonImage(id as Parameters<typeof salonImage>[0]);
+    return { src: salonMonoData[id].monoSrc, blur: salonMonoData[id].monoBlur, width: meta.width, height: meta.height };
+  };
+  try {
+    return { men: pick("arch-and-beam"), women: pick("gilded-mirror") };
+  } catch {
+    return {};
+  }
+})();
+
+export function BookingFlow({ catalog, sample, phone, demo = false }: Props) {
   const t = useTranslations("booking");
   const tc = useTranslations("common");
   const locale = useLoc();
@@ -257,10 +276,11 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
 
   if (outcome) {
     return (
-      <section className="bk surface-ivory">
-        <div className="container-v" ref={panelRef}>
+      <section className="bk" data-header="cream">
+        <div className="bk-wrap" ref={panelRef}>
+          {demo ? <DemoNotice /> : null}
           {outcome.kind === "success" ? (
-            <SuccessView booking={outcome.booking} token={outcome.token} email={outcome.email} headingRef={headingRef} onAnother={() => { setOutcome(null); idem.current = null; navigate({ dept: null, service: null, staff: null, date: null, time: null, step: null }); }} />
+            <SuccessView demo={demo} booking={outcome.booking} token={outcome.token} email={outcome.email} headingRef={headingRef} onAnother={() => { setOutcome(null); idem.current = null; navigate({ dept: null, service: null, staff: null, date: null, time: null, step: null }); }} />
           ) : (
             <NotConnectedView
               headingRef={headingRef}
@@ -296,15 +316,24 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
   const prevStep = stepIndex > 0 ? STEPS[stepIndex - 1] : null;
 
   return (
-    <section className="bk surface-ivory">
-      <div className="container-v">
+    <section className="bk" data-header="cream">
+      <div className="bk-wrap">
+        {demo ? <DemoNotice /> : null}
         <header className="bk-head">
-          <SectionLabel>{t("page.eyebrow")}</SectionLabel>
+          <p className="bk-eyebrow">
+            <span className="bk-dot" aria-hidden="true" />
+            {t("page.eyebrow")}
+          </p>
           <h1 className="bk-title">{t("page.title")}</h1>
           <p className="bk-intro">{t("page.intro")}</p>
         </header>
 
-        <nav aria-label={t("steps.label")}>
+        <nav className="bk-progress" aria-label={t("steps.label")}>
+          <p className="bk-counter" aria-hidden="true">
+            <span className="bk-counter-now">{pad2(stepIndex + 1)}</span>
+            <span className="bk-counter-total">/ {pad2(STEPS.length)}</span>
+            <span className="bk-counter-label">{t(`steps.${step}`)}</span>
+          </p>
           <ol className="bk-steps">
             {STEPS.map((s, i) => {
               const state = i < stepIndex ? "done" : i === stepIndex ? "current" : "todo";
@@ -313,7 +342,7 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                   <span className="bk-step-bar" aria-hidden="true" />
                   <span className="bk-step-label">
                     <span className="bk-step-no" aria-hidden="true">
-                      {i + 1}
+                      {state === "done" ? <CheckIcon size={12} /> : pad2(i + 1)}
                     </span>
                     <span className="bk-step-text">{t(`steps.${s}`)}</span>
                     <span className="sr-only">
@@ -349,20 +378,28 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                   <>
                     {heading("department.heading", t("department.hint"))}
                     <div className="bk-depts">
-                      {catalog.departments.map((d) => (
-                        <button
-                          key={d.id}
-                          type="button"
-                          className={`bk-dept ${d.id === "men" ? "surface-espresso" : "surface-green"}`}
-                          onClick={() => chooseDept(d.id)}
-                        >
-                          <span className="bk-dept-name">{l10n(d.name, locale)}</span>
-                          <span className="bk-dept-tag">{l10n(d.tagline, locale)}</span>
-                          <span className="bk-dept-cta" aria-hidden="true">
-                            {t("department.choose")} <ArrowIcon size={16} />
-                          </span>
-                        </button>
-                      ))}
+                      {catalog.departments.map((d, i) => {
+                        const photo = DEPT_PHOTO[d.id];
+                        return (
+                          <button key={d.id} type="button" className={`bk-dept bk-dept--${d.id === "men" ? "ink" : "cream"}`} onClick={() => chooseDept(d.id)}>
+                            {photo ? (
+                              <span className="bk-dept-photo" aria-hidden="true">
+                                <Image src={photo.src} alt="" width={photo.width} height={photo.height} sizes="(min-width: 1024px) 22rem, 90vw" placeholder="blur" blurDataURL={photo.blur} />
+                              </span>
+                            ) : null}
+                            <span className="bk-dept-body">
+                              <span className="bk-dept-no" aria-hidden="true">
+                                {pad2(i + 1)}
+                              </span>
+                              <span className="bk-dept-name">{l10n(d.name, locale)}</span>
+                              <span className="bk-dept-tag">{l10n(d.tagline, locale)}</span>
+                              <span className="bk-dept-cta" aria-hidden="true">
+                                {t("department.choose")} <ArrowIcon size={16} />
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </>
                 )}
@@ -394,11 +431,11 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                           <button type="button" className="bk-option" aria-pressed={staffId === "any"} onClick={() => chooseStaff("any")}>
                             <span className="bk-staff-row">
                               <span className="bk-avatar bk-avatar--any" aria-hidden="true">
-                                ✦
+                                <span className="bk-dot" />
                               </span>
                               <span>
                                 <span className="bk-option-title">{t("staff.any")}</span>
-                                <span className="bk-option-desc" style={{ display: "block" }}>
+                                <span className="bk-option-desc bk-block">
                                   {t("staff.anyHint")}
                                 </span>
                               </span>
@@ -414,11 +451,11 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                                 </span>
                                 <span>
                                   <span className="bk-option-title">{l10n(m.displayName, locale)}</span>
-                                  <span className="bk-option-desc" style={{ display: "block" }}>
+                                  <span className="bk-option-desc bk-block">
                                     {l10n(m.role, locale)}
                                   </span>
                                 </span>
-                                {m.isSample ? <span className="bk-tag bk-tag--muted" style={{ marginLeft: "auto" }}>{t("staff.sample")}</span> : null}
+                                {m.isSample ? <span className="bk-tag bk-tag--muted bk-push">{t("staff.sample")}</span> : null}
                               </span>
                             </button>
                           </li>
@@ -432,8 +469,8 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                   <>
                     {heading("datetime.heading", t("datetime.hint"))}
                     {alternatives ? (
-                      <div className="bk-alert bk-alert--error" role="alert" style={{ marginBottom: "1.25rem" }}>
-                        <p style={{ display: "flex", gap: "0.5rem" }}>
+                      <div className="bk-alert bk-alert--error bk-mb" role="alert">
+                        <p className="bk-alert-line">
                           <AlertIcon /> {alternatives.length ? t("errors.slot_taken") : t("errors.slot_taken_none")}
                         </p>
                         {alternatives.length ? (
@@ -467,8 +504,8 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                       </ReviewRow>
                       <ReviewRow label={t("review.services")} onEdit={() => goStep("services")} editLabel={`${t("nav.edit")}: ${t("review.services")}`}>
                         {sel.services.map((s) => (
-                          <span key={s.id} style={{ display: "block" }}>
-                            {l10n(s.name, locale)} <span className="bk-muted">· {price(s.priceRsd, s.priceFrom)}</span>
+                          <span key={s.id} className="bk-review-svc">
+                            <span>{l10n(s.name, locale)}</span> <span className="bk-mono bk-muted">{price(s.priceRsd, s.priceFrom)}</span>
                           </span>
                         ))}
                       </ReviewRow>
@@ -476,28 +513,28 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                         {staffName}
                       </ReviewRow>
                       <ReviewRow label={t("review.when")} onEdit={() => goStep("datetime")} editLabel={`${t("nav.edit")}: ${t("review.when")}`}>
-                        {formatDateLong(date, locale)}, {time}–{addMinutes(time, sel.durationMin)}
+                        {formatDateLong(date, locale)}, <span className="bk-mono">{time}–{addMinutes(time, sel.durationMin)}</span>
                       </ReviewRow>
-                      <ReviewRow label={t("review.duration")}>{duration(sel.durationMin)}</ReviewRow>
+                      <ReviewRow label={t("review.duration")}><span className="bk-mono">{duration(sel.durationMin)}</span></ReviewRow>
                       <ReviewRow label={t("review.total")}>
-                        <strong>{total}</strong>
-                        {sample ? <span className="bk-muted" style={{ display: "block", fontSize: "0.8rem" }}>{tc("preview.samplePrices")}</span> : null}
+                        <strong className="bk-mono bk-total">{total}</strong>
+                        {sample ? <span className="bk-sample bk-block">{tc("preview.samplePrices")}</span> : null}
                       </ReviewRow>
                       <ReviewRow label={t("review.contact")} onEdit={() => goStep("details")} editLabel={`${t("nav.edit")}: ${t("review.contact")}`}>
                         {details.name}
-                        <span style={{ display: "block" }}>{details.phone}</span>
-                        {details.email ? <span style={{ display: "block" }}>{details.email}</span> : null}
+                        <span className="bk-block bk-mono bk-muted">{details.phone}</span>
+                        {details.email ? <span className="bk-block bk-muted">{details.email}</span> : null}
                       </ReviewRow>
                       {details.note ? <ReviewRow label={t("review.note")}>{details.note}</ReviewRow> : null}
                     </dl>
                     <p className="bk-note">{t("review.policy", { hours: BOOKING_RULES.cancelWindowHours })}</p>
-                    <p className="bk-note" style={{ marginTop: "0.4rem" }}>
+                    <p className="bk-note bk-note--tight">
                       {t("review.payment")}
                     </p>
                     <div aria-live="assertive">
                       {submitError ? (
-                        <div className="bk-alert bk-alert--error" role="alert" style={{ marginTop: "1.25rem" }}>
-                          <p style={{ display: "flex", gap: "0.5rem" }}>
+                        <div className="bk-alert bk-alert--error bk-mt" role="alert">
+                          <p className="bk-alert-line">
                             <AlertIcon /> {submitError}
                           </p>
                           <div className="bk-alert-actions">
@@ -522,18 +559,19 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                 ) : null}
                 {sel && step !== "review" ? (
                   <p className="bk-foot-total" aria-hidden="true">
-                    {t("summary.total")}
+                    <span className="bk-foot-label">{t("summary.total")}</span>
                     <strong>{total}</strong>
                     <small>{duration(sel.durationMin)}</small>
                   </p>
                 ) : null}
                 <div className="bk-foot-actions">
                   {step === "review" ? (
-                    <button type="button" className="btn btn-primary btn-lg" onClick={submit} disabled={submitting} aria-busy={submitting}>
+                    <button type="button" className="bk-btn bk-btn--primary bk-btn--lg" onClick={submit} disabled={submitting} aria-busy={submitting}>
                       {submitting ? t("review.submitting") : t("review.submit")}
+                      {submitting ? null : <ArrowIcon size={16} />}
                     </button>
                   ) : step === "staff" ? null : (
-                    <button type="button" className="btn btn-primary" onClick={onContinue} disabled={!canContinue}>
+                    <button type="button" className="bk-btn bk-btn--primary" onClick={onContinue} disabled={!canContinue}>
                       {t("nav.continue")} <ArrowIcon size={16} />
                     </button>
                   )}
@@ -544,11 +582,12 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
 
           <aside className="bk-aside" aria-label={t("summary.title")}>
             <div className="bk-summary">
-              <h2>{t("summary.title")}</h2>
+              <p className="bk-summary-tag">
+                <span className="bk-dot" aria-hidden="true" />
+                {t("summary.title")}
+              </p>
               {!dept ? (
-                <p className="bk-muted" style={{ margin: 0 }}>
-                  {t("summary.empty")}
-                </p>
+                <p className="bk-summary-empty">{t("summary.empty")}</p>
               ) : (
                 <dl>
                   <div>
@@ -562,7 +601,8 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                         <ul>
                           {selected.map((s) => (
                             <li key={s.id}>
-                              {l10n(s.name, locale)} <span className="bk-muted">· {duration(s.durationMin)}</span>
+                              <span>{l10n(s.name, locale)}</span>
+                              <span className="bk-mono">{duration(s.durationMin)}</span>
                             </li>
                           ))}
                         </ul>
@@ -579,7 +619,8 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                     <div>
                       <dt>{t("review.when")}</dt>
                       <dd>
-                        {formatDateLong(date, locale)}, {time}
+                        {formatDateLong(date, locale)}
+                        <span className="bk-mono bk-summary-time">{time}</span>
                       </dd>
                     </div>
                   ) : null}
@@ -589,13 +630,18 @@ export function BookingFlow({ catalog, sample, phone }: Props) {
                 <>
                   <div className="bk-summary-total">
                     <span>
-                      {t("summary.total")} <span className="bk-muted" style={{ fontWeight: 400 }}>· {duration(sel.durationMin)}</span>
+                      {t("summary.total")}
+                      <span className="bk-mono bk-summary-dur">{duration(sel.durationMin)}</span>
                     </span>
-                    <span>{total}</span>
+                    <span className="bk-mono">{total}</span>
                   </div>
                   {sample ? <p className="bk-sample">{tc("preview.samplePrices")}</p> : null}
                 </>
               ) : null}
+              <p className="bk-summary-help">
+                <PhoneGlyph size={16} />
+                <a href={`tel:${phone.e164}`}>{phone.display}</a>
+              </p>
             </div>
           </aside>
         </div>
@@ -655,20 +701,19 @@ function ServiceList({
   }
   return (
     <div>
-      {sample ? (
-        <p className="bk-tag bk-tag--warn" style={{ marginBottom: "1rem" }}>
-          {tc("preview.samplePrices")}
-        </p>
-      ) : null}
+      {sample ? <p className="bk-tag bk-tag--warn bk-mb">{tc("preview.samplePrices")}</p> : null}
       <p className="sr-only" aria-live="polite">
         {t("selectedCount", { count: selectedIds.length })}
       </p>
-      {categories.map((c) => {
+      {categories.map((c, ci) => {
         const items = services.filter((s) => s.categoryId === c.id).sort((a, b) => a.sort - b.sort);
         if (!items.length) return null;
         return (
           <div key={c.id}>
             <h3 className="bk-cat" id={`cat-${c.id}`}>
+              <span className="bk-cat-no" aria-hidden="true">
+                {pad2(ci + 1)}
+              </span>
               {l10n(c.name, locale)}
             </h3>
             <ul className="bk-options" aria-labelledby={`cat-${c.id}`}>
@@ -676,7 +721,7 @@ function ServiceList({
                 const isSel = selectedIds.includes(s.id);
                 const meta = (
                   <span className="bk-option-meta">
-                    <span className="duration">{duration(s.durationMin)}</span>
+                    <span className="duration bk-mono">{duration(s.durationMin)}</span>
                     {s.combinable ? <span className="bk-tag">{t("combinable")}</span> : <span className="bk-tag bk-tag--muted">{t("soloHint")}</span>}
                   </span>
                 );
@@ -691,7 +736,7 @@ function ServiceList({
                         <p className="bk-option-desc">
                           {l10n(s.description, locale)} {t("consultationHint")}
                         </p>
-                        <a className="bk-tel" href={`tel:${phone.e164}`} style={{ gridColumn: "1 / -1" }}>
+                        <a className="bk-tel bk-span" href={`tel:${phone.e164}`}>
                           <PhoneGlyph /> {t("call", { phone: phone.display })}
                         </a>
                       </div>
@@ -703,7 +748,7 @@ function ServiceList({
                     <button type="button" className="bk-option" aria-pressed={isSel} onClick={() => onToggle(s)}>
                       <span className="bk-option-title">{l10n(s.name, locale)}</span>
                       <span className="bk-option-side">
-                        <span className="price">{price(s.priceRsd, s.priceFrom)}</span>
+                        <span className="price bk-mono">{price(s.priceRsd, s.priceFrom)}</span>
                         <span className="bk-check" aria-hidden="true">
                           <CheckIcon />
                         </span>

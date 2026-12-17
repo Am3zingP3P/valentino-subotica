@@ -1,7 +1,19 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cx } from "./cx";
 
-export type Tone = "ivory" | "butter" | "saffron" | "green" | "espresso";
+/** v2 worlds: "dark" | "dark-2" | "cream". Legacy v1 tones still accepted (remapped in base.css). */
+export type Tone = "dark" | "dark-2" | "cream" | "ivory" | "butter" | "saffron" | "green" | "espresso";
+
+const WORLD: Record<Tone, string> = {
+  dark: "world-dark",
+  "dark-2": "world-dark-2",
+  cream: "world-cream",
+  ivory: "surface-ivory",
+  butter: "surface-butter",
+  saffron: "surface-saffron",
+  green: "surface-green",
+  espresso: "surface-espresso",
+};
 
 type SectionProps<T extends ElementType> = {
   as?: T;
@@ -17,7 +29,7 @@ type SectionProps<T extends ElementType> = {
 /** A full-bleed band with a surface colour. Components inside read the surface variables. */
 export function Section<T extends ElementType = "section">({
   as,
-  tone = "ivory",
+  tone = "dark",
   grain = false,
   pad = true,
   top = false,
@@ -30,7 +42,7 @@ export function Section<T extends ElementType = "section">({
     <Tag
       {...rest}
       data-top={top ? tone : undefined}
-      className={cx(`surface-${tone}`, grain && "grain", pad && "section-pad", className)}
+      className={cx(WORLD[tone], grain && "grain", pad && "section-pad", className)}
     >
       {children}
     </Tag>

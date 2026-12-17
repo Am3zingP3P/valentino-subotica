@@ -2,32 +2,14 @@
  * Database drivers + migration runner. No "server-only" import here so scripts (tsx) and tests
  * (vitest) can use it; application code imports from "@/lib/db" instead.
  */
-import path from "node:path";
 import postgres from "postgres";
 import { build, json, sql, type Db, type Queryable, type SqlFragment, type TxQueryable } from "./sql";
 import { MIGRATIONS } from "./migrations";
 import { categories, departments, services, staff, workingHours } from "@/content/catalog.seed";
+import { seedDemo } from "./demo-seed";
+import { resolveDbConfig, type DbConfig } from "./config";
 
-export type DbConfig =
-  | { kind: "postgres"; url: string }
-  | { kind: "pglite"; dataDir?: string }
-  | { kind: "none"; reason: string };
-
-/**
- * DATABASE_URL / POSTGRES_URL → Postgres (Supabase, Neon, …).
- * No URL in development/tests → PGlite (embedded Postgres; ./.pglite in dev, in-memory in tests).
- * No URL on Vercel / in production → "none": the site runs in "booking not connected" mode.
- * BOOKING_DB=pglite forces PGlite (e.g. local `next start`), BOOKING_DB=none forces the disconnected mode.
- */
-export function resolveDbConfig(env: Record<string, string | undefined> = process.env): DbConfig {
-  const url = env.DATABASE_URL || env.POSTGRES_URL;
-  if (url) return { kind: "postgres", url };
-  if (env.BOOKING_DB === "none") return { kind: "none", reason: "BOOKING_DB=none" };
-  const production = Boolean(env.VERCEL) || env.NODE_ENV === "production";
-  if (production && env.BOOKING_DB !== "pglite") return { kind: "none", reason: "no DATABASE_URL in production" };
-  if (env.VITEST || env.NODE_ENV === "test") return { kind: "pglite" };
-  return { kind: "pglite", dataDir: env.PGLITE_DIR || path.join(process.cwd(), ".pglite") };
-}
+export { resolveDbConfig, isDemoConfig, type DbConfig } from "./config";
 
 // ---------------------------------------------------------------------------------------------
 // postgres.js
@@ -74,14 +56,15 @@ export function createPostgresDb(url: string): Db {
 }
 
 // ---------------------------------------------------------------------------------------------
-// PGlite (embedded Postgres in WASM) — local development and tests only
+// PGlite (embedded Postgres in WASM) — local development, tests and demo mode (in-memory)
 // ---------------------------------------------------------------------------------------------
 
 export async function createPgliteDb(dataDir?: string): Promise<Db> {
-  // Runtime imports (not bundled): PGlite is a dev/test dependency and is never used on Vercel.
+  // Lazy import: only loaded when PGlite is actually used (dev, tests, demo mode). Listed in
+  // serverExternalPackages (next.config.ts) so its wasm/data files are traced, not bundled.
   const [{ PGlite }, { btree_gist }] = await Promise.all([
-    import(/* webpackIgnore: true */ /* turbopackIgnore: true */ "@electric-sql/pglite"),
-    import(/* webpackIgnore: true */ /* turbopackIgnore: true */ "@electric-sql/pglite/contrib/btree_gist"),
+    import("@electric-sql/pglite"),
+    import("@electric-sql/pglite/contrib/btree_gist"),
   ]);
   const pg = dataDir ? new PGlite(dataDir, { extensions: { btree_gist } }) : new PGlite({ extensions: { btree_gist } });
   await pg.waitReady;
@@ -209,8 +192,14 @@ export async function createTestDb(opts: { seed?: boolean } = {}): Promise<Db> {
 }
 
 /** Open the configured database and run migrations. Returns null in "not connected" mode. */
-export async function openDatabase(config: DbConfig = resolveDbConfig()): Promise<Db | null> {
+export async function openDatabase(config: DbConfig = resolveDbConfig(), now = new Date()): Promise<Db | null> {
   if (config.kind === "none") return null;
+  if (config.kind === "demo") {
+    const db = await createPgliteDb(); // in-memory: Vercel's filesystem is read-only (except /tmp)
+    await migrate(db);
+    await seedDemo(db, now);
+    return db;
+  }
   const db = config.kind === "postgres" ? createPostgresDb(config.url) : await createPgliteDb(config.dataDir);
   await migrate(db);
   return db;
