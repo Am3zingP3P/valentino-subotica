@@ -10,6 +10,8 @@ import { salon } from "@/content/salon";
 import { Container, Section } from "@/components/ui";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { formatAddress } from "@/lib/seo/site";
+import { SectionTag } from "@/components/ui/SectionTag";
+import { ArchLines } from "@/components/site/pages/Ornaments";
 import { RichText } from "./RichText";
 import { COOKIES, LEGAL_LAST_UPDATED, LEGAL_PARAMS, RELATED, SECTIONS, type LegalDoc } from "./content";
 import styles from "./legal.module.css";
@@ -24,16 +26,6 @@ function formatDate(iso: string, locale: Locale): string {
 
 function Tbc({ label }: { label: string }) {
   return <span className={styles.tbc}>{label}</span>;
-}
-
-function ArchOrnament() {
-  return (
-    <svg className={styles.ornament} viewBox="0 0 400 520" fill="none" aria-hidden="true" focusable="false">
-      <path d="M20 520V200a180 180 0 0 1 360 0v320" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M44 520V200a156 156 0 0 1 312 0v320" stroke="currentColor" strokeWidth="1.25" />
-      <path d="M104 520V214a96 96 0 0 1 192 0v306" stroke="currentColor" strokeWidth="0.75" opacity="0.6" />
-    </svg>
-  );
 }
 
 export async function LegalPage({ doc, locale }: { doc: LegalDoc; locale: Locale }) {
@@ -66,8 +58,15 @@ export async function LegalPage({ doc, locale }: { doc: LegalDoc; locale: Locale
         ])}
       />
 
-      <Section tone="butter" top pad={false} grain className={styles.hero} aria-labelledby="legal-title">
-        <ArchOrnament />
+      <Section
+        tone="cream"
+        pad={false}
+        className={styles.hero}
+        aria-labelledby="legal-title"
+        data-header-overlay=""
+        data-header="cream"
+      >
+        <ArchLines className={styles.ornament} tone="cream" />
         <Container>
           <div className={styles.heroInner}>
             <nav aria-label={t("ui.breadcrumbLabel")}>
@@ -78,10 +77,7 @@ export async function LegalPage({ doc, locale }: { doc: LegalDoc; locale: Locale
                 <li aria-current="page">{title}</li>
               </ol>
             </nav>
-            <p className="label">
-              <span className="label-rule" aria-hidden="true" />
-              <span>{t("ui.eyebrow")}</span>
-            </p>
+            <SectionTag>{t("ui.eyebrow")}</SectionTag>
             <h1 id="legal-title" className={styles.title}>
               {title}
             </h1>
@@ -94,7 +90,7 @@ export async function LegalPage({ doc, locale }: { doc: LegalDoc; locale: Locale
         </Container>
       </Section>
 
-      <Section tone="ivory" pad={false} className={styles.body}>
+      <Section tone="cream" pad={false} className={styles.body}>
         <Container>
           <div className={styles.layout}>
             <nav className={styles.tocDesktop} aria-label={t("ui.toc")}>

@@ -3,6 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb, sql } from "@/lib/db";
+import { syncDemoJournal } from "@/lib/db/demo-journal-server";
 import { can, type Capability, type Role, type SessionUser } from "./permissions";
 import { SESSION_COOKIE, sessionKey, verifySession } from "./session";
 
@@ -14,6 +15,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   if (!token) return null;
   const db = await getDb().catch(() => null);
   if (!db) return null;
+  await syncDemoJournal(db); // demo mode: bring the presenter's own bookings onto this instance first
   const key = await sessionKey(db);
   if (!key.ok) return null;
   const payload = await verifySession(key.key, token);

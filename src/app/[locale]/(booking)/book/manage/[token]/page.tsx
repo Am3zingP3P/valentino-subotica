@@ -3,7 +3,8 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { salon } from "@/content/salon";
-import { getDb, isDemoMode } from "@/lib/db";
+import { isDemoMode } from "@/lib/db";
+import { getDbForRequest } from "@/lib/db/demo-journal-server";
 import { getBookingByToken } from "@/lib/booking/service";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { ManageBooking } from "@/components/booking/ManageBooking";
@@ -27,7 +28,7 @@ export default async function ManagePage({ params }: { params: Promise<{ locale:
   let booking = null;
   let unavailable = false;
   try {
-    const db = await getDb();
+    const db = await getDbForRequest();
     if (!db) unavailable = true;
     else booking = await getBookingByToken(db, token);
   } catch (error) {

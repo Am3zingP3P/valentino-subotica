@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getDb, isDemoMode, sql, type Db } from "@/lib/db";
 import { DEMO_ADMIN, DEMO_OWNER_ID } from "@/lib/db/demo-seed";
+import { journalAppointment } from "@/lib/db/demo-journal-server";
 import { assertUser, AuthError, getCurrentUser, type Capability, type SessionUser } from "@/lib/auth";
 import { ADMIN_LOCALE_COOKIE } from "@/lib/auth/locale";
 import { dummyVerify, verifyPassword } from "@/lib/auth/password";
@@ -136,12 +137,21 @@ export async function setAdminLocaleAction(locale: string) {
 // Appointments
 // ---------------------------------------------------------------------------------------------
 
+/** Demo mode only: record the appointment in the browser's journal cookie after a successful change. */
+function journaled<T>(id: () => string | null | undefined, fn: (db: Db, user: SessionUser) => Promise<AdminResult<T>>) {
+  return async (db: Db, user: SessionUser) => {
+    const result = await fn(db, user);
+    if (result.ok) await journalAppointment(db, id() ?? (result.value as { id?: string } | undefined)?.id);
+    return result;
+  };
+}
+
 export async function setStatusAction(id: string, status: string) {
-  return run(null, (db, user) => admin.setAppointmentStatus(db, user, String(id), String(status)));
+  return run(null, journaled(() => String(id), (db, user) => admin.setAppointmentStatus(db, user, String(id), String(status))));
 }
 
 export async function rescheduleAction(id: string, target: { date: string; time: string; staffId: string }) {
-  return run(null, (db, user) => admin.rescheduleAppointment(db, user, String(id), { date: String(target.date), time: String(target.time), staffId: String(target.staffId) }));
+  return run(null, journaled(() => String(id), (db, user) => admin.rescheduleAppointment(db, user, String(id), { date: String(target.date), time: String(target.time), staffId: String(target.staffId) })));
 }
 
 export async function saveNoteAction(id: string, note: string) {
@@ -154,7 +164,7 @@ export async function freeTimesAction(serviceIds: string[], staffId: string, dat
 }
 
 export async function createManualBookingAction(input: admin.ManualBookingInput) {
-  return run(null, (db, user) => admin.createManualBooking(db, user, input));
+  return run(null, journaled(() => null, (db, user) => admin.createManualBooking(db, user, input)));
 }
 
 // ---------------------------------------------------------------------------------------------

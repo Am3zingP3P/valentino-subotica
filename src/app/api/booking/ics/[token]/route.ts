@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { getDbForRequest } from "@/lib/db/demo-journal-server";
 import { getBookingByToken } from "@/lib/booking/service";
 import { sha256 } from "@/lib/booking/security";
 import { siteOrigin } from "@/lib/booking/urls";
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, ctx: { params: Promise<{ token: 
   const { token } = await ctx.params;
   let db = null;
   try {
-    db = await getDb();
+    db = await getDbForRequest();
   } catch {
     return new Response("Service unavailable", { status: 503 });
   }

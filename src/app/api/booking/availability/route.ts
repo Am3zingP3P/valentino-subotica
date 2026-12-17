@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { getDb } from "@/lib/db";
+import { getDbForRequest } from "@/lib/db/demo-journal-server";
 import { rateLimit } from "@/lib/booking/security";
 import { getAvailability } from "@/lib/booking/service";
 import type { AvailabilityError, AvailabilityResponse } from "@/lib/booking/public-types";
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
 
   let db = null;
   try {
-    db = await getDb();
+    db = await getDbForRequest();
   } catch (error) {
     console.error("[availability] database unavailable:", error);
     return json({ ok: false, error: "error" }, 503);

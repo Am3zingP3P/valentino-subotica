@@ -5,7 +5,7 @@
  */
 import { after } from "next/server";
 import { headers } from "next/headers";
-import { getDb } from "@/lib/db";
+import { getDbForRequest, journalByToken } from "@/lib/db/demo-journal-server";
 import { sendBookingEmail } from "@/lib/email/booking";
 import type { CreateBookingResult, ManageResult } from "./public-types";
 import { cancelByToken, createBooking, rescheduleByToken, type WithNotify } from "./service";
@@ -19,7 +19,7 @@ async function requestInfo() {
 
 async function db() {
   try {
-    return { db: await getDb(), failed: false };
+    return { db: await getDbForRequest(), failed: false };
   } catch (error) {
     console.error("[booking] database unavailable:", error);
     return { db: null, failed: true };
@@ -37,6 +37,7 @@ export async function createBookingAction(input: unknown): Promise<CreateBooking
   if (conn.failed) return { ok: false, code: "error" };
   try {
     const result = await createBooking(conn.db, input, { ip });
+    if (result.ok) await journalByToken(conn.db, result.manageToken); // demo mode only
     if (result.ok && result.notify && !result.duplicate) {
       const n = result.notify;
       after(() => sendBookingEmail("confirmation", n, origin));
@@ -54,6 +55,7 @@ export async function cancelBookingAction(token: string): Promise<ManageResult> 
   if (conn.failed) return { ok: false, code: "error" };
   try {
     const result = await cancelByToken(conn.db, String(token ?? ""), { ip });
+    if (result.ok) await journalByToken(conn.db, String(token)); // demo mode only
     if (result.ok && result.notify) {
       const n = result.notify;
       after(() => sendBookingEmail("cancellation", n, origin));
@@ -72,6 +74,7 @@ export async function rescheduleBookingAction(token: string, target: { date: str
   try {
     const safeTarget = { date: String(target?.date ?? ""), time: String(target?.time ?? "") };
     const result = await rescheduleByToken(conn.db, String(token ?? ""), safeTarget, { ip });
+    if (result.ok) await journalByToken(conn.db, String(token)); // demo mode only
     if (result.ok && result.notify) {
       const n = result.notify;
       after(() => sendBookingEmail("reschedule", n, origin));
