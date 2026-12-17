@@ -130,8 +130,7 @@
       "titleB": "before you book.",
       "intro": "A few services from both rooms. Your stylist confirms the final price in the salon.",
       "all": "The full price list",
-      "book": "Book",
-      "rowAria": "Book {service}"
+      "book": "Book"
     },
     "inside": {
       "tag": "Inside the salon",
@@ -322,7 +321,7 @@
     "title1": "On the square,",
     "title2": "under the arch.",
     "lead": "Four things we can say for certain about Valentino: where it is, the house it is in, how its two rooms fit together and who keeps coming back.",
-    "progress": "Chapter {index} of {total}",
+    "progress": "Chapter · {index}/{total}",
     "square": {
       "label": "The square",
       "title1": "A square named",

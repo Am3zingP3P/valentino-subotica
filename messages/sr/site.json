@@ -130,8 +130,7 @@
       "titleB": "pre zakazivanja.",
       "intro": "Nekoliko usluga iz obe prostorije. Konačnu cenu potvrđuje frizer u salonu.",
       "all": "Ceo cenovnik",
-      "book": "Zakaži",
-      "rowAria": "{service} – zakazivanje termina"
+      "book": "Zakaži"
     },
     "inside": {
       "tag": "U salonu",
@@ -322,7 +321,7 @@
     "title1": "Na trgu,",
     "title2": "ispod luka.",
     "lead": "Četiri stvari koje sigurno znamo o Valentinu: gde je, u kakvoj kući, kako su povezane njegove dve prostorije i ko mu se vraća.",
-    "progress": "Poglavlje {index} od {total}",
+    "progress": "Poglavlje · {index}/{total}",
     "square": {
       "label": "Trg",
       "title1": "Trg sa imenima",

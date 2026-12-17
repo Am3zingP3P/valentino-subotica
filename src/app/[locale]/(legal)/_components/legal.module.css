@@ -357,7 +357,7 @@
   padding: 1.35rem 1.4rem;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-card-sm);
-  background: var(--color-cream-2);
+  background: transparent;
 }
 .cardTitle {
   margin: 0 0 1rem;

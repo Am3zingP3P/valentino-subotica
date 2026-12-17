@@ -277,3 +277,24 @@ Details: **docs/BOOKING.md §6a** (demo mode). Screenshots: `/home/claude/valent
 - Per-instance demo data (documented): bookings made on one serverless instance are not visible on another; data resets when an instance is recycled.
 - `scripts/db-migrate.ts` refuses demo/none (nothing persistent to migrate).
 - Lead: `next dev` added `.next-booking/...` to tsconfig `include` (leave/clean as you prefer). Build dir `.next-booking-prod` can be deleted.
+
+## HOME (v2) — 17 Dec 2026
+Built the v2 home page per the contract plan (dark, cinematic). Sections: 01 liquid hero (people-thumbs-up mono LCP,
+VALENTINO wordmark, LiveStatus + 4.9/57 glass card, Book + Call) · 02 FX3D `ArchPassage` (3 beats: front room/men →
+beam → back room/women; fallback photo people-under-arch-wide-mono 1538px) · 03 Men (ink) / Women (cream) cards with
+ArchFrame photos, colour on hover · 04 cream services slab: 4 bookable rows per department from `getCatalog()`
+(consultation-only services skipped), deep links `/book?dept&service`, sample badges + sample-price note · 05 pinned
+horizontal photo strip (GSAP ScrollTrigger ≥1024px; native swipe + centre photo in colour on touch; static under
+reduced motion) · 06 verified numbers 4.9/5, 57, 6/7, 2 (count-up plays once on enter — not scrubbed, so a stopped
+scroll never shows a wrong rating; server HTML = final values) · 07 visit: address, live status, hours table with
+today highlighted (salon.ts via hours.ts helpers), Call + Route, own click-to-load dark map (MapBlock not used — its
+SVG still has v1 yellow/green fills) · 08 CTA over FX3D `FluidInk`.
+Files: `src/app/[locale]/page.tsx`, `src/components/site/home/{Hero,Departments,ServicesPreview,InsideSalon,
+HorizontalStrip,Numbers,CountUp,Visit,HomeHours,HomeMap,FinalCta}.tsx`, `home.module.css`, `format.ts` (sr-Latn dates).
+Copy: `messages/*/site.json` → `home` rewritten (HU/SR-Latin/EN); kept `home.gallery.cta`, `home.location.label`,
+`home.cta.title/body` because DepartmentPage/blocks.tsx use them.
+Checks: tsc clean, vitest 120/120, axe 0 violations (main; HU/SR 1440, EN 390, HU 390 reduced motion), no horizontal
+overflow at 375/390/768/1440/1920. page.tsx no longer imports the v1 HeroMirror / Lazy3D / HeroMirrorFallback /
+blocks (CtaBand, LocationBlock, ServiceRow) — v1 scenes can be deleted if nothing else uses them.
+Open: hero photo is low-res amateur material (best available); a pro shoot would lift the page most. Rating 4.9/57 is
+the salon.ts snapshot (as of Dec 2026, shown in the card) — re-check before launch.

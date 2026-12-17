@@ -69,7 +69,6 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
               type="button"
               className="pg-tile-btn"
               data-touched={touched === p.id || undefined}
-              aria-label={t("open", { alt: p.alt })}
               onPointerDown={(e) => {
                 if (e.pointerType !== "mouse") setTouched(p.id);
               }}
@@ -78,6 +77,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                 setIndex(i);
               }}
             >
+              <span className="sr-only">{t("open", { alt: p.alt })}</span>
               <Photo id={p.id} tone="hover" decorative sizes="(min-width: 1280px) 21vw, (min-width: 768px) 30vw, 46vw" />
               <span className="pg-tile-cap pg-meta" aria-hidden="true">
                 <span>{String(i + 1).padStart(2, "0")}</span>
@@ -149,6 +149,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                     sizes={`min(100vw, ${Math.round(current.width * 1.25)}px)`}
                     placeholder="blur"
                     blurDataURL={current.blurDataURL}
+                    style={{ objectFit: "contain" }}
                   />
                 </div>
               ) : null}

@@ -130,8 +130,7 @@
       "titleB": "már foglalás előtt.",
       "intro": "Néhány szolgáltatás mindkét teremből. A végleges árat a fodrász erősíti meg a szalonban.",
       "all": "A teljes árlista",
-      "book": "Foglalás",
-      "rowAria": "{service} – időpontfoglalás"
+      "book": "Foglalás"
     },
     "inside": {
       "tag": "Bent a szalonban",
@@ -322,7 +321,7 @@
     "title1": "A téren,",
     "title2": "a boltív alatt.",
     "lead": "Négy dolog, amit biztosan tudunk a Valentinóról: hol áll, milyen házban, hogyan kapcsolódik össze a két terme, és kik térnek vissza ide.",
-    "progress": "{index}. fejezet / {total}",
+    "progress": "Fejezet · {index}/{total}",
     "square": {
       "label": "A tér",
       "title1": "Egy tér,",

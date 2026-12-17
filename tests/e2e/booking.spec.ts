@@ -400,4 +400,43 @@ test("steps are announced and headings receive focus", async ({ page }) => {
   await expect(page.locator("[aria-current='step']")).toHaveCount(1);
 });
 
+// ---------------------------------------------------------------------------------------------
+// Demo mode across instances: DEMO_B_URL = a second server (same build, separate process = separate in-memory
+// PGlite). The presenter's booking travels in the signed vlt_demo_journal cookie and is replayed there.
+// ---------------------------------------------------------------------------------------------
+test("demo mode: a booking made on one instance is visible on a fresh instance (manage page, .ics, admin)", async ({ page, request }) => {
+  const B = process.env.DEMO_B_URL;
+  test.skip(process.env.E2E_DEMO !== "1" || !B, "needs E2E_DEMO=1 and DEMO_B_URL (second demo server)");
+  const loc = "hu" as const;
+  await page.goto(BOOK_PATH[loc]);
+  await page.locator("button.bk-dept").first().click();
+  await expectStep(page, "services");
+  await page.locator("button.bk-option").first().click();
+  await clickContinue(page, loc);
+  const name = `Demo Útvonal ${Math.random().toString(36).slice(2, 6)}`;
+  const chosen = await completeToReview(page, loc, { staff: "any", slot: { dayIndex: 2 }, name });
+  const { managePath } = await submitAndExpectSuccess(page, loc);
+  const journal = (await page.context().cookies()).find((c) => c.name === "vlt_demo_journal");
+  expect(journal?.httpOnly).toBe(true);
+
+  // Fresh instance: manage page by token.
+  await page.goto(B + managePath);
+  await expect(page.getByTestId("manage-status")).toHaveText(BOOKING[loc].manage.status.booked);
+  await expect(page.locator("main")).toContainText(chosen.time);
+  const token = managePath.split("/").pop()!;
+  const ics = await page.request.get(`${B}/api/booking/ics/${token}`);
+  expect(ics.status()).toBe(200);
+  expect(parseIcs(await ics.text()).DTSTART).toBe(belgradeToUtcStamp(chosen.date, chosen.time));
+  // Without the cookie the other instance does not know it (proves the journal did the work).
+  const anon = await request.get(B + managePath, { headers: { cookie: "" } });
+  expect(await anon.text()).toContain(BOOKING[loc].manage.notFoundTitle);
+
+  // Fresh instance: admin day view shows it after one-click demo login.
+  await page.goto(B + "/admin/login");
+  await page.getByTestId("enter-demo").click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await page.goto(`${B}/admin?view=day&date=${chosen.date}&staff=`);
+  await expect(page.locator(".adm-appt", { hasText: name })).toBeVisible({ timeout: 15_000 });
+});
+
 export type { Loc };
