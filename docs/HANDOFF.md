@@ -298,3 +298,41 @@ overflow at 375/390/768/1440/1920. page.tsx no longer imports the v1 HeroMirror 
 blocks (CtaBand, LocationBlock, ServiceRow) — v1 scenes can be deleted if nothing else uses them.
 Open: hero photo is low-res amateur material (best available); a pro shoot would lift the page most. Rating 4.9/57 is
 the salon.ts snapshot (as of Dec 2026, shown in the card) — re-check before launch.
+
+## v2 PAGES — 17 Dec 2026
+Inner pages rebuilt to the v2 system (shared layer: `src/components/site/pages/pages.css`, prefix `pg-`).
+
+**Pages**: Men (dark) / Women (cream): LiquidReveal arch hero (`barber-in-the-room` / `arch-and-beam-tall`, colour = green
+room behind the arch), mono fact strip from the catalog (count, chair-time range, lowest "from" price), menu by category
+(sticky category head, rows: no · name · line · duration · price · stretched Book arrow → `/book?dept=…&service=…`,
+consultation rows show badge + call link), three numbered visit steps, mono photo row (colour on hover), booking CTA card
+(dept prefilled, LiveStatus, link to the other department). Services: dark intro + cream panel in a dark frame, sticky
+Radix Tabs Men/Women switch (sliding pill, `#men|#women|#<categoryId>` deep links) + category chips; both panels SSR.
+Team: dark notice "introduced soon", Book/Men/Women, `noindex` (no people). Gallery: dark CSS-columns masonry of mono
+photos, colour on hover/focus/tap, Radix viewer (arrows, Escape, swipe, focus return, Lenis stopped, counter
+aria-live). About: dark → cream four chapters (square + three official square names, building, two rooms, regulars with
+the dated Google rating) with sticky chapter index. Contact: address headline, LiveStatus, Call + Route, hours card
+(today highlighted), phone/address/booking strip, click-to-load map (drawn SVG, nothing from Google before the click).
+Legal: cream typography, mono labels, sticky numbered TOC, 42rem measure. 404 (locale + root): dark, ghost wordmark,
+links to HU/SR/EN.
+
+**Files**: `src/app/[locale]/(site)/{about,contact,gallery,services,team}/page.tsx`, `src/app/[locale]/not-found.tsx`,
+`src/app/not-found.tsx`, `src/app/[locale]/(legal)/_components/{LegalPage.tsx,legal.module.css}`,
+`src/components/site/{DepartmentPage,ServicesTabs,GalleryGrid,MapBlock,OpenHours}.tsx`,
+`src/components/site/pages/{pages.css,MenuRow.tsx,PageIntro.tsx,Ornaments.tsx}`, `messages/*/site.json` (dept,
+servicesPage, teamPage, galleryPage, aboutPage, contactPage, notFound rewritten; unused `status`, old contactInfo keys,
+bookWith/portraitSoon/teamPage.services removed). Deleted (no importers): `site/blocks.tsx`, `site/ServiceRow.tsx`,
+`site/Lazy3D.tsx`, `OpenStatus`.
+
+**Verified**: tsc clean; vitest 120/120; Playwright 1440 + 390 on every page in HU, SR/EN spot checks (men, women, services,
+about, contact, team, gallery, cookies): 0 horizontal overflow, 0 console errors, 0 Google requests; axe (wcag2a/aa/21/22)
+0 violations on all PAGES routes at 1440 and the checked ones at 390; viewer keyboard + focus return and services tab
+arrows tested; reduced motion → all content visible. Screenshots: `/tmp/pg/*.png`.
+
+**Open / requests**
+- Lead/SEO: `/team` is still in `SITEMAP_PAGES` (`src/lib/seo/site.ts`) — remove it now that the page is noindex.
+- FOUNDATION: 404 responses log "Encountered a script tag while rendering React component" (the layout's inline intro
+  script inside the not-found render); harmless but noisy.
+- Photos: back-room originals are tiny (green-room 372 px, hood-dryer 249 px); a real shoot would let the women's page and
+  gallery grow. Consent for every person shown is still to be confirmed (docs/IMAGES.md).
+- About "regulars" relies on the project-supplied note of a long-time reviewer (PLAN.md); confirm the review before launch.

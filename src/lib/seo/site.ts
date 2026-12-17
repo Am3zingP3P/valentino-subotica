@@ -68,7 +68,6 @@ export const SITEMAP_PAGES: AppPathname[] = [
   "/men",
   "/women",
   "/services",
-  "/team",
   "/gallery",
   "/about",
   "/contact",

@@ -18,27 +18,7 @@
   "price": {
     "from": "from {price}"
   },
-  "status": {
-    "openUntil": "Open now, until {time}",
-    "closedOpensToday": "Closed now, opens today at {time}",
-    "closedOpensOn": "Closed now, opens {day} at {time}",
-    "nextDay": {
-      "1": "on Monday",
-      "2": "on Tuesday",
-      "3": "on Wednesday",
-      "4": "on Thursday",
-      "5": "on Friday",
-      "6": "on Saturday",
-      "7": "on Sunday"
-    }
-  },
   "contactInfo": {
-    "addressTitle": "Address",
-    "phoneTitle": "Phone",
-    "hoursTitle": "Opening hours",
-    "squareName": "Jakab and Komor Square",
-    "cityCentre": "City centre",
-    "callNumber": "Call {phone}",
     "today": "today",
     "timeRange": "{open}–{close}"
   },
@@ -217,9 +197,7 @@
       "galleryLink": "Open the gallery",
       "ctaTag": "Booking",
       "ctaNote": "Online booking takes a minute. Prefer to talk? Call during opening hours.",
-      "otherDept": "The other side of the arch",
-      "bookWith": "Book with {name}",
-      "portraitSoon": "Portrait after the photo shoot"
+      "otherDept": "The other side of the arch"
     },
     "men": {
       "tag": "Front room · men",
@@ -294,8 +272,7 @@
     "tag": "Team",
     "title1": "The team",
     "title2": "will be introduced soon.",
-    "body": "Names and portraits appear here only with each person's consent. Until then, book by department: when you book you can also choose whoever is free first.",
-    "services": "Services"
+    "body": "Names and portraits appear here only with each person's consent. Until then, book by department: when you book you can also choose whoever is free first."
   },
   "galleryPage": {
     "tag": "Gallery",
@@ -349,7 +326,7 @@
       "label": "The regulars",
       "title1": "The best review",
       "title2": "is coming back.",
-      "body": "Valentino holds a 4.9 rating from 57 Google reviews, and among the reviewers is a client who has been coming for decades.",
+      "body": "Valentino holds a 4.9 rating from 57 Google reviews.",
       "ratingLabel": "Google rating",
       "reviews": "{count} reviews · {date}"
     },

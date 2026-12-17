@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { belgradeNow, openState, weekRows, type OpenState } from "./hours";
+import { belgradeNow, weekRows } from "./hours";
 import { cx } from "@/components/ui/cx";
 
 /** Re-evaluates every minute; renders an empty, same-height line during SSR to avoid hydration mismatch. */
@@ -16,22 +16,6 @@ function useNow<T>(compute: () => T): T | null {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return value;
-}
-
-export function OpenStatus({ className }: { className?: string }) {
-  const t = useTranslations("site.status");
-  const state = useNow<OpenState>(() => openState());
-  let text = " ";
-  if (state) {
-    if (state.open) text = t("openUntil", { time: state.closesAt });
-    else if (state.opensToday) text = t("closedOpensToday", { time: state.opensAt });
-    else text = t("closedOpensOn", { day: t(`nextDay.${state.opensDay}`), time: state.opensAt });
-  }
-  return (
-    <p className={cx("status", className)} data-open={state ? String(state.open) : undefined} aria-live="polite">
-      {text}
-    </p>
-  );
 }
 
 export function HoursTable({ className, caption }: { className?: string; caption?: string }) {

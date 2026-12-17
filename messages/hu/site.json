@@ -18,27 +18,7 @@
   "price": {
     "from": "{price}-től"
   },
-  "status": {
-    "openUntil": "Most nyitva, zárás: {time}",
-    "closedOpensToday": "Most zárva, ma {time}-kor nyitunk",
-    "closedOpensOn": "Most zárva, {day} {time}-kor nyitunk",
-    "nextDay": {
-      "1": "hétfőn",
-      "2": "kedden",
-      "3": "szerdán",
-      "4": "csütörtökön",
-      "5": "pénteken",
-      "6": "szombaton",
-      "7": "vasárnap"
-    }
-  },
   "contactInfo": {
-    "addressTitle": "Cím",
-    "phoneTitle": "Telefon",
-    "hoursTitle": "Nyitvatartás",
-    "squareName": "Jakab és Komor tér",
-    "cityCentre": "Belváros",
-    "callNumber": "Hívás: {phone}",
     "today": "ma",
     "timeRange": "{open}–{close}"
   },
@@ -217,9 +197,7 @@
       "galleryLink": "Galéria megnyitása",
       "ctaTag": "Foglalás",
       "ctaNote": "Az online foglalás egy perc. Inkább beszélne? Hívjon nyitvatartási időben.",
-      "otherDept": "Az ív másik oldala",
-      "bookWith": "Foglalás – {name}",
-      "portraitSoon": "Portré a fotózás után"
+      "otherDept": "Az ív másik oldala"
     },
     "men": {
       "tag": "Első terem · férfi",
@@ -294,8 +272,7 @@
     "tag": "Csapat",
     "title1": "A csapat",
     "title2": "hamarosan bemutatkozik.",
-    "body": "Neveket és portrékat csak az érintettek hozzájárulásával teszünk közzé. Addig részleg szerint foglalhat, és foglaláskor az „első szabad” fodrászt is választhatja.",
-    "services": "Szolgáltatások"
+    "body": "Neveket és portrékat csak az érintettek hozzájárulásával teszünk közzé. Addig részleg szerint foglalhat, és foglaláskor az „első szabad” fodrászt is választhatja."
   },
   "galleryPage": {
     "tag": "Galéria",
@@ -349,7 +326,7 @@
       "label": "A törzsvendégek",
       "title1": "A legjobb értékelés",
       "title2": "a visszatérés.",
-      "body": "A Valentino 57 Google-értékelés alapján 4,9-es átlagot ért el, az értékelők között pedig olyan vendég is van, aki évtizedek óta ide jár.",
+      "body": "A Valentino 57 Google-értékelés alapján 4,9-es átlagot ért el.",
       "ratingLabel": "Google-értékelés",
       "reviews": "{count} értékelés · {date}"
     },

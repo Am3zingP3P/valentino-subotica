@@ -181,7 +181,7 @@ test("sr: consultation-only service is not bookable online (UI, deep link and AP
 // ---------------------------------------------------------------------------------------------
 // 3. Deep links from the real site buttons.
 // ---------------------------------------------------------------------------------------------
-test("deep links: Book buttons on /hu/ferfi-fodraszat, /sr/zenski-salon and /en/team", async ({ page }) => {
+test("deep links: Book buttons on /hu/ferfi-fodraszat, /sr/zenski-salon and a staff deep link", async ({ page }) => {
   await page.goto("/hu/ferfi-fodraszat");
   await page.locator("a[href='/hu/foglalas?dept=men&service=men-fade']").first().click();
   await page.waitForURL(/\/hu\/foglalas\?dept=men&service=men-fade/);
@@ -194,9 +194,9 @@ test("deep links: Book buttons on /hu/ferfi-fodraszat, /sr/zenski-salon and /en/
   await expectStep(page, "staff");
   await expect(page.locator(".bk-summary")).toContainText(BOOKING.sr.review.department);
 
-  await page.goto("/en/team");
-  await page.locator("a[href='/en/book?staff=sample-stylist-1&dept=women']").first().click();
-  await page.waitForURL(/\/en\/book\?staff=sample-stylist-1&dept=women/);
+  // v2: the team page is hidden until names/consent exist, so it has no "Book with …" links; the staff deep link
+  // itself must keep working.
+  await page.goto("/en/book?staff=sample-stylist-1&dept=women");
   await expectStep(page, "services");
   await page.locator("button.bk-option").first().click();
   await clickContinue(page, "en");

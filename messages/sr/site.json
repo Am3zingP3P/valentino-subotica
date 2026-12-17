@@ -18,27 +18,7 @@
   "price": {
     "from": "od {price}"
   },
-  "status": {
-    "openUntil": "Sada otvoreno, do {time}",
-    "closedOpensToday": "Sada zatvoreno, otvaramo danas u {time}",
-    "closedOpensOn": "Sada zatvoreno, otvaramo {day} u {time}",
-    "nextDay": {
-      "1": "u ponedeljak",
-      "2": "u utorak",
-      "3": "u sredu",
-      "4": "u četvrtak",
-      "5": "u petak",
-      "6": "u subotu",
-      "7": "u nedelju"
-    }
-  },
   "contactInfo": {
-    "addressTitle": "Adresa",
-    "phoneTitle": "Telefon",
-    "hoursTitle": "Radno vreme",
-    "squareName": "Trg Jakaba i Komora",
-    "cityCentre": "Centar grada",
-    "callNumber": "Pozovite {phone}",
     "today": "danas",
     "timeRange": "{open}–{close}"
   },
@@ -217,9 +197,7 @@
       "galleryLink": "Otvori galeriju",
       "ctaTag": "Zakazivanje",
       "ctaNote": "Online zakazivanje traje minut. Radije biste razgovarali? Pozovite tokom radnog vremena.",
-      "otherDept": "Druga strana luka",
-      "bookWith": "Zakaži – {name}",
-      "portraitSoon": "Portret posle fotografisanja"
+      "otherDept": "Druga strana luka"
     },
     "men": {
       "tag": "Prednja prostorija · muški",
@@ -294,8 +272,7 @@
     "tag": "Tim",
     "title1": "Tim će",
     "title2": "se uskoro predstaviti.",
-    "body": "Imena i portreti biće objavljeni samo uz saglasnost svake osobe. Do tada zakazujte po odeljenju: pri zakazivanju možete izabrati i prvog slobodnog.",
-    "services": "Usluge"
+    "body": "Imena i portreti biće objavljeni samo uz saglasnost svake osobe. Do tada zakazujte po odeljenju: pri zakazivanju možete izabrati i prvog slobodnog."
   },
   "galleryPage": {
     "tag": "Galerija",
@@ -349,7 +326,7 @@
       "label": "Stalni gosti",
       "title1": "Najbolja recenzija",
       "title2": "je povratak.",
-      "body": "Valentino ima ocenu 4,9 na osnovu 57 Google recenzija, a među onima koji su ga ocenili je i klijent koji dolazi decenijama.",
+      "body": "Valentino ima ocenu 4,9 na osnovu 57 Google recenzija.",
       "ratingLabel": "Google ocena",
       "reviews": "{count} recenzija · {date}"
     },
