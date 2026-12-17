@@ -224,3 +224,56 @@ loader, no Lenis, everything visible.
 - Lead: `@fontsource-variable/cormorant-garamond` can be removed from package.json once admin stops importing it.
   `.next-foundation` entries were added to tsconfig.json by `next dev` (left in place per contract).
 - `formatRsd` now forces grouping (`useGrouping: "always"`) so HU 4-digit prices read "2 500" as in CONTENT.md.
+
+## FX3D (v2) — 17 Dec 2026
+**Built**
+- `src/components/home/ArchPassage.tsx` — pinned scroll section (props `beats`, `fallbackImage`, `id?`, `tag?`,
+  `heading?`, `className?`). Styles `src/components/home/arch/ArchPassage.module.css`; beat timing
+  `src/components/home/arch/beats.ts`; R3F scene `src/components/home/arch/ArchScene.tsx` (dynamic import only);
+  procedural textures + shaders `src/components/home/arch/materials.ts` (arch-rim SDF glow, floor light pool,
+  light cone, arched mirror, plaster, haze). Reuses `three/scenes/lib/DustMotes`.
+- `src/components/fx/FluidInk.tsx` + `FluidInk.module.css` + `src/components/fx/fluid/engine.ts` (Pavel
+  Dobryakov's WebGL fluid, MIT notice kept; TS/WebGL2 port, config exactly per skill item 5).
+- `src/components/three/gates.ts` — `passesEffectGates`, `canRunHeavyEffect`, `FrameBudget` (20 ms / 2 s).
+- `tests/unit/fx3d.test.ts` — beat crossfade, frame budget, ink palette (vitest 116/116).
+- Usage: docs/V2-PRIMITIVES.md → "FX3D".
+
+**Checks**: `npx tsc --noEmit` clean, eslint clean on FX3D files, `npx vitest run` 116/116. Screenshots
+(SwiftShader, `__VALENTINO_3D__="force"`) at progress 0 / 0.5 / 1, 1440×900 and 390×844, plus fluid, no-3D
+fallback and reduced motion: `/mnt/user-data/outputs/fx3d/` (copy in `/tmp/fxshots/final/`). Temporary lab
+route removed.
+
+**Open**
+- Old v1 scenes (`HeroMirror*`, `ArchesScene`, `BoomboxObject`, `scenes/*Canvas.tsx`, `three/index.ts`) are NOT
+  deleted: still imported by `src/app/[locale]/page.tsx` (HOME) and `src/components/site/Lazy3D.tsx`. Delete
+  them (keep `capability.ts`, `gates.ts`, `scenes/lib/DustMotes.tsx`) once those imports are gone.
+- Real devices not tested (no GPU here); the frame-budget downgrade is unit-tested only. In this 2-core
+  sandbox both effects fall back unless forced.
+- Fluid hue band 0.04–0.11 (per skill) reads slightly olive in thin ink tails under the scrim; narrowing to
+  ~0.04–0.09 would remove it if the client notices.
+- R3F still prints the `THREE.Clock` deprecation warning (library internals).
+
+## BOOKING agent (v2) — demo mode + restyle — 17 Dec 2026
+Details: **docs/BOOKING.md §6a** (demo mode). Screenshots: `/home/claude/valentino-shots/v2-booking/` (every booking step + manage at 390/1440 in HU; admin login, day, week, drawer, services, customers, closures, audit at 390/1440).
+
+**Demo mode (works on Vercel with zero env vars)**
+- `src/lib/db/config.ts` (new, pure): `resolveDbConfig()` — URL → Postgres; `BOOKING_DB=none|demo|pglite`; production/Vercel without URL → **demo** (was "none"); dev → PGlite on disk; tests → in-memory. `isDemoConfig()`; `isDemoMode()` re-exported from `@/lib/db`.
+- `src/lib/db/core.ts`: demo = in-memory PGlite → migrate → catalog seed → `seedDemo()` once per process (memoised `getDb()` promise). PGlite is a normal dynamic import now; `@electric-sql/pglite` moved to `dependencies`; `next.config.ts` adds `serverExternalPackages` + `outputFileTracingIncludes` (wasm, data, btree_gist) — verified in the `.nft.json` traces.
+- `src/lib/db/demo-seed.ts` (new): deterministic demo data (≈25–34 appointments −2…+10 days, all statuses, 20 "Demo – …" customers, holidays + special hours, time off, users, audit trail). Demo owner **demo@example.com / valentino-demo** (precomputed bcrypt).
+- Fixed demo-only fallbacks: session key (`src/lib/auth/session.ts`), manage-token secret (`src/lib/booking/security.ts`) — named `valentino-demo-mode-not-for-production:*`, one-line warning, never used when a DB URL is set. Cron (`src/app/api/cron/reminders/route.ts`) no-ops in demo; `/admin/setup` closed in demo; e-mails never sent in demo (`src/lib/email/send.ts` logs only).
+- Admin: `/admin/login` demo access panel + one-click `enterDemoAction` (`src/app/admin/actions.ts`, refused outside demo; self-heals the demo owner). Logout now revokes server-side (session_version bump) except for the shared demo owner.
+- UI labels: `src/components/booking/DemoNotice.tsx` (booking, success, manage pages), `AdminDemoRibbon` in `src/components/admin/AdminShell.tsx`; success screen in demo says no real appointment / no e-mail. Keys `booking.demo.*`, `admin.demo.*` in HU/SR/EN.
+- Verified: `next build` with no env vars (main tree, `.next-booking-prod`), then `NODE_ENV=production next start` with no DATABASE_URL/PGLITE_DIR → real bookings, admin, e2e below.
+
+**Restyle**
+- Booking (`src/components/booking/booking.css` rewritten, BookingFlow/Outcome/ManageBooking/manage page markup): cream world, `data-header="cream"`, no extra top band, mono step counter (phones) + numbered steps with ember active step, ink sticky summary card, rectangular `bk-btn` buttons with 3px arrow nudge, mono prices/durations/times, ink/cream department cards with mono salon photos (no people), calm alerts. Self-contained (token names with fallbacks), no 3D/Lenis/loader.
+- Admin (`src/components/admin/admin.css` re-tokened): ink bar with ember underline nav, cream page, paper cards, mono labels/times, v2 status colours (no yellow/green), new auth page; admin layout now Onest + JetBrains Mono (Cormorant removed). Calendar blocks show time · name on one line, services in the admin language (was always HU). Owner's "reset password" + "new user password" fields are `type=password`.
+
+**Checks**: `npx tsc --noEmit` clean · `npx vitest run` 116/116 (new `tests/unit/booking/demo-mode.test.ts`) · Playwright against the production build in demo mode (`E2E_DEMO=1`, `PW_CHROMIUM_PATH=…/chrome-headless-shell`): booking 14/14 + admin 16/16 on desktop-1440, 30/30 on phone-390 (the not-connected test is skipped without `NODB_BASE_URL`) · axe 0 violations on booking + admin pages at 390/1440.
+
+**Test changes**: `playwright.config.ts` accepts `PW_CHROMIUM_PATH`; e2e selectors `.bk-btn--primary`; admin spec supports demo (`E2E_DEMO=1`: demo owner, cron 200 no-op, demo panel test, deletes its own time-off entry); logout test now checks the old cookie is revoked.
+
+**Open**
+- Per-instance demo data (documented): bookings made on one serverless instance are not visible on another; data resets when an instance is recycled.
+- `scripts/db-migrate.ts` refuses demo/none (nothing persistent to migrate).
+- Lead: `next dev` added `.next-booking/...` to tsconfig `include` (leave/clean as you prefer). Build dir `.next-booking-prod` can be deleted.

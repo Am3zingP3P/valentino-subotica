@@ -79,140 +79,230 @@
   },
   "home": {
     "hero": {
-      "location": "Trg Jakaba i Komora 2, Subotica",
-      "titleA": "Salon",
-      "titleB": "na trgu.",
-      "lead": "Muški frizer i ženski salon u dve prostorije spojene lukom, u centru Subotice. Neki naši stalni gosti dolaze kod nas decenijama.",
-      "rating": "{value} na Google-u",
-      "ratingCount": "{count, plural, one {# recenzija} few {# recenzije} other {# recenzija}} ({date})",
-      "ratingLink": "Pročitajte recenzije na Google-u"
+      "tag": "Trg Jakaba i Komora 2",
+      "titleA": "Dve prostorije,",
+      "titleB": "jedan luk.",
+      "lead": "Muški i ženski frizer u centru Subotice, na Trgu Jakaba i Komora.",
+      "statusTitle": "Radno vreme sada",
+      "ratingCount": "{count} recenzija na Google-u",
+      "ratingAsOf": "Stanje: {date}",
+      "ratingLink": "Pogledajte recenzije na Google mapama",
+      "scroll": "Skrolujte"
+    },
+    "arch": {
+      "tag": "Luk",
+      "heading": "Iz prve prostorije kroz luk u zadnju",
+      "front": {
+        "kicker": "Prva prostorija · Muškarci",
+        "title": "Napred berberske stolice.",
+        "body": "Šišanje, fade i brada u crnim stolicama sa nitnama, uz kasetofon na polici."
+      },
+      "beam": {
+        "kicker": "Luk",
+        "title": "Jedna greda, jedan luk.",
+        "body": "Tamna drvena greda preseca luk koji spaja dve prostorije."
+      },
+      "back": {
+        "kicker": "Zadnja prostorija · Žene",
+        "title": "Pozadi ženski salon.",
+        "body": "Šišanje, farbanje i frizure u zelenoj prostoriji, pored haube za sušenje."
+      }
     },
     "departments": {
-      "label": "Dva odeljenja",
-      "title": "Jedan salon, dva odeljenja.",
-      "intro": "Sa obe strane luka: jedno ime, jedna adresa i ista pažnja.",
+      "tag": "Dva odeljenja",
+      "titleA": "Jedan salon,",
+      "titleB": "dva sveta.",
+      "intro": "Posebna prostorija za muškarce i za žene – jedna adresa, jedno online zakazivanje.",
       "men": {
-        "body": "Šišanje, fade i sređivanje brade u crnim berberskim stolicama sa nitnama.",
+        "room": "Prva prostorija",
+        "name": "Muški",
         "cta": "Muški frizer"
       },
       "women": {
-        "body": "Šišanje, farbanje i frizure, a u zelenoj prostoriji čeka i hauba za sušenje kose.",
+        "room": "Zadnja prostorija",
+        "name": "Ženski",
         "cta": "Ženski salon"
       }
     },
-    "intro": {
-      "label": "Salon",
-      "title": "Salon u koji se ljudi vraćaju.",
-      "body1": "Valentino se nalazi na broju 2 na Trgu Jakaba i Komora, u centru Subotice. Prednja prostorija je u toploj žutoj boji šafrana; kroz zasvođeni luk sa tamnom drvenom gredom ulazi se u zelenu prostoriju pozadi.",
-      "body2": "Na Google-u salon ima ocenu 4,9 od 5, a među onima koji su ga ocenili ima klijenata koji ovde dolaze decenijama. Bolje predstavljanje nam nije potrebno.",
-      "more": "Više o salonu",
-      "objects": {
-        "clock": "Zidni sat u prednjoj prostoriji",
-        "radio": "Kasetofon na polici",
-        "chair": "Crne berberske stolice sa nitnama",
-        "mirror": "Pozlaćena ogledala sa graviranim staklom"
+    "services": {
+      "tag": "Cenovnik",
+      "titleA": "Trajanje i cena,",
+      "titleB": "pre zakazivanja.",
+      "intro": "Nekoliko usluga iz obe prostorije. Konačnu cenu potvrđuje frizer u salonu.",
+      "all": "Ceo cenovnik",
+      "book": "Zakaži",
+      "rowAria": "{service} – zakazivanje termina"
+    },
+    "inside": {
+      "tag": "U salonu",
+      "titleA": "Zidni sat, kasetofon,",
+      "titleB": "pozlaćena ogledala.",
+      "intro": "Fotografije iz obe prostorije. Pređite preko njih i boja se vraća.",
+      "stripLabel": "Fotografije iz salona, horizontalno pomeranje",
+      "items": {
+        "people-under-arch": "Ispod luka",
+        "barber-in-the-room": "Prva prostorija",
+        "boombox-shelf": "Kasetofon na polici",
+        "gilded-mirror": "Pozlaćeno ogledalo",
+        "studded-chair": "Berberska stolica sa nitnama",
+        "wall-clock": "Zidni sat",
+        "mirror-and-sconce": "Ogledalo i zidna lampa",
+        "green-room": "Zelena prostorija",
+        "people-selfie": "Gost u stolici",
+        "sink-and-tiles": "Lavabo i pločice",
+        "waiting-chairs": "Stolice za čekanje"
       }
     },
-    "menu": {
-      "label": "Iz cenovnika",
-      "title": "Nekoliko usluga sa obe strane.",
-      "intro": "Uz svaku su trajanje i cena. U celom cenovniku je sve, uključujući i usluge koje počinju konsultacijom.",
-      "all": "Ceo cenovnik"
+    "numbers": {
+      "tag": "U brojevima",
+      "titleA": "Malo brojeva.",
+      "titleB": "Svi tačni.",
+      "rating": "prosečna ocena na Google-u, od 5",
+      "reviews": "recenzija na Google-u",
+      "days": "dana u nedelji",
+      "rooms": "prostorije, jedan luk",
+      "source": "Podaci sa Google-a, {date}"
     },
-    "people": {
-      "label": "Ljudi",
-      "title": "Lica iza stolica.",
-      "body": "Običan dan u Valentinu: šolje kafe, podignuti palčevi, mnogo smeha. Tim ćemo ovde predstaviti imenom i onim što svako najbolje radi kada to sami odobre.",
-      "cta": "Upoznajte tim"
+    "visit": {
+      "tag": "Poseta",
+      "titleA": "Na trgu,",
+      "titleB": "u srcu grada.",
+      "intro": "Trg nosi imena arhitekata Deže Jakaba i Marcela Komora; na istom trgu nalazi se i subotička sinagoga.",
+      "address": "Adresa",
+      "squareName": "Trg Jakaba i Komora",
+      "phone": "Telefon",
+      "hours": "Radno vreme",
+      "today": "danas",
+      "timeRange": "{open}–{close}",
+      "route": "Ruta",
+      "map": {
+        "art": "Stilizovana mapa, nije u razmeri: Valentino se nalazi na adresi Trg Jakaba i Komora 2.",
+        "show": "Učitaj mapu",
+        "notice": "Mapa se učitava sa Google-a, koji može postaviti sopstvene kolačiće.",
+        "iframeTitle": "Google mapa: Valentino, Trg Jakaba i Komora 2, Subotica",
+        "openInMaps": "Otvori u Google mapama"
+      }
     },
     "gallery": {
-      "label": "Galerija",
-      "title": "U salonu.",
-      "body": "Prostorije, detalji i ljudi u njima. Fotografije gotovih frizura biće dodate kasnije.",
       "cta": "Otvori galeriju"
     },
-    "reviews": {
-      "label": "Recenzije",
-      "title": "Šta klijenti pišu na Google-u.",
-      "outOf": "od 5",
-      "basis": "Na osnovu {count, plural, one {# Google recenzije} few {# Google recenzije} other {# Google recenzija}} (stanje: {date}).",
-      "read": "Pročitajte recenzije na Google-u",
-      "honest": "Ovde citiramo recenzije samo uz saglasnost autora. Do tada ih možete pročitati sve na Google-u, neizmenjene.",
-      "leaveSoon": "Ovde će uskoro biti i direktan link za ostavljanje recenzije.",
-      "leave": "Ostavite recenziju"
-    },
     "location": {
-      "label": "Gde smo",
-      "title": "Na trgu, u centru grada."
+      "label": "Gde smo"
     },
     "cta": {
+      "tag": "Zakazivanje",
+      "titleA": "Vidimo se",
+      "titleB": "na trgu.",
       "title": "Vidimo se na trgu.",
-      "body": "Zakažite online u nekoliko koraka ili pozovite salon: {phone}."
+      "body": "Zakažite online u nekoliko koraka ili pozovite salon: {phone}.",
+      "lead": "Online zakazivanje u nekoliko koraka, u bilo koje doba dana."
     }
   },
   "dept": {
     "common": {
-      "servicesLabel": "Usluge i cene",
-      "teamLabel": "Kod koga zakazati",
-      "photosLabel": "U salonu",
-      "faqLabel": "Dobro je znati",
+      "menuTag": "Cenovnik",
+      "priceNote": "Konačnu cenu frizer potvrđuje pre početka rada.",
+      "allServices": "Ceo cenovnik, obe prostorije",
       "book": "Zakaži",
       "bookAria": "Zakaži: {service}",
       "consultation": "Prvo konsultacija",
-      "consultationNote": "Ne zakazuje se online. Za konsultaciju pozovite salon: {phone}.",
+      "consultationNote": "Ne zakazuje se online: pozovite {phone} i salon će dogovoriti konsultaciju.",
       "callToArrange": "Dogovor telefonom",
-      "combinable": "Može da se kombinuje",
-      "teamNote": "Ovo su primeri profila dok tim ne odobri svoja predstavljanja. Pri zakazivanju možete izabrati i „prvi slobodan termin“.",
+      "count": "{count, plural, one {# usluga} few {# usluge} other {# usluga}}",
+      "factServices": "Usluge",
+      "factTime": "Trajanje",
+      "factFrom": "Cene",
+      "minutesRange": "{min}–{max} min",
+      "stepsTag": "Vaša poseta",
+      "photosTag": "U prostoriji",
+      "galleryLink": "Otvori galeriju",
+      "ctaTag": "Zakazivanje",
+      "ctaNote": "Online zakazivanje traje minut. Radije biste razgovarali? Pozovite tokom radnog vremena.",
+      "otherDept": "Druga strana luka",
       "bookWith": "Zakaži – {name}",
-      "portraitSoon": "Portret posle fotografisanja",
-      "allServices": "Ceo cenovnik oba odeljenja",
-      "otherDept": "Tražite drugu stranu luka?",
-      "faqPriceQ": "Od čega zavisi cena?",
-      "faqPriceA": "Cene na ovoj stranici su primeri dok salon ne potvrdi svoj cenovnik. Kada piše „od“, konačna cena zavisi od kose i obima posla. Ako niste sigurni, pre zakazivanja pozovite {phone}.",
-      "faqTimeQ": "Koliko traje?",
-      "faqTimeA": "Uz svaku uslugu navedeno je okvirno trajanje. Ako zakazujete više usluga, online zakazivanje sabira vreme da termin bude dovoljno dug.",
-      "faqCancelQ": "Mogu li da otkažem ili pomerim termin?",
-      "faqCancelA": "Da. U potvrdi zakazivanja dobijate link za otkazivanje ili pomeranje termina, a rok za otkazivanje vidite pre nego što potvrdite. Salon možete i pozvati.",
-      "faqStylistQ": "Mogu li da izaberem kod koga ću?",
-      "faqStylistA": "Da. Pri zakazivanju birate određenu osobu ili „prvi slobodan termin“. Prikazuju se samo oni koji rade sve izabrane usluge.",
-      "faqConsultQ": "Zašto neke usluge počinju konsultacijom?",
-      "faqConsultA": "Rad kao što je korekcija boje zavisi od istorije vaše kose, pa salon želi prvo da je vidi. Te usluge se ne zakazuju online: pozovite {phone} i salon će se sa vama dogovoriti oko termina."
+      "portraitSoon": "Portret posle fotografisanja"
     },
     "men": {
-      "title": "Muški frizer",
-      "kicker": "U žutoj prednjoj prostoriji",
-      "lead": "Šišanje, fade, šišanje mašinicom i sređivanje brade u crnim berberskim stolicama sa nitnama. Uz svaku uslugu su trajanje i cena, a dugme Zakaži vodi pravo na nju.",
-      "servicesTitle": "Šišanje i brada.",
-      "teamTitle": "Berberi.",
-      "photosTitle": "Stolice, ogledala i jedan kasetofon.",
-      "faqTitle": "Pre zakazivanja."
+      "tag": "Prednja prostorija · muški",
+      "title1": "Muški",
+      "title2": "frizer.",
+      "lead": "Šišanje, fade, šišanje mašinicom i sređivanje brade u crnim stolicama sa nitnama u prednjoj prostoriji.",
+      "caption": "Prednja prostorija, kod ogledala",
+      "menuTitle1": "Šišanje",
+      "menuTitle2": "i brada.",
+      "stepsTitle1": "Tri koraka,",
+      "stepsTitle2": "jedna stolica.",
+      "steps": {
+        "1": {
+          "title": "Dolazak",
+          "body": "Trg Jakaba i Komora 2. Berberske stolice su u prednjoj prostoriji, odmah iza vrata."
+        },
+        "2": {
+          "title": "Dogovor kod ogledala",
+          "body": "Pre nego što mašinica krene, dogovarate oblik, dužinu i koliko sređivanja želite ujutru."
+        },
+        "3": {
+          "title": "Šišanje i završnica",
+          "body": "Šišanje, kontura i stilizovanje. Plaćate u salonu kada je usluga gotova."
+        }
+      },
+      "photosTitle1": "Stolice, ogledala",
+      "photosTitle2": "i jedan kasetofon.",
+      "ctaTitle1": "Zakažite stolicu",
+      "ctaTitle2": "u prednjoj prostoriji."
     },
     "women": {
-      "title": "Ženski salon",
-      "kicker": "Iza luka, u zelenoj prostoriji",
-      "lead": "Šišanje i feniranje, farbanje, tretmani za kosu i svečane frizure. Cene sa oznakom „od“ zavise od kose; korekcija boje počinje konsultacijom.",
-      "servicesTitle": "Šišanje, farbanje, frizure.",
-      "teamTitle": "Frizeri.",
-      "photosTitle": "Zelena prostorija i hauba.",
-      "faqTitle": "Pre zakazivanja."
+      "tag": "Zadnja prostorija · ženski",
+      "title1": "Ženski",
+      "title2": "salon.",
+      "lead": "Šišanje i feniranje, farbanje, tretmani za kosu i svečane frizure, iza luka u zadnjoj prostoriji.",
+      "caption": "Luk prema zadnjoj prostoriji",
+      "menuTitle1": "Šišanje, farbanje,",
+      "menuTitle2": "frizure.",
+      "stepsTitle1": "Tri koraka,",
+      "stepsTitle2": "kroz luk.",
+      "steps": {
+        "1": {
+          "title": "Dolazak",
+          "body": "Trg Jakaba i Komora 2. Kroz prednju prostoriju i luk stižete u ženski salon, u zadnjoj prostoriji."
+        },
+        "2": {
+          "title": "Dogovor kod ogledala",
+          "body": "Razgovarate o dužini, boji i tome kako nosite kosu kod kuće. Farbanje počinje pregledom kose."
+        },
+        "3": {
+          "title": "Šišanje i završnica",
+          "body": "Šišanje, farbanje ili frizura, na kraju feniranje. Plaćate u salonu kada je usluga gotova."
+        }
+      },
+      "photosTitle1": "Zadnja prostorija",
+      "photosTitle2": "i hauba.",
+      "ctaTitle1": "Zakažite mesto",
+      "ctaTitle2": "iza luka."
     }
   },
   "servicesPage": {
-    "title": "Usluge i cene",
-    "lead": "Sve što nude oba odeljenja, sa trajanjem i cenom. Izaberite odeljenje, pa kategoriju.",
+    "tag": "Usluge",
+    "title1": "Dve prostorije,",
+    "title2": "jedan cenovnik.",
+    "lead": "Sve što nude oba odeljenja, sa trajanjem i početnom cenom. Izaberite stranu, pa kategoriju.",
+    "note": "Konačnu cenu frizer potvrđuje pre početka rada.",
     "tabsLabel": "Odeljenje",
     "categoriesLabel": "Kategorije",
     "count": "{count, plural, one {# usluga} few {# usluge} other {# usluga}}"
   },
   "teamPage": {
-    "title": "Tim",
-    "lead": "Kod koga zakazati šta. Profili ispod su primeri: imena, portreti i specijalnosti biće dodati kada svako odobri svoje predstavljanje.",
-    "services": "Usluge",
-    "groupPhotoCaption": "Običan dan u Valentinu. Imena objavljujemo samo uz saglasnost svake osobe."
+    "tag": "Tim",
+    "title1": "Tim će",
+    "title2": "se uskoro predstaviti.",
+    "body": "Imena i portreti biće objavljeni samo uz saglasnost svake osobe. Do tada zakazujte po odeljenju: pri zakazivanju možete izabrati i prvog slobodnog.",
+    "services": "Usluge"
   },
   "galleryPage": {
-    "title": "Galerija",
-    "lead": "Prave fotografije iz Valentina: prostorije, detalji i ljudi u njima. Fotografije gotovih radova biće dodate posle fotografisanja u salonu.",
+    "tag": "Galerija",
+    "title1": "Salon,",
+    "title2": "baš takav kakav je.",
+    "lead": "Prave fotografije iz obe prostorije: ogledala, stolice, luk i ljudi u njima. Fotografije gotovih radova stižu posle fotografisanja u salonu.",
     "filterLabel": "Prikaži fotografije",
     "filters": {
       "all": "Sve",
@@ -228,36 +318,66 @@
     "swipeHint": "Prevucite prstom ili koristite strelice za listanje."
   },
   "aboutPage": {
-    "title": "O nama",
-    "statement": "Na trgu, ispod luka.",
-    "placeLabel": "Trg",
-    "placeTitle": "Trg Jakaba i Komora 2.",
-    "placeBody1": "Valentino je u centru Subotice, na trgu koji nosi imena arhitekata Dežea Jakaba i Marcela Komora. Oni su projektovali sinagogu na istom trgu, završenu 1902. i obnovljenu i ponovo otvorenu 2018. godine, kao i subotičku Gradsku kuću.",
-    "placeBody2": "Na trgu su i Mlečna pijaca i mali park sa fontanom, pa šišanje lako postane jutro u gradu.",
-    "roomsLabel": "Prostorije",
-    "roomsTitle": "Napred žuto, iza luka zeleno.",
-    "roomsBody": "Prednja prostorija je duboke žute boje šafrana, sa pozlaćenim ogledalima, zidnim lampama sa staklenim abažurima u obliku lale i crnim berberskim stolicama sa nitnama. Zasvođeni luk sa tamnom drvenom gredom vodi u zelenu prostoriju pozadi, gde stoji hauba za sušenje kose.",
-    "regularsLabel": "Stalni gosti",
-    "regularsTitle": "Decenijama ista lica u stolicama.",
-    "regularsBody": "O salonu najbolje govore ljudi koji se vraćaju. Valentino ima ocenu 4,9 na osnovu 57 Google recenzija, a među onima koji su ga ocenili ima klijenata koji dolaze decenijama.",
-    "atmosphereLabel": "Atmosfera",
-    "atmosphereTitle": "Šolje kafe i podignuti palčevi.",
-    "atmosphereBody": "Fotografije govore bolje od nas: selfi usred šišanja, nazdravljanje šoljama kafe, kasetofon iz nekog drugog vremena na polici. Porodična atmosfera u centru grada.",
-    "radioCaption": "Kasetofon na polici, deo prostorije iz nekog drugog vremena."
+    "tag": "O nama",
+    "title1": "Na trgu,",
+    "title2": "ispod luka.",
+    "lead": "Četiri stvari koje sigurno znamo o Valentinu: gde je, u kakvoj kući, kako su povezane njegove dve prostorije i ko mu se vraća.",
+    "progress": "Poglavlje {index} od {total}",
+    "square": {
+      "label": "Trg",
+      "title1": "Trg sa imenima",
+      "title2": "dvojice arhitekata.",
+      "body": "Valentino je na broju 2, na trgu u centru Subotice koji nosi imena arhitekata Dežea Jakaba i Marcela Komora. Njihov budimpeštanski biro projektovao je sinagogu na istom trgu i subotičku Gradsku kuću.",
+      "namesLabel": "Trg na tri jezika",
+      "fact1": "Sinagoga, završena 1902.",
+      "fact2": "Gradska kuća, građena 1908–1910."
+    },
+    "building": {
+      "label": "Kuća",
+      "title1": "Broj 2,",
+      "title2": "na živom trgu.",
+      "body": "Trg je svakodnevna Subotica: Mlečna pijaca, mali park sa fontanom ispred sinagoge i naša vrata na broju 2. Unutra zasvođeni luk sa tamnom drvenom gredom spaja dve prostorije."
+    },
+    "rooms": {
+      "label": "Dve prostorije",
+      "title1": "Dve prostorije,",
+      "title2": "jedan luk.",
+      "body": "Napred muška prostorija: duboko žuti zidovi, pozlaćena ogledala, zidne lampe sa staklenim abažurima u obliku lale i crne berberske stolice sa mesinganim nitnama. Iza luka zelena zadnja prostorija ženskog salona, gde stoji hauba.",
+      "front": "Napred · muški",
+      "back": "Pozadi · ženski"
+    },
+    "regulars": {
+      "label": "Stalni gosti",
+      "title1": "Najbolja recenzija",
+      "title2": "je povratak.",
+      "body": "Valentino ima ocenu 4,9 na osnovu 57 Google recenzija, a među onima koji su ga ocenili je i klijent koji dolazi decenijama.",
+      "ratingLabel": "Google ocena",
+      "reviews": "{count} recenzija · {date}"
+    },
+    "ctaTitle1": "Svratite",
+    "ctaTitle2": "i uverite se."
   },
   "contactPage": {
-    "title": "Kontakt",
-    "lead": "Pozovite, svratite ili zakažite online. Salon je na Trgu Jakaba i Komora, u centru Subotice.",
-    "bookTitle": "Zakazivanje",
-    "bookBody": "Online zakazivanje ima nekoliko koraka: odeljenje, usluga, osoba kod koje želite, pa termin.",
-    "callTitle": "Radije biste razgovarali?",
-    "callBody": "Pozovite salon tokom radnog vremena."
+    "tag": "Kontakt",
+    "lead": "U centru Subotice, na Trgu Jakaba i Komora. Pozovite, svratite ili zakažite online.",
+    "hoursTag": "Radno vreme",
+    "phoneLabel": "Telefon",
+    "addressLabel": "Adresa",
+    "squareNamesLabel": "Ime trga",
+    "mapTag": "Mapa",
+    "mapTitle1": "Kako da",
+    "mapTitle2": "nas nađete.",
+    "mapBody": "Broj 2 je na istom trgu kao sinagoga i Mlečna pijaca. Interaktivna mapa se učitava tek na vaš zahtev.",
+    "bookTitle": "Online zakazivanje",
+    "bookBody": "Nekoliko koraka: odeljenje, usluga, osoba kod koje želite, pa termin."
   },
   "notFound": {
     "label": "404",
-    "title": "Ove stranice nema.",
-    "body": "Adresa se možda promenila dok se pravi novi sajt. Probajte meni ili krenite ispočetka sa početne stranice.",
-    "home": "Nazad na početnu"
+    "title1": "Ove stranice",
+    "title2": "nema.",
+    "body": "Adresa se možda promenila dok se pravi novi sajt. Krenite ispočetka sa početne stranice ili izaberite jezik.",
+    "home": "Nazad na početnu",
+    "languages": "Jezici"
   },
   "images": {
     "people-under-arch": "Četvoro ljudi iz salona smeje se sa šoljama kafe u žutoj prednjoj prostoriji, iza njih luk prema zelenoj zadnjoj prostoriji",

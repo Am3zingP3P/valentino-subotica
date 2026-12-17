@@ -110,7 +110,7 @@
 .tag {
   position: absolute;
   z-index: 2;
-  top: calc(var(--header-h, 64px) + 1.5rem);
+  top: calc(var(--header-total, var(--header-h, 4rem)) + 1.5rem);
   left: 1.25rem;
   margin: 0;
   display: inline-flex;
@@ -234,7 +234,7 @@
 @media (max-width: 639px) {
   .progress {
     bottom: auto;
-    top: calc(var(--header-h, 64px) + 1.5rem);
+    top: calc(var(--header-total, var(--header-h, 4rem)) + 1.5rem);
     flex-direction: row-reverse;
     align-items: center;
   }

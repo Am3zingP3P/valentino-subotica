@@ -60,7 +60,7 @@ export const FLUID_CONFIG = {
   BACK_COLOR: { r: 12, g: 11, b: 10 },
   /** Ink colour band. */
   HUE_MIN: 0.04,
-  HUE_MAX: 0.11,
+  HUE_MAX: 0.085,
   SATURATION: 0.75,
   VALUE: 0.9,
   CREAM_EVERY: 5,

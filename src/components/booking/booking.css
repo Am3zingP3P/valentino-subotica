@@ -237,6 +237,7 @@
     list-style: none;
   }
   .bk-step {
+    position: relative;
     min-width: 0;
     font-family: var(--bk-mono);
     font-size: 0.75rem;
@@ -247,6 +248,7 @@
   .bk-step-btn {
     display: block;
     width: 100%;
+    min-height: 24px; /* target size on phones, where only the bar is visible */
     padding: 0;
     border: 0;
     background: none;
@@ -278,8 +280,14 @@
     width: 100%;
     background: var(--bk-ember);
   }
+  /* phones: labels are visually hidden (the mono counter shows the current step) but stay the buttons' names */
   .bk-step-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
     align-items: center;
     gap: 0.5rem;
     padding-top: 0.7rem;
@@ -289,6 +297,12 @@
   }
   @media (min-width: 900px) {
     .bk-step-label {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: hidden;
+      clip: auto;
       display: flex;
     }
   }

@@ -1,10 +1,10 @@
+import "@/components/site/pages/pages.css";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { Section, Container } from "@/components/ui/Section";
-import { CtaBand, PageHero } from "@/components/site/blocks";
 import { galleryOrder, salonImage } from "@/components/site/salon-images";
 import { GalleryGrid, type GalleryPhoto } from "@/components/site/GalleryGrid";
+import { PageIntro } from "@/components/site/pages/PageIntro";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -15,8 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return buildMetadata({ locale, page: "/gallery" });
 }
 
-const ARCHED = new Set(["people-under-arch", "people-selfie", "studded-chair", "gilded-mirror", "hood-dryer"]);
-
+/** Gallery: dark masonry of mono photos, colour on hover/tap, full-screen viewer. */
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -32,19 +31,22 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
       category: img.category,
       blurDataURL: img.blurDataURL,
       alt: t(`images.${id}`),
-      shape: ARCHED.has(id) ? "arch" : "rect",
     };
   });
 
   return (
     <>
-      <PageHero tone="green" title={t("galleryPage.title")} lead={t("galleryPage.lead")} />
-      <Section tone="ivory" aria-label={t("galleryPage.title")}>
-        <Container>
+      <PageIntro
+        tag={t("galleryPage.tag")}
+        first={t("galleryPage.title1")}
+        second={t("galleryPage.title2")}
+        lead={t("galleryPage.lead")}
+      />
+      <section className="world-dark" style={{ paddingBottom: "var(--space-section)" }} aria-label={t("galleryPage.tag")}>
+        <div className="container-v">
           <GalleryGrid photos={photos} />
-        </Container>
-      </Section>
-      <CtaBand />
+        </div>
+      </section>
     </>
   );
 }

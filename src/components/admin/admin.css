@@ -566,7 +566,7 @@
     text-transform: uppercase;
     white-space: nowrap;
     background: color-mix(in srgb, var(--adm-muted) 10%, transparent);
-    color: var(--adm-muted);
+    color: #4a433c;
   }
 
   /* status colours (blocks + pills) */
@@ -708,7 +708,7 @@
     flex: none;
   }
   .adm-appt-svc {
-    color: var(--adm-muted);
+    color: #4a433c;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -767,6 +767,9 @@
   .adm-week-day[data-today="true"] {
     border-color: var(--adm-ink);
     box-shadow: inset 0 2px 0 var(--adm-ember);
+  }
+  .adm-week-item .adm-muted {
+    color: #4a433c;
   }
   .adm-week-item {
     display: block;

@@ -1,14 +1,15 @@
 "use client";
 
+import "./pages/pages.css";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { salon } from "@/content/salon";
-import { ExternalIcon } from "@/components/ui/Icons";
+import { ExternalIcon, PinIcon } from "@/components/ui/Icons";
 import { cx } from "@/components/ui/cx";
 
 /**
- * A drawn, not-to-scale map of the square (no third-party request). The interactive Google map loads
- * only after the visitor asks for it.
+ * Click-to-load map. Until the visitor asks, only a drawn, not-to-scale plan of the square is shown — nothing is
+ * requested from Google (no iframe, no script, no image). The Google embed is created after the click.
  */
 export function MapBlock({ className }: { className?: string }) {
   const t = useTranslations("site.map");
@@ -17,85 +18,77 @@ export function MapBlock({ className }: { className?: string }) {
   const { lat, lng } = salon.geo;
 
   return (
-    <div className={cx("map-block", className)}>
-      <div className="map-frame">
+    <div className={cx("pg-map", className)}>
+      <div className="pg-map-frame">
         {live ? (
           <iframe
             title={t("iframeTitle")}
             src={`https://www.google.com/maps?q=${lat},${lng}&z=17&output=embed`}
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="map-iframe"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         ) : (
-          <svg className="map-art" viewBox="0 0 600 450" role="img" aria-label={t("illustrationLabel")}>
-            <defs>
-              <pattern id="map-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke="#b89456" strokeWidth="1" opacity=".35" />
-              </pattern>
-            </defs>
-            <rect width="600" height="450" fill="#f6e7bf" />
-            {/* street blocks */}
-            <g fill="#efe2bf" stroke="#b89456" strokeWidth="1">
-              <rect x="-10" y="-10" width="190" height="150" rx="4" />
-              <rect x="420" y="-10" width="200" height="130" rx="4" />
-              <rect x="-10" y="330" width="230" height="140" rx="4" />
-              <rect x="440" y="300" width="180" height="170" rx="4" />
-            </g>
-            <g fill="url(#map-hatch)">
-              <rect x="-10" y="-10" width="190" height="150" />
-              <rect x="420" y="-10" width="200" height="130" />
-              <rect x="-10" y="330" width="230" height="140" />
-              <rect x="440" y="300" width="180" height="170" />
+          <svg className="pg-map-art" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label={t("illustrationLabel")}>
+            <rect width="800" height="450" fill="#151210" />
+            {/* street grid: blocks around the square */}
+            <g fill="#1e1a17" stroke="rgb(239 233 225 / 0.1)" strokeWidth="1">
+              <path d="M-10 -10H250L230 150H-10Z" />
+              <path d="M300 -10H560L575 120H290Z" />
+              <path d="M620 -10H810V170H640Z" />
+              <path d="M-10 210H200L215 460H-10Z" />
+              <path d="M570 330H810V460H560Z" />
+              <path d="M260 380H520L515 460H255Z" />
             </g>
             {/* the square */}
-            <path d="M200 160 L400 140 L420 290 L240 315 Z" fill="#faf5ea" stroke="#5b4636" strokeWidth="1.2" />
+            <path d="M250 165L590 140L610 320L270 345Z" fill="rgb(239 233 225 / 0.04)" stroke="rgb(239 233 225 / 0.28)" strokeWidth="1" strokeDasharray="4 6" />
             {/* park with fountain */}
-            <g transform="translate(330 225)">
-              <circle r="44" fill="#a6c43b" opacity=".55" />
-              <circle r="44" fill="none" stroke="#3e5a2b" strokeWidth="1" />
-              <circle r="11" fill="#faf5ea" stroke="#3e5a2b" strokeWidth="1.2" />
-              <circle r="4" fill="#3e5a2b" />
-              <text y="-54" textAnchor="middle" fontSize="15" fill="#3e5a2b" fontStyle="italic" fontFamily="Georgia, serif">
+            <g transform="translate(470 245)">
+              <circle r="52" fill="none" stroke="rgb(239 233 225 / 0.22)" />
+              <circle r="36" fill="none" stroke="rgb(239 233 225 / 0.12)" />
+              <circle r="9" fill="none" stroke="#a39a8f" strokeWidth="1.2" />
+              <circle r="2.5" fill="#a39a8f" />
+              <text y="-66" textAnchor="middle" fontSize="13" fill="#a39a8f">
                 {t("park")}
               </text>
             </g>
-            <text x="252" y="296" fontSize="13" fill="#5b4636" fontFamily="system-ui, sans-serif" letterSpacing=".3">
+            <text x="300" y="325" fontSize="13" fill="#a39a8f">
               {t("square")}
             </text>
-            {/* pin: an arch with the beam */}
-            <g transform="translate(232 238)">
-              <ellipse cx="0" cy="36" rx="16" ry="4" fill="#2a211c" opacity=".2" />
-              <path d="M-15 34 V-2 a15 15 0 0 1 30 0 V34 Z" fill="#e0a526" stroke="#2a211c" strokeWidth="2" />
-              <path d="M-15 8 H15" stroke="#2a211c" strokeWidth="3" />
-              <rect x="-62" y="-52" width="124" height="30" rx="3" fill="#2a211c" />
-              <text x="0" y="-32" textAnchor="middle" fontSize="15" fill="#faf5ea" fontFamily="Georgia, serif" fontStyle="italic">
+            {/* pin: the arch */}
+            <g transform="translate(300 232)">
+              <circle r="34" fill="rgb(201 123 54 / 0.12)" />
+              <path d="M-13 18V-2a13 13 0 0 1 26 0V18Z" fill="#0c0b0a" stroke="#c97b36" strokeWidth="1.5" />
+              <rect x="-74" y="-66" width="148" height="30" rx="3" fill="#efe9e1" />
+              <text x="0" y="-46" textAnchor="middle" fontSize="13" fill="#0c0b0a" fontWeight="600">
                 {t("pin")} · 2
               </text>
             </g>
             {/* compass */}
-            <g transform="translate(560 410)" fill="#5b4636" fontFamily="system-ui, sans-serif" fontSize="12">
-              <path d="M0 -22 L5 -6 L0 -9 L-5 -6 Z" />
+            <g transform="translate(760 410)" fill="#a39a8f" fontSize="12">
+              <path d="M0 -24L5 -8L0 -11L-5 -8Z" />
               <text x="0" y="8" textAnchor="middle">
                 N
               </text>
             </g>
           </svg>
         )}
-      </div>
-      <div className="map-actions">
         {!live ? (
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setLive(true)}>
-            {t("show")}
-          </button>
+          <div className="pg-map-cover">
+            <button type="button" className="btn btn-primary btn-sm btn-tone-dark" onClick={() => setLive(true)}>
+              <PinIcon className="btn-icon" />
+              {t("show")}
+            </button>
+          </div>
         ) : null}
-        <a className="link-cta t-small" href={salon.googleMapsUrl} target="_blank" rel="noopener noreferrer">
-          <span className="link-cta-text">{t("openInMaps")}</span>
+      </div>
+      <div className="pg-map-actions">
+        <p className="t-small t-muted">{live ? " " : t("notice")}</p>
+        <a className="pg-link" href={salon.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+          <span className="pg-link-text">{t("openInMaps")}</span>
           <ExternalIcon width={16} height={16} />
           <span className="sr-only">{ta("opensNewTab")}</span>
         </a>
       </div>
-      {!live ? <p className="t-micro t-muted map-notice">{t("notice")}</p> : null}
     </div>
   );
 }

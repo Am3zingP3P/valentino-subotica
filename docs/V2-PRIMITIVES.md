@@ -249,3 +249,39 @@ recomputed every 30s, hydration-safe (server renders a neutral placeholder with 
   components layer, so `absolute inset-0` on LiquidReveal works.
 - Fonts: `@fontsource-variable/onest` + `@fontsource-variable/jetbrains-mono` (latin-ext; ő ű č ć š ž đ verified in
   both). Cormorant and the caron patch are gone; `--font-display` = Onest.
+
+## FX3D
+Both effects are client components, lazy (three.js / the fluid engine load via dynamic `import()` after
+load + idle, never in the first chunk) and gated: WebGL2, ≥ 4 cores, no Save-Data/2G, no reduced motion;
+frame time > 20 ms for 2 s → fallback. QA only: `window.__VALENTINO_3D__ = "force" | "off"` before mount
+(`force` skips the core/perf-caveat gates and the frame budget so headless SwiftShader renders).
+
+```tsx
+import { ArchPassage } from "@/components/home/ArchPassage";
+<ArchPassage
+  id="arch"
+  tag="03 · A boltív"                       // optional: boxed mono number + label, top-left
+  heading={t("arch.heading")}               // optional: visually hidden h2; beat titles then become h3
+  beats={[{ kicker, title, body? }, …]}     // 2–3 localized beats, crossfade at 0–1/n, 1/n–2/n, …
+  fallbackImage={{ src: salonMonoData["arch-and-beam"].monoSrc, alt: t("…") }}
+/>
+```
+- Renders its own full section: ink background, ≈280svh tall with a sticky 100svh stage (CSS sticky +
+  ScrollTrigger progress; works with the global Lenis). Do NOT wrap it in an ancestor with `overflow: hidden`
+  / `overflow: clip` / `contain: paint` — that breaks `position: sticky`. No extra padding needed.
+- Overlay UI (tag, counter) sits below `--header-total`; beats bottom-left (desktop), bottom (mobile).
+- 3D on: dark plaster wall, ember-rimmed arch, dolly through into a hazy back room (arched backlit mirror,
+  barber chair). 3D off: the mono photo scales 1.04 → 1.24 with the same beats. Reduced motion: not pinned,
+  photo + all beats laid out statically.
+- The photo wrapper has `role="img"` + `aria-label={fallbackImage.alt}`; beats are real DOM text.
+
+```tsx
+import { FluidInk } from "@/components/fx/FluidInk";
+<section className="relative overflow-hidden …">   {/* any positioned parent */}
+  <FluidInk />                                      {/* absolute inset-0 background, pointer-events none */}
+  <div className="relative">…CTA content…</div>
+</section>
+```
+Props: `className?`, `scrim?` (default true — radial ink scrim for text legibility), `children?` (decorative
+overlay only, rendered in a pointer-events:none layer; put real content NEXT to FluidInk). Fallback: static CSS
+ember glow. Window pointer/touch input stirs the ink (passive listeners); auto-cursor orbit; paused off screen.

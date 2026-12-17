@@ -54,7 +54,7 @@ async function login(page: Page, email: string, password: string) {
   await page.goto("/admin/login");
   await page.locator("input[name=email]").fill(email);
   await page.locator("input[name=password]").fill(password);
-  await page.locator("form button[type=submit]").click();
+  await page.locator("form:has(input[name=password]) button[type=submit]").click();
 }
 
 async function openAppointment(page: Page, date: string, name: string) {
@@ -113,7 +113,7 @@ test("setup: wrong token refused; right token creates the owner once, then the p
     await page.locator("input[name=name]").fill(OWNER.name);
     await page.locator("input[name=email]").fill(OWNER.email);
     await page.locator("input[name=password]").fill(OWNER.password);
-    await page.locator("form button[type=submit]").click();
+    await page.locator("form:has(input[name=password]) button[type=submit]").click();
   };
   await page.goto("/admin/setup");
   const closed = page.getByText(A.setup.alreadyDone);
@@ -320,7 +320,8 @@ test("staff time off and weekly hours change availability", async ({ request }) 
   await card.getByRole("button", { name: A.staff.addTimeOff }).click();
   await expect(card.getByText(A.common.saved)).toBeVisible();
   await expect.poll(() => freeTimes(request, ["men-haircut"], staffId, date)).toEqual([]);
-  await card.getByRole("button", { name: A.common.delete }).first().click();
+  // Ours is the latest upcoming entry (demo mode seeds an earlier one for this barber).
+  await card.getByRole("button", { name: A.common.delete }).last().click();
   await expect.poll(async () => (await freeTimes(request, ["men-haircut"], staffId, date)).length).toBeGreaterThan(0);
 
   // Weekly hours: Saturday off for this barber, then back on.

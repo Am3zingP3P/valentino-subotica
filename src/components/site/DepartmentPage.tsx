@@ -1,203 +1,230 @@
+import "./pages/pages.css";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { salon } from "@/content/salon";
 import { getCatalog } from "@/lib/catalog";
 import type { DepartmentId } from "@/lib/types";
-import { Section, Container } from "@/components/ui/Section";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { LinkButton, AnchorButton } from "@/components/ui/Button";
+import { Headline } from "@/components/ui/Headline";
+import { SectionTag } from "@/components/ui/SectionTag";
+import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Photo } from "@/components/ui/Photo";
-import { SampleBadge } from "@/components/ui/Price";
-import { PhoneIcon } from "@/components/ui/Icons";
-import { salonImage, type SalonImageId } from "./salon-images";
-import { CtaBand, PageHero, ServiceRow, StaffCard } from "./blocks";
+import { SampleBadge, formatRsd } from "@/components/ui/Price";
+import { ArrowIcon, PhoneIcon } from "@/components/ui/Icons";
+import { LiquidReveal } from "@/components/motion/LiquidReveal";
+import { LiveStatus } from "@/components/motion/LiveStatus";
+import { RevealItem } from "@/components/motion/Reveal";
+import { cx } from "@/components/ui/cx";
+import type { SalonImageId } from "./salon-images";
+import { MenuCategory } from "./pages/MenuRow";
+import { ArchLines } from "./pages/Ornaments";
 import { StickyBookBar } from "./StickyBookBar";
 
-const ART: Record<DepartmentId, { hero: SalonImageId; small: SalonImageId; photos: SalonImageId[]; heroTone: "espresso" | "butter"; teamTone: "espresso" | "green" }> = {
-  men: {
-    hero: "barber-in-the-room",
-    small: "studded-chair",
-    photos: ["people-selfie", "boombox-shelf", "gilded-mirror", "sink-and-tiles"],
-    heroTone: "espresso",
-    teamTone: "espresso",
-  },
-  women: {
-    hero: "arch-and-beam-tall",
-    small: "hood-dryer",
-    photos: ["green-room", "mirror-and-sconce", "people-thumbs-up", "waiting-chairs"],
-    heroTone: "butter",
-    teamTone: "green",
-  },
+const ART: Record<DepartmentId, { hero: SalonImageId; position: string; photos: SalonImageId[] }> = {
+  // front room: the barber by the studded chair; back room: the arch with the beam into the green room
+  men: { hero: "barber-in-the-room", position: "50% 32%", photos: ["people-selfie", "gilded-mirror", "studded-chair", "boombox-shelf"] },
+  women: { hero: "arch-and-beam-tall", position: "50% 50%", photos: ["mirror-and-sconce", "green-room", "waiting-chairs", "hood-dryer"] },
 };
 
+/** Men (dark) and Women (cream): liquid hero, menu by category, three visit steps, photo row, prefilled booking CTA. */
 export async function DepartmentPage({ dept, locale }: { dept: DepartmentId; locale: Locale }) {
   const t = await getTranslations("site");
   const tc = await getTranslations("common");
   const catalog = await getCatalog();
   const art = ART[dept];
+  const cream = dept === "women";
+  const world = cream ? "world-cream" : "world-dark";
   const categories = catalog.categories.filter((c) => c.department === dept).sort((a, b) => a.sort - b.sort);
   const services = catalog.services.filter((s) => s.department === dept && s.active).sort((a, b) => a.sort - b.sort);
-  const staff = catalog.staff
-    .filter((m) => m.active && (m.department === dept || m.department === "both"))
-    .sort((a, b) => a.sort - b.sort);
-  const hasConsultation = services.some((s) => s.requiresConsultation);
   const other: DepartmentId = dept === "men" ? "women" : "men";
-  const otherDept = catalog.departments.find((d) => d.id === other)!;
-  const faq = [
-    ["faqPriceQ", "faqPriceA"],
-    ["faqTimeQ", "faqTimeA"],
-    ...(hasConsultation ? [["faqConsultQ", "faqConsultA"]] : []),
-    ["faqStylistQ", "faqStylistA"],
-    ["faqCancelQ", "faqCancelA"],
-  ] as const;
-  const phone = salon.phone.display;
+  const otherDept = catalog.departments.find((d) => d.id === other);
+  const sample = salon.sampleContent;
+
+  const durations = services.map((s) => s.durationMin);
+  const prices = services.map((s) => s.priceRsd).filter((p): p is number => p !== null);
+  const minPrice = prices.length ? Math.min(...prices) : null;
+  const k = (key: string) => t(`dept.${dept}.${key}`);
 
   return (
-    <div className={`dept-page dept-page-${dept}`}>
-      <PageHero
-        tone={art.heroTone}
-        label={t(`dept.${dept}.kicker`)}
-        title={t(`dept.${dept}.title`)}
-        lead={t(`dept.${dept}.lead`)}
-        media={
-          <div className="dept-hero-media">
-            <Photo id={art.hero} shape="arch" ratio={0.78} eager gilt sizes="(min-width: 1024px) 22vw, 60vw" position="50% 35%" />
-            <Photo id={art.small} shape="arch" ratio={0.62} gilt className="small" sizes="(min-width: 1024px) 12vw, 32vw" />
-          </div>
-        }
+    <div className={cx("pg-dept", world)}>
+      {/* ───── 01 hero ───── */}
+      <section
+        data-header-overlay
+        data-header={cream ? "cream" : undefined}
+        className={cx(world, !cream && "grain", "pg-hero pg-dhero")}
+        aria-labelledby="dept-title"
       >
-        <div className="hero-actions rise" style={{ ["--d" as string]: "200ms" }}>
-          <LinkButton href={{ pathname: "/book", query: { dept } }} size="lg">
-            {tc("cta.book")}
-          </LinkButton>
-          <AnchorButton href={`tel:${salon.phone.e164}`} variant="secondary" size="lg">
-            <PhoneIcon className="btn-icon" />
-            {phone}
-          </AnchorButton>
-        </div>
-      </PageHero>
-
-      <Section tone="ivory" aria-labelledby="svc-title">
-        <Container className="services-layout">
-          <div className="section-head">
-            <SectionLabel no={1}>{t("dept.common.servicesLabel")}</SectionLabel>
-            <h2 id="svc-title" className="t-d1">
-              {t(`dept.${dept}.servicesTitle`)}
-            </h2>
-            {salon.sampleContent ? <p className="sample-note">{tc("preview.samplePrices")}</p> : null}
-            <Link href="/services" className="link-cta">
-              <span className="arch-dot" aria-hidden="true" />
-              <span className="link-cta-text">{t("dept.common.allServices")}</span>
-            </Link>
-          </div>
-          <div>
-            {categories.map((cat) => {
-              const list = services.filter((s) => s.categoryId === cat.id);
-              if (!list.length) return null;
-              return (
-                <div key={cat.id} className="cat-block" id={cat.id}>
-                  <div className="cat-head">
-                    <h3 className="t-d3">{cat.name[locale]}</h3>
-                    {salon.sampleContent ? <SampleBadge /> : null}
+        <div className="container-v">
+          <div className="pg-dhero-grid">
+            <div className="pg-dhero-text">
+              <SectionTag no="01">{k("tag")}</SectionTag>
+              <Headline as="h1" id="dept-title" className="pg-h1" first={k("title1")} second={k("title2")} reveal waitForIntro />
+              <RevealItem delay={250} waitForIntro distance={24}>
+                <p className="pg-lead">{k("lead")}</p>
+              </RevealItem>
+              <RevealItem delay={350} waitForIntro distance={24} className="pg-actions">
+                <LinkButton href={{ pathname: "/book", query: { dept } }} size="lg">
+                  {tc("cta.book")}
+                </LinkButton>
+                <AnchorButton href={`tel:${salon.phone.e164}`} variant="secondary" size="lg">
+                  <PhoneIcon className="btn-icon" />
+                  {salon.phone.display}
+                </AnchorButton>
+              </RevealItem>
+              <RevealItem delay={450} waitForIntro distance={24} className="w-full">
+                <dl className="pg-facts">
+                  <div>
+                    <dt>{t("dept.common.factServices")}</dt>
+                    <dd>{services.length}</dd>
                   </div>
-                  <ul className="svc-list">
-                    {list.map((s) => (
-                      <ServiceRow key={s.id} service={s} headingLevel={4} />
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone={art.teamTone} grain aria-labelledby="team-title">
-        <Container>
-          <div className="section-head">
-            <SectionLabel no={2}>{t("dept.common.teamLabel")}</SectionLabel>
-            <h2 id="team-title" className="t-d1">
-              {t(`dept.${dept}.teamTitle`)}
-            </h2>
-            <p className="t-muted">{t("dept.common.teamNote")}</p>
-          </div>
-          <div className="staff-grid staff-grid--4">
-            {staff.map((m) => (
-              <StaffCard key={m.id} member={m} services={services} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section tone="ivory" aria-labelledby="photos-title">
-        <Container>
-          <div className="section-head section-head--row">
-            <div>
-              <SectionLabel no={3}>{t("dept.common.photosLabel")}</SectionLabel>
-              <h2 id="photos-title" className="t-d2">
-                {t(`dept.${dept}.photosTitle`)}
-              </h2>
+                  <div>
+                    <dt>{t("dept.common.factTime")}</dt>
+                    <dd>
+                      {durations.length
+                        ? t("dept.common.minutesRange", { min: Math.min(...durations), max: Math.max(...durations) })
+                        : "–"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("dept.common.factFrom")}</dt>
+                    <dd>
+                      {minPrice !== null
+                        ? t("price.from", { price: `${formatRsd(locale, minPrice)} ${tc("price.currency")}` })
+                        : "–"}
+                    </dd>
+                  </div>
+                </dl>
+              </RevealItem>
             </div>
-            <div className="section-head-aside">
-              <Link href="/gallery" className="link-cta">
-                <span className="arch-dot" aria-hidden="true" />
-                <span className="link-cta-text">{t("home.gallery.cta")}</span>
+            <figure className="pg-dhero-media">
+              <ArchFrame ratio={0.8}>
+                <LiquidReveal id={art.hero} priority sizes="(min-width: 1024px) 34vw, min(92vw, 30rem)" position={art.position} />
+              </ArchFrame>
+              <figcaption>
+                <span className="pg-meta">{k("caption")}</span>
+                <span className="pg-meta" aria-hidden="true">
+                  {dept === "men" ? "01 / 02" : "02 / 02"}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 02 menu ───── */}
+      <section className={cx(world, "section-pad")} aria-labelledby="menu-title">
+        <div className="container-v">
+          <div className="pg-head">
+            <div className="pg-head-main">
+              <SectionTag no="02">{t("dept.common.menuTag")}</SectionTag>
+              <Headline id="menu-title" size="display" first={k("menuTitle1")} second={k("menuTitle2")} reveal />
+            </div>
+            <div className="pg-head-aside">
+              <p className="pg-note">{t("dept.common.priceNote")}</p>
+              {sample ? <p className="pg-note">{tc("preview.samplePrices")}</p> : null}
+              <Link href="/services" className="pg-link">
+                <span className="pg-link-text">{t("dept.common.allServices")}</span>
+                <ArrowIcon className="btn-arrow" />
               </Link>
             </div>
           </div>
-          <div className="photo-row">
+          {categories.map((cat, i) => {
+            const list = services.filter((s) => s.categoryId === cat.id);
+            if (!list.length) return null;
+            return <MenuCategory key={cat.id} id={cat.id} category={cat} services={list} index={i + 1} sample={sample} />;
+          })}
+        </div>
+      </section>
+
+      {/* ───── 03 visit steps ───── */}
+      <section className={cx(world, "section-pad")} aria-labelledby="steps-title">
+        <div className="container-v">
+          <div className="pg-head">
+            <div className="pg-head-main">
+              <SectionTag no="03">{t("dept.common.stepsTag")}</SectionTag>
+              <Headline id="steps-title" first={k("stepsTitle1")} second={k("stepsTitle2")} reveal />
+            </div>
+          </div>
+          <ol className="pg-steps">
+            {(["1", "2", "3"] as const).map((n, i) => (
+              <RevealItem as="li" key={n} index={i} className="pg-step">
+                <span className="pg-step-no" aria-hidden="true">
+                  {n.padStart(2, "0")}
+                </span>
+                <h3 className="pg-step-title">{k(`steps.${n}.title`)}</h3>
+                <p className="pg-step-body">{k(`steps.${n}.body`)}</p>
+              </RevealItem>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ───── 04 photos ───── */}
+      <section className={cx(world, "section-pad")} aria-labelledby="photos-title">
+        <div className="container-v">
+          <div className="pg-head">
+            <div className="pg-head-main">
+              <SectionTag no="04">{t("dept.common.photosTag")}</SectionTag>
+              <Headline id="photos-title" first={k("photosTitle1")} second={k("photosTitle2")} reveal />
+            </div>
+            <div className="pg-head-aside">
+              <Link href="/gallery" className="pg-link">
+                <span className="pg-link-text">{t("dept.common.galleryLink")}</span>
+                <ArrowIcon className="btn-arrow" />
+              </Link>
+            </div>
+          </div>
+          <div className="pg-photos">
             {art.photos.map((id, i) => (
-              <Photo
-                key={id}
-                id={id}
-                shape={i % 2 === 0 ? "arch" : "rect"}
-                // rect slots follow a landscape photo's own ratio (up to 1.2) so small files are not blown up
-                ratio={i % 2 === 0 ? 0.75 : Math.min(1.2, Math.max(0.9, salonImage(id).width / salonImage(id).height))}
-                gilt={i % 2 === 0}
-                sizes="(min-width: 768px) 24vw, 46vw"
-              />
+              <RevealItem as="figure" key={id} index={i}>
+                <Photo id={id} tone="hover" sizes="(min-width: 1024px) 22vw, 46vw" />
+                <figcaption className="pg-meta" aria-hidden="true">
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span>/ {String(art.photos.length).padStart(2, "0")}</span>
+                </figcaption>
+              </RevealItem>
             ))}
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section tone="butter" aria-labelledby="faq-title">
-        <Container className="faq-layout">
-          <div className="section-head">
-            <SectionLabel no={4}>{t("dept.common.faqLabel")}</SectionLabel>
-            <h2 id="faq-title" className="t-d1">
-              {t(`dept.${dept}.faqTitle`)}
-            </h2>
+      {/* ───── 05 booking ───── */}
+      <section className={cx(world, "section-pad")} aria-labelledby="cta-title">
+        <div className="container-v">
+          <div className={cx("pg-cta", cream ? "world-dark" : "world-dark-2")}>
+            <ArchLines className="pg-cta-arch" />
+            <div className="pg-cta-main">
+              <SectionTag no="05">{t("dept.common.ctaTag")}</SectionTag>
+              <Headline id="cta-title" size="display" first={k("ctaTitle1")} second={k("ctaTitle2")} reveal />
+              <p className="pg-lead">{t("dept.common.ctaNote")}</p>
+              <div className="pg-actions">
+                <LinkButton href={{ pathname: "/book", query: { dept } }} size="lg">
+                  {tc("cta.book")}
+                </LinkButton>
+                <AnchorButton href={`tel:${salon.phone.e164}`} variant="secondary" size="lg">
+                  <PhoneIcon className="btn-icon" />
+                  {tc("cta.call")}
+                </AnchorButton>
+              </div>
+            </div>
+            <div className="pg-cta-side">
+              <LiveStatus />
+              {sample ? <SampleBadge /> : null}
+              {otherDept ? (
+                <Link href={other === "men" ? "/men" : "/women"} className="pg-other">
+                  <span className="pg-meta">{t("dept.common.otherDept")}</span>
+                  <span className="pg-other-name">
+                    <span>{otherDept.name[locale]}</span>
+                    <ArrowIcon />
+                  </span>
+                </Link>
+              ) : null}
+            </div>
           </div>
-          <div className="faq">
-            {faq.map(([q, a]) => (
-              <details key={q}>
-                <summary>
-                  {t(`dept.common.${q}`)}
-                  <span className="faq-icon" aria-hidden="true" />
-                </summary>
-                <div className="faq-body">
-                  <p>{t(`dept.common.${a}`, { phone })}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section tone="ivory" pad={false}>
-        <Container>
-          <div className="other-dept">
-            <p className="t-d3">{t("dept.common.otherDept")}</p>
-            <LinkButton href={other === "men" ? "/men" : "/women"} variant="secondary">
-              {otherDept.name[locale]}
-            </LinkButton>
-          </div>
-        </Container>
-      </Section>
-
-      <CtaBand />
       <StickyBookBar dept={dept} />
     </div>
   );

@@ -105,16 +105,49 @@ only `sha256(token)` is stored. The secret is `BOOKING_TOKEN_SECRET` or a random
 
 | Var | Required | Notes |
 |---|---|---|
-| `DATABASE_URL` or `POSTGRES_URL` | for live booking | Supabase/Neon/any Postgres ≥ 13 with `btree_gist`. Supabase pooled URLs (`:6543`, `pooler.supabase.com`, `pgbouncer=true`) automatically get `prepare: false` + `max_pipeline: 1`. SSL `require` unless the URL sets `sslmode` or points to localhost. Without it in production the site runs in **"booking not connected"** mode: the flow works through review, then shows "Online booking is being connected — please call 024 554 992" (never a fake success); admin shows a notice. |
+| `DATABASE_URL` or `POSTGRES_URL` | for live booking | Supabase/Neon/any Postgres ≥ 13 with `btree_gist`. Supabase pooled URLs (`:6543`, `pooler.supabase.com`, `pgbouncer=true`) automatically get `prepare: false` + `max_pipeline: 1`. SSL `require` unless the URL sets `sslmode` or points to localhost. **Without it in production the site runs in demo mode** (§6a). |
 | `AUTH_SECRET` | for admin in production | ≥ 32 chars (`openssl rand -base64 48`). Signs the `vlt_admin` session cookie. In development a DB-stored fallback is used. |
 | `ADMIN_SETUP_TOKEN` | once | ≥ 12 chars; enables `/admin/setup` while no owner exists. Remove it afterwards. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | optional | e.g. `Valentino <foglalas@your-domain>` (domain verified in Resend). Without the key e-mails are skipped (logged once); confirmation page + .ics still work. |
 | `CRON_SECRET` | for reminders | Vercel Cron sends it as a Bearer token. |
 | `NEXT_PUBLIC_SITE_URL` | recommended | Absolute links in e-mails/.ics (falls back to request host / `VERCEL_URL`). |
 | `BOOKING_TOKEN_SECRET` | optional | Overrides the auto-generated manage-token secret (changing it invalidates existing links). |
-| `BOOKING_DB` | optional | `pglite` forces embedded DB (e.g. local `next start`), `none` forces "not connected". |
+| `BOOKING_DB` | optional | `demo` forces demo mode (in-memory, seeded), `pglite` forces embedded DB on disk (e.g. local `next start`), `none` forces the honest "booking not connected" mode ("please call", admin disabled). A database URL always wins over all three. |
 | `PGLITE_DIR`, `DB_POOL_MAX` | optional | Local PGlite directory (default `./.pglite`); postgres.js pool size (default 5). |
 | `BOOKING_MIN_NOTICE_MIN`, `BOOKING_HORIZON_DAYS`, `BOOKING_SLOT_STEP_MIN`, `BOOKING_CANCEL_WINDOW_HOURS`, `REMINDER_HOURS_BEFORE` | optional | Rule overrides. |
+
+## 6a. Demo mode (until Supabase is connected)
+
+`resolveDbConfig()` (`src/lib/db/config.ts`): URL → Postgres; `BOOKING_DB=none|demo|pglite` → that mode; otherwise
+production/Vercel → **demo**, development → PGlite on disk, tests → in-memory PGlite.
+
+- **Database:** PGlite (Postgres in WASM) **in memory** — Vercel's filesystem is read-only apart from `/tmp`. On
+  the first request per server instance the memoised `getDb()` promise creates it, runs the normal migrations and
+  the sample catalog seed, then `seedDemo()` (`src/lib/db/demo-seed.ts`). PGlite is a normal dependency, listed in
+  `serverExternalPackages`, and its wasm/data/btree_gist files are added with `outputFileTracingIncludes`
+  (`next.config.ts`). Cold start ≈ 1–2 s on the first request of an instance.
+- **Demo data (deterministic):** seeded PRNG + ids derived from labels, relative to "today" in Europe/Belgrade:
+  ~25–34 appointments from 2 days ago to +10 days across both departments and all four sample stylists (past =
+  completed, one no-show, two cancellations, the current one "arrived", upcoming booked/confirmed; online and
+  phone bookings), 20 customers named `Demo – …` with `@example.com` e-mails and `+381 60 000 0xxx` phones,
+  public holidays within 45 days as closures + one special-hours day (Christmas Eve when near), one time-off
+  entry, staff users (owner, reception, stylist) and an audit trail.
+- **Admin access:** `/admin/login` shows a **Demo access** panel: one-click "Enter demo admin" (server action
+  `enterDemoAction`, refused outside demo mode) plus the visible credentials **demo@example.com /
+  valentino-demo**. `/admin/setup` is not needed (says so). Logging out the shared demo owner only removes the
+  cookie (other viewers stay signed in); other accounts are revoked server-side as usual.
+- **Secrets:** nothing needs to be set. In demo mode only, missing `AUTH_SECRET` / `BOOKING_TOKEN_SECRET` fall back
+  to fixed, clearly-named constants (`valentino-demo-mode-not-for-production:*`, one-line warning in the log), so
+  a session or manage link created on one instance verifies on another. These fallbacks are never used when a
+  database URL is set (then a missing `AUTH_SECRET` still disables admin login, as before). The reminder cron is a
+  no-op in demo mode (no `CRON_SECRET` needed); `/admin/setup` refuses (no `ADMIN_SETUP_TOKEN` needed).
+- **Honesty:** booking pages, the success screen, the manage page and the admin show a localized "Demo mode"
+  label; the success screen says that no real appointment was created and no e-mail was sent. E-mails are never
+  sent in demo mode — `sendEmail()` only logs the subject.
+- **Limitation — per instance:** every serverless instance holds its own in-memory copy. A booking made on one
+  instance is invisible to another, and everything resets when an instance is recycled (a manage link from an
+  old instance then shows "not found"). Fine for a click-through demo (low traffic mostly hits one warm
+  instance); the real launch uses Supabase via `DATABASE_URL`, which switches demo mode off automatically.
 
 ## 7. Migrations on Vercel
 

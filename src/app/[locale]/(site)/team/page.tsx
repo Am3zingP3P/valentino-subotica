@@ -1,11 +1,12 @@
+import "@/components/site/pages/pages.css";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, type Locale } from "@/i18n/routing";
-import { getCatalog } from "@/lib/catalog";
+import { routing } from "@/i18n/routing";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { Section, Container } from "@/components/ui/Section";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Photo } from "@/components/ui/Photo";
-import { CtaBand, PageHero, StaffCard } from "@/components/site/blocks";
+import { SectionTag } from "@/components/ui/SectionTag";
+import { Headline } from "@/components/ui/Headline";
+import { LinkButton } from "@/components/ui/Button";
+import { RevealItem } from "@/components/motion/Reveal";
+import { ArchLines } from "@/components/site/pages/Ornaments";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -13,57 +14,40 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return buildMetadata({ locale, page: "/team" });
+  // hidden from navigation until names, roles and consent exist: keep the route, keep it out of search
+  return buildMetadata({ locale, page: "/team", noindex: true });
 }
 
+/** Team: a quiet notice until the salon confirms names, roles and publication consent. No invented people. */
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale: raw } = await params;
-  setRequestLocale(raw);
-  const locale = raw as Locale;
-  const t = await getTranslations("site");
-  const catalog = await getCatalog();
-  const services = catalog.services.filter((s) => s.active);
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("site.teamPage");
+  const tn = await getTranslations("common");
 
   return (
-    <>
-      <PageHero tone="espresso" title={t("teamPage.title")} lead={t("teamPage.lead")} />
-
-      <Section tone="ivory" aria-label={t("teamPage.title")}>
-        <Container>
-          {catalog.departments.map((d, i) => {
-            const members = catalog.staff
-              .filter((m) => m.active && (m.department === d.id || m.department === "both"))
-              .sort((a, b) => a.sort - b.sort);
-            if (!members.length) return null;
-            return (
-              <section key={d.id} aria-labelledby={`team-${d.id}`} className={i > 0 ? "team-dept mt-24" : "team-dept"}>
-                <div className="section-head">
-                  <SectionLabel>{d.tagline[locale]}</SectionLabel>
-                  <h2 id={`team-${d.id}`} className="t-d1">
-                    {d.name[locale]}
-                  </h2>
-                </div>
-                <div className="staff-grid staff-grid--4">
-                  {members.map((m) => (
-                    <StaffCard key={m.id} member={m} services={services} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </Container>
-      </Section>
-
-      <Section tone="butter">
-        <Container>
-          <figure className="grid gap-5">
-            <Photo id="people-under-arch-wide" gilt sizes="(min-width: 1360px) 1360px, 92vw" position="50% 35%" />
-            <figcaption className="t-small t-muted">{t("teamPage.groupPhotoCaption")}</figcaption>
-          </figure>
-        </Container>
-      </Section>
-
-      <CtaBand />
-    </>
+    <section data-header-overlay className="world-dark grain pg-hero pg-notice" aria-labelledby="team-title">
+      <ArchLines className="pg-notice-arch" />
+      <div className="container-v">
+        <div className="pg-notice-inner">
+          <SectionTag no="01">{t("tag")}</SectionTag>
+          <Headline as="h1" id="team-title" className="pg-h1" first={t("title1")} second={t("title2")} reveal waitForIntro />
+          <RevealItem delay={250} waitForIntro distance={24}>
+            <p className="pg-lead">{t("body")}</p>
+          </RevealItem>
+          <RevealItem delay={350} waitForIntro distance={24} className="pg-actions">
+            <LinkButton href="/book" size="lg">
+              {tn("cta.book")}
+            </LinkButton>
+            <LinkButton href="/men" variant="secondary" size="lg">
+              {tn("nav.men")}
+            </LinkButton>
+            <LinkButton href="/women" variant="secondary" size="lg">
+              {tn("nav.women")}
+            </LinkButton>
+          </RevealItem>
+        </div>
+      </div>
+    </section>
   );
 }
