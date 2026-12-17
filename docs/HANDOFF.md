@@ -174,3 +174,19 @@ Full architecture, schema, env vars, owner setup, migrations and security: **doc
 - Staff names are single-language in the admin editor (applied to all three locales).
 - No customer merge/delete UI yet (GDPR erasure requests: handle via DB until added); no deposits/payments (out of MVP scope).
 - PGlite is single-process: stop `next dev` before `npm run db:migrate` locally; restart dev after editing `src/lib/db/*`.
+
+## QA-B (booking + admin: functional, security, language) — 17 Dec 2026
+Full report: **docs/QA-BOOKING.md**. Final run: booking E2E 60/60 and admin E2E 60/60 on phone-390, phone-320, tablet-768, desktop-1440; `npx vitest run` 95/95; `npx tsc --noEmit` clean.
+
+**Fixed**: double-tap race answered "slot taken" to a parallel duplicate (`src/lib/booking/service.ts` + unit test); deep links from the site's department/team Book buttons jumped to the next step on the first service tap so combinations were impossible (`BookingFlow.tsx`); consultation-only services from the URL appeared in the summary (`BookingFlow.tsx`); success greeting used the Hungarian surname (`Outcome.tsx`); unreadable "Go to sign in" button on /admin/setup (`admin.css`); server-side length/shape caps for service/staff actions (`admin.ts`); HU/SR/EN copy fixes incl. ICU plurals for hours (`messages/*/booking.json`, `messages/*/admin.json`, `src/lib/email/templates.ts`).
+
+**E2E specs**: `tests/e2e/booking.spec.ts`, `tests/e2e/admin.spec.ts`, `tests/e2e/helpers.ts` — run against any `BASE_URL` (+ `NODB_BASE_URL` for the not-connected test, `ADMIN_SETUP_TOKEN`, optional `ADMIN_EMAIL`/`ADMIN_PASSWORD`), `--workers=1`. Command in docs/QA-BOOKING.md.
+
+**Requests**: Lead — add security headers in `next.config.ts` (nosniff, Referrer-Policy, frame-ancestors / X-Frame-Options, `X-Robots-Tag: noindex` on `/admin` + `/api/admin`), set `NEXT_PUBLIC_SITE_URL` in production. Content — HU 4-digit prices render "2500 RSD" (CLDR) vs "2 500" in CONTENT.md. SITE/QA-A — check the skip link is only visible on focus (seen next to the sticky header in a 320 px full-page screenshot of the booking success page). Sandbox note: Playwright 1.66 needs Chromium 1259; `/opt/pw-browsers` has 1243 (use a `PLAYWRIGHT_BROWSERS_PATH` folder with symlinks).
+
+## QA-A (visual, responsive, a11y, performance) — 17 Dec 2026
+Full report: **docs/QA.md**. 21 pages × 10 viewports (320→1920 + 844×390): 0 horizontal overflow, 0 broken images, one H1 everywhere, 0 console errors (only `THREE.Clock` warnings). axe on 26 pages × 2 sizes: 0 violations. 98 internal URLs 200; language switcher 108/108. CLS 0; three.js only after load+idle, never with reduced motion.
+
+**Fixed**: "4,9" old-style 9 overlapping the stars line (lining-nums); gallery count contrast; preview banner now an `<aside>` landmark (`common.preview.label` added in 3 locales); Cormorant's tall lowercase caron (č š ž) via a 1.7 KB override font (`scripts/fonts/caron_fix.py`, `public/fonts/`, `src/styles/fonts-fix.css`); `Photo` scales `sizes` for cover crops; small photos no longer blown up (men's photo row, About boombox/clock/hero, lightbox capped at 1.25×); About 3D boombox no longer clipped on phones; team page split layout ≥1024; department card titles aligned; 44 px touch targets on coarse pointers (footer, legal); menu grain seam; skip link only on `:focus-visible`.
+
+**Open / requests**: Lead/SITE — fonts are 170–222 KB per page (consider dropping/subsetting the Cormorant italic file); first-load JS 162–183 KB gz (framework baseline); 404 streamed HTML lacks `lang` until hydration (Next behaviour); set `NEXT_PUBLIC_SITE_URL`. BOOKING — /book first-load JS 214 KB. 3D — `THREE.Clock` warning comes from R3F internals.

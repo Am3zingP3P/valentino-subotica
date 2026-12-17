@@ -26,7 +26,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <PageHero
         tone="saffron"
         title={t("title")}
-        media={<Photo id="arch-and-beam" shape="arch" ratio={0.82} eager gilt sizes="(min-width: 1024px) 30vw, 80vw" />}
+        media={<Photo id="arch-and-beam" shape="arch" ratio={0.82} eager gilt sizes="(min-width: 1024px) 30vw, min(80vw, 34rem)" className="mx-auto w-[min(100%,34rem)]" />}
       >
         <p className="about-statement rise">{t("statement")}</p>
       </PageHero>

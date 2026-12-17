@@ -15,7 +15,8 @@
     transform: translateY(-160%);
     transition: transform var(--dur-base) var(--ease-out);
   }
-  .skip-link:focus {
+  /* :focus-visible, so a programmatic focus after a pointer navigation never flashes it on screen */
+  .skip-link:focus-visible {
     transform: none;
   }
   main:focus {

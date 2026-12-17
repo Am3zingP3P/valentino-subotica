@@ -462,7 +462,8 @@
 
 /* touch: 44px targets for breadcrumbs and the table of contents (PLAN quality bar) */
 @media (pointer: coarse) {
-  .crumbs a {
+  .crumbs a,
+  .dl a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

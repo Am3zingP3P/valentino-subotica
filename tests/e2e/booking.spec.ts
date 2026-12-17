@@ -343,16 +343,26 @@ test("two clients submit the same slot at once → exactly one success, the othe
 });
 
 test("double click on submit creates one booking", async ({ page, request }) => {
-  await page.goto(`${BOOK_PATH.en}?dept=men&service=men-haircut`);
-  const slot = await completeToReview(page, "en", { staff: "any", slot: { spread: 30 } });
+  // A time when both barbers are free: one booking leaves it free for "first available", two would not.
+  const from = new Date(Date.now() + 9 * 86_400_000).toISOString().slice(0, 10);
+  const to = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  const get = async (staff: string) =>
+    ((await (await request.get(`/api/booking/availability?services=men-haircut&staff=${staff}&from=${from}&to=${to}`)).json()).days ?? []) as { date: string; times: string[] }[];
+  const [b1, b2] = [await get("sample-barber-1"), await get("sample-barber-2")];
+  const both = b1.flatMap((d) => d.times.filter((t) => b2.find((x) => x.date === d.date)?.times.includes(t)).map((t) => ({ date: d.date, time: t })));
+  expect(both.length).toBeGreaterThan(0);
+  const slot = both[Math.floor(Math.random() * both.length)];
+  await page.goto(`${BOOK_PATH.en}?dept=men&service=men-haircut&staff=any&date=${slot.date}&time=${slot.time}&step=details`);
+  await fillDetails(page, { name: "Double Click", phone: uniquePhone() });
+  await clickContinue(page, "en");
+  await expectStep(page, "review");
   await page.getByRole("button", { name: BOOKING.en.review.submit }).dblclick();
   await expect(page.getByTestId("booking-success")).toBeVisible({ timeout: 20_000 });
-  // With two barbers, one booking leaves the time free for "first available"; two bookings would not.
   const res = await request.get(`/api/booking/availability?services=men-haircut&staff=any&from=${slot.date}&to=${slot.date}`);
   const body = await res.json();
   expect(body.days.find((d: { date: string }) => d.date === slot.date)?.times ?? []).toContain(slot.time);
   // The public endpoint never exposes customer data.
-  expect(JSON.stringify(body)).not.toMatch(/Teszt|\+381|phone|name|email/i);
+  expect(JSON.stringify(body)).not.toMatch(/Double|\+381|phone|name|email/i);
 });
 
 // ---------------------------------------------------------------------------------------------
