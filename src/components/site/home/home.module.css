@@ -81,7 +81,7 @@
     background:
       linear-gradient(to bottom, rgb(12 11 10 / 0.7) 0%, rgb(12 11 10 / 0) 26%),
       linear-gradient(to top, rgb(12 11 10 / 0.96) 0%, rgb(12 11 10 / 0.8) 24%, rgb(12 11 10 / 0.2) 52%, rgb(12 11 10 / 0) 70%),
-      linear-gradient(to right, rgb(12 11 10 / 0.55) 0%, rgb(12 11 10 / 0) 45%),
+      linear-gradient(to right, rgb(12 11 10 / 0.82) 0%, rgb(12 11 10 / 0.6) 28%, rgb(12 11 10 / 0.18) 52%, rgb(12 11 10 / 0) 66%),
       radial-gradient(120% 100% at 60% 35%, rgb(12 11 10 / 0) 55%, rgb(12 11 10 / 0.5) 100%);
   }
 }
@@ -124,9 +124,20 @@
 }
 
 .heroCopy {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: 1.25rem;
   justify-items: start;
+}
+/* local shade behind the copy so it never blends into bright parts of the photo */
+.heroCopy::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -6rem -3rem -6rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 62% at 34% 56%, rgb(12 11 10 / 0.72) 0%, rgb(12 11 10 / 0.42) 52%, rgb(12 11 10 / 0) 100%);
 }
 @media (min-width: 1024px) {
   .heroCopy {
@@ -141,13 +152,18 @@
   max-width: 11ch;
   text-wrap: balance;
 }
+.heroTitle {
+  text-shadow: 0 2px 28px rgb(12 11 10 / 0.6), 0 1px 3px rgb(12 11 10 / 0.45);
+}
 .heroTitle :global(.headline-l2) {
-  color: var(--color-taupe-dark);
+  /* lighter taupe on photography: the regular taupe sinks into warm mid-tones */
+  color: #cdb79e;
 }
 
 .heroLead {
   max-width: 30rem;
-  color: rgb(239 233 225 / 0.82);
+  color: rgb(239 233 225 / 0.96);
+  text-shadow: 0 1px 14px rgb(12 11 10 / 0.75), 0 1px 2px rgb(12 11 10 / 0.6);
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
   line-height: 1.5;
 }
