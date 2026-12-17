@@ -336,3 +336,9 @@ arrows tested; reduced motion → all content visible. Screenshots: `/tmp/pg/*.p
 - Photos: back-room originals are tiny (green-room 372 px, hood-dryer 249 px); a real shoot would let the women's page and
   gallery grow. Consent for every person shown is still to be confirmed (docs/IMAGES.md).
 - About "regulars" relies on the project-supplied note of a long-time reviewer (PLAN.md); confirm the review before launch.
+
+### BOOKING follow-up — demo journal (cross-instance), 17 Dec 2026
+- New `src/lib/db/demo-journal.ts` (pure: encode/decode signed cookie, snapshot, idempotent replay) and `src/lib/db/demo-journal-server.ts` (server-only: `getDbForRequest()`, `syncDemoJournal()`, `journalAppointment()`, `journalByToken()`). Demo mode only; no-op with DATABASE_URL.
+- Hooked into: `src/lib/booking/actions.ts` (create/cancel/reschedule), availability + ics routes, manage page, `getCurrentUser()` (`src/lib/auth/index.ts`, so every admin page/action replays first), admin actions setStatus / reschedule / manual booking (`src/app/admin/actions.ts`). Docs: BOOKING.md §6a.
+- Tests: `tests/unit/booking/demo-journal.test.ts` (A→fresh B with same id/token, idempotent replay, status update, seeded rows, conflict skip, tamper + size cap); e2e `demo mode: a booking made on one instance is visible on a fresh instance` (needs `E2E_DEMO=1 DEMO_B_URL=<second server>`; checks manage page, .ics and admin day view on the second server, and that the second server does not know the booking without the cookie). The team deep-link part of the old deep-link test now uses `/en/book?staff=…` directly (v2 team page has no Book links).
+- Results: vitest 120/120; tsc clean; production build with no env; e2e demo mode booking 30/30 (desktop-1440 + phone-390, incl. 2× fresh-instance), admin 16/16 desktop-1440 and 16/16 phone-390.

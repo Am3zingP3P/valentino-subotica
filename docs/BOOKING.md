@@ -144,10 +144,18 @@ production/Vercel → **demo**, development → PGlite on disk, tests → in-mem
 - **Honesty:** booking pages, the success screen, the manage page and the admin show a localized "Demo mode"
   label; the success screen says that no real appointment was created and no e-mail was sent. E-mails are never
   sent in demo mode — `sendEmail()` only logs the subject.
+- **Presenter journal (cross-instance):** in demo mode every successful booking, manage-link cancel/reschedule and
+  admin status change / move / phone booking also writes a snapshot of that appointment into the signed, httpOnly
+  cookie `vlt_demo_journal` (HMAC, one entry per appointment id, newest 10, < 3.5 KB; `src/lib/db/demo-journal.ts`
+  + `demo-journal-server.ts`). Every demo request that reads booking data (availability API, manage page, .ics,
+  booking actions, and every admin page/action via `getCurrentUser()`) replays it into that instance first:
+  missing appointments are inserted with the same id (so the same manage link works), existing ones get the
+  snapshot's status/stylist/time; overlap conflicts are skipped quietly. Idempotent; each distinct cookie value is
+  replayed once per instance. So the presenter sees their own bookings everywhere; other visitors don't.
 - **Limitation — per instance:** every serverless instance holds its own in-memory copy. A booking made on one
   instance is invisible to another, and everything resets when an instance is recycled (a manage link from an
-  old instance then shows "not found"). Fine for a click-through demo (low traffic mostly hits one warm
-  instance); the real launch uses Supabase via `DATABASE_URL`, which switches demo mode off automatically.
+  old instance then shows "not found"). The presenter's own changes are carried by the journal cookie (above); other
+  visitors' changes are not. Fine for a click-through demo; the real launch uses Supabase via `DATABASE_URL`, which switches demo mode off automatically.
 
 ## 7. Migrations on Vercel
 
