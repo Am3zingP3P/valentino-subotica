@@ -60,9 +60,9 @@
   "home": {
     "hero": {
       "tag": "Trg Jakaba i Komora 2",
-      "titleA": "Két terem,",
-      "titleB": "egy boltív.",
-      "lead": "Férfi és női fodrászat Szabadka belvárosában, a Jakab és Komor téren.",
+      "titleA": "Férfi és női",
+      "titleB": "fodrászat.",
+      "lead": "Szabadka belvárosában, a Jakab és Komor téren. Időpontot online vagy telefonon foglalhat.",
       "statusTitle": "Nyitvatartás most",
       "ratingCount": "{count} Google-értékelés",
       "ratingAsOf": "Állapot: {date}",
@@ -70,29 +70,29 @@
       "scroll": "Görgessen"
     },
     "arch": {
-      "tag": "A boltív",
-      "heading": "Az első teremből a boltíven át a hátsó terembe",
+      "tag": "Mi hol van",
+      "heading": "Elöl a férfi, hátul a női fodrászat",
       "front": {
         "kicker": "Első terem · Férfiak",
-        "title": "Elöl a borbélyszékek.",
-        "body": "Hajvágás, fade és szakáll fekete, szegecselt székekben, a polcon egy kazettás magnóval."
+        "title": "Elöl a borbélyok.",
+        "body": "Rögtön az ajtó mögött: hajvágás ollóval és géppel, fade, szakálligazítás."
       },
       "beam": {
-        "kicker": "A boltív",
-        "title": "Egy gerenda, egy ív.",
-        "body": "Sötét fagerenda szeli át az ívet, amely a két termet összeköti."
+        "kicker": "Középen",
+        "title": "Egy cím mindkettőhöz.",
+        "body": "A két termet csak egy boltív választja el, így párban vagy a családdal is jöhetnek együtt."
       },
       "back": {
         "kicker": "Hátsó terem · Nők",
-        "title": "Hátul a női szalon.",
-        "body": "Vágás, festés és frizura a zöld teremben, a búrás szárító mellett."
+        "title": "Hátul a női fodrászat.",
+        "body": "A zöld teremben: vágás és beszárítás, festés, melír, hajápolás és alkalmi frizura."
       }
     },
     "departments": {
-      "tag": "Két részleg",
-      "titleA": "Egy szalon,",
-      "titleB": "két világ.",
-      "intro": "Külön terem a férfiaknak és a nőknek – egy címen, egy online foglalással.",
+      "tag": "Részlegek",
+      "titleA": "Férfi",
+      "titleB": "vagy női?",
+      "intro": "Mindkét részlegnek külön oldala van, a szolgáltatásokkal és az árakkal.",
       "men": {
         "room": "Első terem",
         "name": "Férfi",
@@ -107,19 +107,19 @@
     "services": {
       "tag": "Árlista",
       "titleA": "Időtartam és ár,",
-      "titleB": "már foglalás előtt.",
-      "intro": "Néhány szolgáltatás mindkét teremből. A végleges árat a fodrász erősíti meg a szalonban.",
+      "titleB": "foglalás előtt.",
+      "intro": "Néhány szolgáltatás a teljes árlistából. A végső árat a fodrász mondja meg, mielőtt hozzákezd.",
       "all": "A teljes árlista",
       "book": "Foglalás"
     },
     "inside": {
-      "tag": "Bent a szalonban",
-      "titleA": "Falióra, magnó,",
-      "titleB": "aranyozott tükrök.",
-      "intro": "Fotók a két teremből. Mutasson rájuk, és visszatér a szín.",
+      "tag": "Fotók",
+      "titleA": "Bent",
+      "titleB": "a szalonban.",
+      "intro": "Néhány fotó a szalonból.",
       "stripLabel": "Fotók a szalonból, vízszintesen görgethető",
       "items": {
-        "people-under-arch": "A boltív alatt",
+        "people-under-arch": "Kávészünet",
         "barber-in-the-room": "Az első terem",
         "boombox-shelf": "Kazettás magnó a polcon",
         "gilded-mirror": "Aranyozott tükör",
@@ -133,20 +133,20 @@
       }
     },
     "numbers": {
-      "tag": "Számokban",
-      "titleA": "Kevés szám.",
-      "titleB": "Mind igaz.",
-      "rating": "átlag a Google-on, 5-ből",
+      "tag": "Röviden",
+      "titleA": "Értékelés és",
+      "titleB": "nyitvatartás.",
+      "rating": "átlag a Google-on",
       "reviews": "Google-értékelés",
-      "days": "nap egy héten",
-      "rooms": "terem, egy boltív",
-      "source": "Google-adatok, {date}"
+      "weekdays": "hétköznapi zárás",
+      "saturday": "szombati zárás",
+      "source": "Értékelés: Google, {date}"
     },
     "visit": {
       "tag": "Látogatás",
-      "titleA": "A téren,",
-      "titleB": "a város közepén.",
-      "intro": "A tér Jakab Dezső és Komor Marcell építészek nevét viseli; ugyanitt áll a szabadkai zsinagóga is.",
+      "titleA": "Hol",
+      "titleB": "talál minket?",
+      "intro": "A 2. szám ugyanazon a téren van, mint a zsinagóga és a tejpiac.",
       "address": "Cím",
       "squareName": "Jakab és Komor tér",
       "phone": "Telefon",
@@ -173,15 +173,15 @@
       "titleA": "Találkozzunk",
       "titleB": "a téren.",
       "title": "Találkozzunk a téren.",
-      "body": "Foglaljon online néhány lépésben, vagy hívja a szalont: {phone}.",
-      "lead": "Online foglalás néhány lépésben, a nap bármely órájában."
+      "body": "Foglaljon online, vagy hívja a szalont: {phone}.",
+      "lead": "Online bármikor foglalhat, telefonon nyitvatartási időben."
     }
   },
   "dept": {
     "common": {
       "menuTag": "Árlista",
       "priceNote": "A végső árat a fodrász a munka megkezdése előtt megerősíti.",
-      "allServices": "Teljes árlista, mindkét terem",
+      "allServices": "A teljes árlista",
       "book": "Foglalás",
       "bookAria": "Foglalás: {service}",
       "consultation": "Konzultációval kezdődik",
@@ -193,22 +193,22 @@
       "factFrom": "Árak",
       "minutesRange": "{min}–{max} perc",
       "stepsTag": "A látogatás",
-      "photosTag": "A teremben",
+      "photosTag": "Fotók",
       "galleryLink": "Galéria megnyitása",
       "ctaTag": "Foglalás",
       "ctaNote": "Az online foglalás egy perc. Inkább beszélne? Hívjon nyitvatartási időben.",
-      "otherDept": "Az ív másik oldala"
+      "otherDept": "A másik részleg"
     },
     "men": {
       "tag": "Első terem · férfi",
       "title1": "Férfi",
       "title2": "fodrászat.",
-      "lead": "Hajvágás, fade, gépi vágás és szakállformázás az első terem fekete, szegecselt székeiben.",
-      "caption": "Az első terem, a tükrök mellett",
+      "lead": "Hajvágás ollóval és géppel, fade és szakálligazítás, az első teremben.",
+      "caption": "Az első terem",
       "menuTitle1": "Hajvágás",
       "menuTitle2": "és szakáll.",
-      "stepsTitle1": "Három lépés,",
-      "stepsTitle2": "egy szék.",
+      "stepsTitle1": "Az ajtótól",
+      "stepsTitle2": "a fizetésig.",
       "steps": {
         "1": {
           "title": "Érkezés",
@@ -216,32 +216,32 @@
         },
         "2": {
           "title": "Egyeztetés a tükörnél",
-          "body": "Mielőtt a gép elindul, megbeszélik a formát, a hosszt és azt, mennyi formázást szeretne reggelente."
+          "body": "Mielőtt a gép elindul, megbeszélik a formát, a hosszt és azt, mennyi időt szán reggelente a hajára. Fotót is hozhat."
         },
         "3": {
           "title": "Vágás és befejezés",
-          "body": "Vágás, kontúr és formázás. A szolgáltatás végén a szalonban fizet."
+          "body": "Vágás, kontúr, formázás. Fizetni a végén, a szalonban lehet."
         }
       },
-      "photosTitle1": "Székek, tükrök",
-      "photosTitle2": "és egy kazettás magnó.",
-      "ctaTitle1": "Foglaljon széket",
-      "ctaTitle2": "az első teremben."
+      "photosTitle1": "Az első",
+      "photosTitle2": "terem.",
+      "ctaTitle1": "Mikor",
+      "ctaTitle2": "jönne?"
     },
     "women": {
       "tag": "Hátsó terem · női",
       "title1": "Női",
       "title2": "fodrászat.",
-      "lead": "Vágás és beszárítás, festés, hajápolás és alkalmi frizura a boltíven túl, a hátsó teremben.",
-      "caption": "A boltív a hátsó terem felé",
+      "lead": "Vágás és beszárítás, festés és melír, hajápolás, alkalmi frizura.",
+      "caption": "A hátsó terem felé",
       "menuTitle1": "Vágás, festés,",
       "menuTitle2": "frizura.",
-      "stepsTitle1": "Három lépés,",
-      "stepsTitle2": "a boltíven át.",
+      "stepsTitle1": "Mosástól",
+      "stepsTitle2": "a beszárításig.",
       "steps": {
         "1": {
           "title": "Érkezés",
-          "body": "Jakab és Komor tér 2. Az első termen és a boltíven át jut a női részlegbe, a hátsó terembe."
+          "body": "Jakab és Komor tér 2. Az első termen át jut a hátsó, női terembe."
         },
         "2": {
           "title": "Egyeztetés a tükörnél",
@@ -249,20 +249,20 @@
         },
         "3": {
           "title": "Vágás és befejezés",
-          "body": "Vágás, festés vagy frizura, a végén beszárítás. A szolgáltatás végén a szalonban fizet."
+          "body": "Vágás, festés vagy frizura, utána beszárítás. Fizetni a szalonban lehet."
         }
       },
-      "photosTitle1": "A hátsó terem",
-      "photosTitle2": "és a búrás szárító.",
-      "ctaTitle1": "Foglaljon helyet",
-      "ctaTitle2": "a boltíven túl."
+      "photosTitle1": "A hátsó",
+      "photosTitle2": "terem.",
+      "ctaTitle1": "Válasszon",
+      "ctaTitle2": "időpontot."
     }
   },
   "servicesPage": {
     "tag": "Szolgáltatások",
-    "title1": "Két terem,",
-    "title2": "egy árlista.",
-    "lead": "Mindkét részleg kínálata időtartammal és induló árral. Válasszon oldalt, majd kategóriát.",
+    "title1": "Árak és",
+    "title2": "időtartamok.",
+    "lead": "Férfi és női szolgáltatások, időtartammal és induló árral. Válasszon részleget, majd kategóriát.",
     "note": "A végső árat a fodrász a munka megkezdése előtt megerősíti.",
     "tabsLabel": "Részleg",
     "categoriesLabel": "Kategóriák",
@@ -272,13 +272,13 @@
     "tag": "Csapat",
     "title1": "A csapat",
     "title2": "hamarosan bemutatkozik.",
-    "body": "Neveket és portrékat csak az érintettek hozzájárulásával teszünk közzé. Addig részleg szerint foglalhat, és foglaláskor az „első szabad” fodrászt is választhatja."
+    "body": "Neveket és fotókat csak az érintettek beleegyezésével teszünk ki. Addig részleg szerint foglalhat, és az „első szabad” fodrászt is választhatja."
   },
   "galleryPage": {
     "tag": "Galéria",
-    "title1": "A szalon,",
-    "title2": "ahogy van.",
-    "lead": "Valódi fotók a két teremből: tükrök, székek, a boltív és az emberek. Az elkészült munkák a szalon fotózása után kerülnek fel.",
+    "title1": "Fotók",
+    "title2": "a szalonból.",
+    "lead": "Elkészült frizurákról a fotózás után teszünk fel képeket.",
     "filterLabel": "Fotók szűrése",
     "filters": {
       "all": "Összes",
@@ -295,43 +295,43 @@
   },
   "aboutPage": {
     "tag": "Rólunk",
-    "title1": "A téren,",
-    "title2": "a boltív alatt.",
-    "lead": "Négy dolog, amit biztosan tudunk a Valentinóról: hol áll, milyen házban, hogyan kapcsolódik össze a két terme, és kik térnek vissza ide.",
+    "title1": "Pár szó",
+    "title2": "a szalonról.",
+    "lead": "A Valentino férfi és női fodrászat a Jakab és Komor tér 2. alatt, hétfőtől szombatig nyitva.",
     "progress": "Fejezet · {index}/{total}",
     "square": {
       "label": "A tér",
-      "title1": "Egy tér,",
-      "title2": "két építész nevével.",
-      "body": "A Valentino Szabadka központjában, a 2. szám alatt van, egy olyan téren, amely Jakab Dezső és Komor Marcell építészek nevét viseli. Budapesti irodájuk tervezte az ugyanezen a téren álló zsinagógát és a szabadkai városházát.",
+      "title1": "A Jakab és",
+      "title2": "Komor téren.",
+      "body": "A 2. szám alatt vagyunk, Szabadka belvárosában. A tér Jakab Dezső és Komor Marcell budapesti építészek nevét viseli, akik a téren álló zsinagógát is tervezték.",
       "namesLabel": "A tér neve három nyelven",
-      "fact1": "Zsinagóga, elkészült 1902-ben",
-      "fact2": "Városháza, épült 1908–1910"
+      "fact1": "A zsinagóga a 6. szám alatt áll",
+      "fact2": "A tejpiac is a téren van"
     },
     "building": {
-      "label": "A ház",
-      "title1": "A 2. szám,",
-      "title2": "egy élő téren.",
-      "body": "A tér a hétköznapi Szabadka: a tejpiac, a zsinagóga előtti kis park a szökőkúttal, és a mi ajtónk a 2. szám alatt. Bent egy sötét fagerendával átszelt boltív köti össze a két termet."
+      "label": "Időpont",
+      "title1": "Online",
+      "title2": "vagy telefonon.",
+      "body": "Időpontot a weboldalon vagy telefonon foglalhat. Ha közbejön valami, a visszaigazolásban kapott linkkel online is módosíthatja vagy lemondhatja. Fizetni a szalonban lehet."
     },
     "rooms": {
       "label": "A két terem",
-      "title1": "Két terem,",
-      "title2": "egy boltív.",
-      "body": "Elöl a férfi terem: mélysárga falak, aranyozott tükrök, tulipán formájú üvegburás lámpák és rézszegecses fekete borbélyszékek. A boltíven túl a női részleg zöld hátsó terme, ahol a búrás szárító áll.",
+      "title1": "Sárga és",
+      "title2": "zöld terem.",
+      "body": "Az első, sárga teremben dolgoznak a borbélyok: aranyozott tükrök, fekete, rézszegecses székek, a polcon kazettás magnó. A hátsó, zöld terem a női fodrászaté, ott áll a búrás szárító is.",
       "front": "Elöl · férfi",
       "back": "Hátul · női"
     },
     "regulars": {
-      "label": "A törzsvendégek",
-      "title1": "A legjobb értékelés",
-      "title2": "a visszatérés.",
-      "body": "A Valentino 57 Google-értékelés alapján 4,9-es átlagot ért el.",
+      "label": "Értékelések",
+      "title1": "A vendégek",
+      "title2": "értékelése.",
+      "body": "A Google Térképen hagyott értékelések átlaga. Ha már járt nálunk, ott Ön is írhat egyet.",
       "ratingLabel": "Google-értékelés",
       "reviews": "{count} értékelés · {date}"
     },
     "ctaTitle1": "Nézzen be",
-    "ctaTitle2": "személyesen."
+    "ctaTitle2": "hozzánk."
   },
   "contactPage": {
     "tag": "Kapcsolat",
@@ -356,22 +356,22 @@
     "languages": "Nyelvek"
   },
   "images": {
-    "people-under-arch": "Négy ember a szalonból kávésbögrékkel nevet a sáfránysárga első teremben, mögöttük a zöld hátsó terembe nyíló boltív",
-    "people-under-arch-wide": "Négy ember a szalonból kávésbögrékkel nevet a sáfránysárga első teremben",
+    "people-under-arch": "Négy ember a szalonból kávésbögrékkel nevet a sárga első teremben, mögöttük a zöld hátsó terembe nyíló boltív",
+    "people-under-arch-wide": "Négy ember a szalonból kávésbögrékkel nevet a sárga első teremben",
     "people-thumbs-up": "Három ember kávésbögrével a kezében feltartott hüvelykujjal a sárga első teremben, mögöttük a zöld terem búrás szárítóval",
-    "people-selfie": "Borbély ollóval és fésűvel egy kék fodrászkendős, mosolygó vendég feje fölött – szelfi",
+    "people-selfie": "Borbély ollóval és fésűvel egy kék fodrászkendős, mosolygó vendég feje fölött, szelfin",
     "barber-in-the-room": "Borbély egy fekete, szegecselt borbélyszék mellett a sárga első teremben, mögötte kazettás magnó a polcon és aranyozott tükör",
     "regular-by-the-mirrors": "Egy vendég áll a szalonban aranyozott tükrök és faszekrények előtt",
     "hood-dryer": "Régi búrás hajszárító a zöld hátsó teremben",
-    "arch-and-beam": "Sötét fagerendával átszelt boltív a sáfránysárga első és a zöld hátsó terem között",
-    "arch-and-beam-tall": "Boltív a zöld hátsó terembe, sötét fagerendával",
+    "arch-and-beam": "Boltíves átjáró a sárga első és a zöld hátsó terem között, előtte sötét fagerenda",
+    "arch-and-beam-tall": "Boltíves átjáró a zöld hátsó terembe, sötét fagerendával",
     "yellow-wall-arch": "A boltív széle és a fagerenda az első terem sárga fala fölött",
     "gilded-mirror": "Aranyozott keretű, metszett üvegű tükör, mellette hajszárító és hajvágógép lóg a sárga falon",
     "mirror-and-sconce": "Aranyozott tükör, tulipán formájú üvegburás falilámpa és hajszárító a sárga falon",
     "boombox-shelf": "Ezüst kazettás magnó egy fapolcon, alatta kávésbögrék",
     "studded-chair": "Fekete borbélyszék támlája rézszegecsekkel",
     "sink-and-tiles": "Borbélymosdó csíkos csempével, szórófejes flakonokkal és ecsetekkel",
-    "wall-clock": "Kerek, római számos falióra a sáfránysárga falon",
+    "wall-clock": "Kerek, római számos falióra a sárga falon",
     "waiting-chairs": "Virágmintás kárpitú, fa várakozószékek",
     "green-room": "A falilámpával megvilágított, élénkzöld hátsó terem"
   }

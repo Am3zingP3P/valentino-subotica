@@ -2,39 +2,39 @@
   "siteName": "Valentino",
   "titleTemplate": "{title} · Valentino Szabadka",
   "ogImage": {
-    "alt": "Valentino – fodrászat és borbély Szabadkán, a Jakab és Komor téren",
+    "alt": "Valentino – férfi és női fodrászat Szabadkán, a Jakab és Komor téren",
     "eyebrow": "Szabadka · Trg Jakaba i Komora 2",
-    "tagline": "Fodrászat és borbély a Jakab és Komor téren",
+    "tagline": "Férfi és női fodrászat a Jakab és Komor téren",
     "departments": "Férfi fodrászat · Női fodrászat"
   },
   "pages": {
     "home": {
-      "title": "Valentino fodrászat Szabadka – férfi és női fodrász",
-      "description": "Régóta működő fodrászat Szabadka központjában, a Jakab és Komor téren: férfi fodrászat és női szalon egy helyen. Foglaljon időpontot online, néhány kattintással."
+      "title": "Valentino – férfi és női fodrászat, Szabadka",
+      "description": "Férfi és női fodrászat Szabadka belvárosában, a Jakab és Komor tér 2. alatt. Árak, nyitvatartás és online időpontfoglalás."
     },
     "men": {
       "title": "Férfi fodrász és borbély",
-      "description": "Férfi hajvágás és szakállápolás Szabadka belvárosában, a Jakab és Komor téren. Nézze meg a szolgáltatásokat, és foglaljon időpontot online a borbélyhoz."
+      "description": "Férfi hajvágás, fade és szakálligazítás Szabadka belvárosában, a Jakab és Komor téren. Árak és online időpontfoglalás."
     },
     "women": {
       "title": "Női fodrászat",
-      "description": "A Valentino női szalonja Szabadka központjában, a Jakab és Komor téren. Nézze meg a szolgáltatásokat, válasszon fodrászt, és foglaljon időpontot online."
+      "description": "Női hajvágás, festés, melír és alkalmi frizura Szabadka belvárosában, a Jakab és Komor téren. Árak és online időpontfoglalás."
     },
     "services": {
       "title": "Szolgáltatások és árak",
-      "description": "A Valentino férfi és női szolgáltatásai egy helyen, időtartammal és irányárakkal. Válassza ki, amire szüksége van, és foglaljon online."
+      "description": "A Valentino férfi és női szolgáltatásai időtartammal és induló árral. Foglaljon online vagy telefonon."
     },
     "team": {
-      "title": "Csapatunk",
-      "description": "Ismerje meg a Valentino fodrászait és borbélyait, és foglaljon ahhoz, akit szeretne – vagy ahhoz, aki elsőként szabad."
+      "title": "Csapat",
+      "description": "A Valentino csapata hamarosan bemutatkozik. Addig részleg szerint foglalhat, vagy az első szabad fodrászhoz."
     },
     "gallery": {
       "title": "Galéria",
-      "description": "Pillantson be a Valentinóba: sáfránysárga falak, boltíves átjáró és aranyozott keretes tükrök, Szabadka szívében."
+      "description": "Fotók a Valentinóból: a férfi és a női terem Szabadkán, a Jakab és Komor téren."
     },
     "about": {
       "title": "Rólunk",
-      "description": "Régóta működő fodrászat Szabadka szívében, a Jakab és Komor téren. Ismerje meg a szalont, ahová van, aki már évtizedek óta visszajár."
+      "description": "A Valentino férfi és női fodrászat Szabadka belvárosában, a Jakab és Komor téren, hétfőtől szombatig nyitva."
     },
     "contact": {
       "title": "Kapcsolat és nyitvatartás",

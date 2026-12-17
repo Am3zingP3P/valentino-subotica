@@ -29,7 +29,7 @@
   },
   "department": {
     "heading": "Koje odeljenje vam treba?",
-    "hint": "Muško i žensko odeljenje rade na istoj adresi, kao jedan tim – svako sa svojim stručnjacima.",
+    "hint": "Muško šišanje i brada, ili žensko šišanje, farbanje i frizure.",
     "choose": "Izaberi"
   },
   "services": {
@@ -58,7 +58,7 @@
   },
   "datetime": {
     "heading": "Izaberite dan i vreme",
-    "hint": "Prikazani su samo zaista slobodni termini, po lokalnom vremenu u Subotici.",
+    "hint": "Prikazani su samo slobodni termini, po lokalnom vremenu u Subotici.",
     "prevMonth": "Prethodni mesec",
     "nextMonth": "Sledeći mesec",
     "today": "Danas",

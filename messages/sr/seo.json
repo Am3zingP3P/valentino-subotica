@@ -2,39 +2,39 @@
   "siteName": "Valentino",
   "titleTemplate": "{title} · Valentino Subotica",
   "ogImage": {
-    "alt": "Valentino – frizerski salon i berbernica u Subotici, na Trgu Jakaba i Komora",
+    "alt": "Valentino – muški i ženski frizer u Subotici, na Trgu Jakaba i Komora",
     "eyebrow": "Subotica · Trg Jakaba i Komora 2",
-    "tagline": "Frizerski salon i berbernica na Trgu Jakaba i Komora",
+    "tagline": "Muški i ženski frizer na Trgu Jakaba i Komora",
     "departments": "Muški frizer · Ženski salon"
   },
   "pages": {
     "home": {
-      "title": "Valentino frizerski salon Subotica – muški i ženski frizer",
-      "description": "Frizerski salon sa dugom tradicijom u centru Subotice, na Trgu Jakaba i Komora: muški frizer i ženski salon na jednom mestu. Zakažite termin online, za par klikova."
+      "title": "Valentino – muški i ženski frizer, Subotica",
+      "description": "Muški i ženski frizerski salon u centru Subotice, na Trgu Jakaba i Komora 2. Cene, radno vreme i online zakazivanje."
     },
     "men": {
       "title": "Muški frizer i berber",
-      "description": "Muško šišanje i sređivanje brade u centru Subotice, na Trgu Jakaba i Komora. Pogledajte usluge i zakažite termin kod berbera online."
+      "description": "Muško šišanje, fade i sređivanje brade u centru Subotice, na Trgu Jakaba i Komora. Cene i online zakazivanje."
     },
     "women": {
       "title": "Ženski frizerski salon",
-      "description": "Ženski salon Valentino u centru Subotice, na Trgu Jakaba i Komora. Pogledajte usluge, izaberite frizera i zakažite termin online."
+      "description": "Žensko šišanje, farbanje, pramenovi i svečane frizure u centru Subotice, na Trgu Jakaba i Komora. Cene i online zakazivanje."
     },
     "services": {
       "title": "Usluge i cene",
-      "description": "Sve usluge muškog i ženskog salona Valentino na jednom mestu, sa trajanjem i okvirnim cenama. Izaberite šta vam treba i zakažite online."
+      "description": "Muške i ženske usluge salona Valentino, sa trajanjem i početnim cenama. Zakažite online ili telefonom."
     },
     "team": {
-      "title": "Naš tim",
-      "description": "Upoznajte frizere i berbere salona Valentino i zakažite kod onoga koga želite – ili kod prvog slobodnog."
+      "title": "Tim",
+      "description": "Tim salona Valentino uskoro će se predstaviti. Do tada zakazujte po odeljenju ili kod prvog slobodnog frizera."
     },
     "gallery": {
       "title": "Galerija",
-      "description": "Zavirite u salon Valentino: zidovi boje šafrana, zasvođeni prolaz i ogledala u pozlaćenim ramovima, u samom centru Subotice."
+      "description": "Fotografije iz salona Valentino: muška i ženska prostorija na Trgu Jakaba i Komora u Subotici."
     },
     "about": {
       "title": "O nama",
-      "description": "Frizerski salon sa dugom tradicijom u srcu Subotice, na Trgu Jakaba i Komora. Upoznajte salon u koji neki gosti dolaze već decenijama."
+      "description": "Valentino je muški i ženski frizerski salon u centru Subotice, na Trgu Jakaba i Komora, otvoren od ponedeljka do subote."
     },
     "contact": {
       "title": "Kontakt i radno vreme",

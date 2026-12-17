@@ -41,7 +41,7 @@
     "visit": "Visit us"
   },
   "footer": {
-    "lead": "Hair salon and barbershop on Jakab and Komor Square, Subotica.",
+    "lead": "Barber and hair salon on Jakab and Komor Square, Subotica.",
     "explore": "Explore",
     "visit": "Visit",
     "legal": "Legal",
@@ -60,9 +60,9 @@
   "home": {
     "hero": {
       "tag": "Trg Jakaba i Komora 2",
-      "titleA": "Two rooms,",
-      "titleB": "one arch.",
-      "lead": "Men's and women's hairdressing in central Subotica, on Jakab and Komor Square.",
+      "titleA": "Barber and",
+      "titleB": "hair salon.",
+      "lead": "In central Subotica, on Jakab and Komor Square. Book online or give us a call.",
       "statusTitle": "Opening hours now",
       "ratingCount": "{count} Google reviews",
       "ratingAsOf": "As of {date}",
@@ -70,29 +70,29 @@
       "scroll": "Scroll"
     },
     "arch": {
-      "tag": "The arch",
-      "heading": "From the front room through the arch into the back room",
+      "tag": "What's where",
+      "heading": "Men's at the front, women's at the back",
       "front": {
         "kicker": "Front room · Men",
-        "title": "Barber chairs up front.",
-        "body": "Cuts, fades and beards in black studded chairs, with a cassette deck on the shelf."
+        "title": "Barbers up front.",
+        "body": "Just inside the door: scissor and clipper cuts, fades and beard trims."
       },
       "beam": {
-        "kicker": "The arch",
-        "title": "One beam, one arch.",
-        "body": "A dark timber beam crosses the arch that joins the two rooms."
+        "kicker": "In between",
+        "title": "One address for both.",
+        "body": "Only an arch separates the two rooms, so couples and families can come in together."
       },
       "back": {
         "kicker": "Back room · Women",
-        "title": "The women's salon behind.",
-        "body": "Cuts, colour and styling in the green room, next to the hood dryer."
+        "title": "Women's salon at the back.",
+        "body": "In the green room: cuts and blow-dries, colour, highlights, treatments and occasion hair."
       }
     },
     "departments": {
-      "tag": "Two departments",
-      "titleA": "One salon,",
-      "titleB": "two worlds.",
-      "intro": "A room for men and a room for women – one address, one online booking.",
+      "tag": "Departments",
+      "titleA": "Men's",
+      "titleB": "or women's?",
+      "intro": "Each has its own page with services and prices.",
       "men": {
         "room": "Front room",
         "name": "Men",
@@ -108,18 +108,18 @@
       "tag": "Price list",
       "titleA": "Time and price,",
       "titleB": "before you book.",
-      "intro": "A few services from both rooms. Your stylist confirms the final price in the salon.",
+      "intro": "A few services from the full price list. Your stylist confirms the final price before starting.",
       "all": "The full price list",
       "book": "Book"
     },
     "inside": {
-      "tag": "Inside the salon",
-      "titleA": "A wall clock, a tape deck,",
-      "titleB": "gilded mirrors.",
-      "intro": "Photos from both rooms. Hover, and the colour comes back.",
+      "tag": "Photos",
+      "titleA": "Inside",
+      "titleB": "the salon.",
+      "intro": "A few photos from the salon.",
       "stripLabel": "Photos of the salon, scrolls sideways",
       "items": {
-        "people-under-arch": "Under the arch",
+        "people-under-arch": "Coffee break",
         "barber-in-the-room": "The front room",
         "boombox-shelf": "A tape deck on the shelf",
         "gilded-mirror": "Gilded mirror",
@@ -133,20 +133,20 @@
       }
     },
     "numbers": {
-      "tag": "In numbers",
-      "titleA": "Few numbers.",
-      "titleB": "All true.",
-      "rating": "average on Google, out of 5",
+      "tag": "At a glance",
+      "titleA": "Rating and",
+      "titleB": "opening hours.",
+      "rating": "average on Google",
       "reviews": "Google reviews",
-      "days": "days a week",
-      "rooms": "rooms, one arch",
-      "source": "Google data, {date}"
+      "weekdays": "weekday closing time",
+      "saturday": "Saturday closing time",
+      "source": "Rating: Google, {date}"
     },
     "visit": {
       "tag": "Visit",
-      "titleA": "On the square,",
-      "titleB": "in the heart of town.",
-      "intro": "The square bears the names of the architects Dezső Jakab and Marcell Komor; Subotica's synagogue stands on the same square.",
+      "titleA": "Where",
+      "titleB": "to find us.",
+      "intro": "Number 2 is on the same square as the synagogue and the dairy market.",
       "address": "Address",
       "squareName": "Jakab and Komor Square",
       "phone": "Phone",
@@ -173,15 +173,15 @@
       "titleA": "See you",
       "titleB": "on the square.",
       "title": "See you on the square.",
-      "body": "Book online in a few steps, or call the salon on {phone}.",
-      "lead": "Book online in a few steps, at any hour of the day."
+      "body": "Book online, or call the salon on {phone}.",
+      "lead": "Book online any time, or by phone during opening hours."
     }
   },
   "dept": {
     "common": {
-      "menuTag": "Menu and prices",
+      "menuTag": "Price list",
       "priceNote": "Your stylist confirms the final price before starting.",
-      "allServices": "Full menu, both rooms",
+      "allServices": "Full price list",
       "book": "Book",
       "bookAria": "Book: {service}",
       "consultation": "Consultation first",
@@ -189,26 +189,26 @@
       "callToArrange": "Call to arrange",
       "count": "{count, plural, one {# service} other {# services}}",
       "factServices": "Services",
-      "factTime": "Chair time",
+      "factTime": "Duration",
       "factFrom": "Prices from",
       "minutesRange": "{min}–{max} min",
       "stepsTag": "Your visit",
-      "photosTag": "In the room",
+      "photosTag": "Photos",
       "galleryLink": "Open the gallery",
       "ctaTag": "Booking",
       "ctaNote": "Online booking takes a minute. Prefer to talk? Call during opening hours.",
-      "otherDept": "The other side of the arch"
+      "otherDept": "The other department"
     },
     "men": {
       "tag": "Front room · men",
       "title1": "Men's",
       "title2": "barbering.",
-      "lead": "Cuts, fades, clipper cuts and beard work at the black studded chairs of the front room.",
-      "caption": "The front room, by the mirrors",
+      "lead": "Scissor and clipper cuts, fades and beard trims, in the front room.",
+      "caption": "The front room",
       "menuTitle1": "Cuts",
       "menuTitle2": "and beards.",
-      "stepsTitle1": "Three steps,",
-      "stepsTitle2": "one chair.",
+      "stepsTitle1": "From the door",
+      "stepsTitle2": "to the till.",
       "steps": {
         "1": {
           "title": "Arrive",
@@ -216,32 +216,32 @@
         },
         "2": {
           "title": "Consult at the mirror",
-          "body": "Before the clippers start, you agree on shape, length and how much styling you want in the morning."
+          "body": "Before the clippers start, you agree on shape, length and how much time you want to spend on it in the morning. Bring a photo if you have one."
         },
         "3": {
           "title": "Cut and finish",
-          "body": "Cut, line-up and styling. You pay at the salon once the service is finished."
+          "body": "Cut, line-up and styling. You pay at the end, in the salon."
         }
       },
-      "photosTitle1": "Chairs, mirrors",
-      "photosTitle2": "and a cassette radio.",
-      "ctaTitle1": "Book a chair",
-      "ctaTitle2": "in the front room."
+      "photosTitle1": "The front",
+      "photosTitle2": "room.",
+      "ctaTitle1": "When suits",
+      "ctaTitle2": "you?"
     },
     "women": {
       "tag": "Back room · women",
       "title1": "Women's",
       "title2": "salon.",
-      "lead": "Cuts and blow-dries, colour, care treatments and occasion styling, through the arch in the back room.",
-      "caption": "The arch into the back room",
+      "lead": "Cuts and blow-dries, colour and highlights, treatments and occasion hair.",
+      "caption": "Towards the back room",
       "menuTitle1": "Cut, colour,",
       "menuTitle2": "styling.",
-      "stepsTitle1": "Three steps,",
-      "stepsTitle2": "through the arch.",
+      "stepsTitle1": "From the wash",
+      "stepsTitle2": "to the blow-dry.",
       "steps": {
         "1": {
           "title": "Arrive",
-          "body": "Trg Jakaba i Komora 2. Walk through the front room and the arch: the women's salon is the back room."
+          "body": "Trg Jakaba i Komora 2. Walk through the front room; the women's salon is at the back."
         },
         "2": {
           "title": "Consult at the mirror",
@@ -249,20 +249,20 @@
         },
         "3": {
           "title": "Cut and finish",
-          "body": "Cut, colour or styling, finished with a blow-dry. You pay at the salon once the service is finished."
+          "body": "Cut, colour or styling, then a blow-dry. You pay in the salon."
         }
       },
-      "photosTitle1": "The back room",
-      "photosTitle2": "and the hood dryer.",
-      "ctaTitle1": "Book a seat",
-      "ctaTitle2": "behind the arch."
+      "photosTitle1": "The back",
+      "photosTitle2": "room.",
+      "ctaTitle1": "Pick",
+      "ctaTitle2": "a time."
     }
   },
   "servicesPage": {
     "tag": "Services",
-    "title1": "Two rooms,",
-    "title2": "one menu.",
-    "lead": "Everything both departments offer, with chair time and a starting price. Choose a side, then a category.",
+    "title1": "Prices and",
+    "title2": "durations.",
+    "lead": "Men's and women's services, with durations and starting prices. Choose a department, then a category.",
     "note": "Your stylist confirms the final price before starting.",
     "tabsLabel": "Department",
     "categoriesLabel": "Categories",
@@ -272,13 +272,13 @@
     "tag": "Team",
     "title1": "The team",
     "title2": "will be introduced soon.",
-    "body": "Names and portraits appear here only with each person's consent. Until then, book by department: when you book you can also choose whoever is free first."
+    "body": "We'll only publish names and photos with each person's consent. Until then you can book by department and choose whoever is free first."
   },
   "galleryPage": {
     "tag": "Gallery",
-    "title1": "The salon,",
-    "title2": "as it is.",
-    "lead": "Real photos from the two rooms: mirrors, chairs, the arch and the people in them. Photos of finished work follow after the salon's photo shoot.",
+    "title1": "Photos from",
+    "title2": "the salon.",
+    "lead": "Photos of finished cuts will be added after the photo shoot.",
     "filterLabel": "Show photos",
     "filters": {
       "all": "All",
@@ -295,43 +295,43 @@
   },
   "aboutPage": {
     "tag": "About",
-    "title1": "On the square,",
-    "title2": "under the arch.",
-    "lead": "Four things we can say for certain about Valentino: where it is, the house it is in, how its two rooms fit together and who keeps coming back.",
+    "title1": "A few words",
+    "title2": "about the salon.",
+    "lead": "Valentino is a barber and hair salon at Trg Jakaba i Komora 2, open Monday to Saturday.",
     "progress": "Chapter · {index}/{total}",
     "square": {
       "label": "The square",
-      "title1": "A square named",
-      "title2": "for two architects.",
-      "body": "Valentino is at number 2 on a square in the centre of Subotica that bears the names of the architects Dezső Jakab and Marcell Komor. Their Budapest partnership designed the synagogue on this same square and Subotica's City Hall.",
+      "title1": "On Jakab and",
+      "title2": "Komor Square.",
+      "body": "We're at number 2, in the centre of Subotica. The square bears the names of Dezső Jakab and Marcell Komor, the Budapest architects who also designed the synagogue that stands on it.",
       "namesLabel": "The square in three languages",
-      "fact1": "Synagogue, completed 1902",
-      "fact2": "City Hall, built 1908–1910"
+      "fact1": "The synagogue is at number 6",
+      "fact2": "The dairy market is on the square too"
     },
     "building": {
-      "label": "The building",
-      "title1": "Number 2,",
-      "title2": "on a lived-in square.",
-      "body": "The square is everyday Subotica: the dairy market, a small park with a fountain in front of the synagogue, and our door at number 2. Inside, a vaulted arch crossed by a dark wooden beam holds the two rooms together."
+      "label": "Appointments",
+      "title1": "Online",
+      "title2": "or by phone.",
+      "body": "Book on the website or by phone. If something comes up, you can change or cancel online using the link in your confirmation. You pay in the salon."
     },
     "rooms": {
       "label": "The two rooms",
-      "title1": "Two rooms,",
-      "title2": "one arch.",
-      "body": "In front, the men's room: deep yellow walls, gilded mirrors, tulip-glass wall lamps and black barber chairs edged with brass studs. Through the arch, the green back room of the women's salon, where the hood dryer stands.",
+      "title1": "One yellow room,",
+      "title2": "one green.",
+      "body": "The barbers work in the yellow front room: gilded mirrors, black chairs with brass studs, a cassette radio on the shelf. The green back room is the women's salon, where the hood dryer stands.",
       "front": "Front · men",
       "back": "Back · women"
     },
     "regulars": {
-      "label": "The regulars",
-      "title1": "The best review",
-      "title2": "is coming back.",
-      "body": "Valentino holds a 4.9 rating from 57 Google reviews.",
+      "label": "Reviews",
+      "title1": "Rated by",
+      "title2": "our clients.",
+      "body": "The average of reviews left on Google Maps. If you've been in, you can leave one there too.",
       "ratingLabel": "Google rating",
       "reviews": "{count} reviews · {date}"
     },
-    "ctaTitle1": "Come and see",
-    "ctaTitle2": "for yourself."
+    "ctaTitle1": "Come and",
+    "ctaTitle2": "see us."
   },
   "contactPage": {
     "tag": "Contact",
@@ -356,23 +356,23 @@
     "languages": "Languages"
   },
   "images": {
-    "people-under-arch": "Four people from the salon laughing with coffee cups in the saffron front room, the arched doorway to the green back room behind them",
-    "people-under-arch-wide": "Four people from the salon laughing with coffee cups in the saffron front room",
+    "people-under-arch": "Four people from the salon laughing with coffee mugs in the yellow front room, the doorway to the green back room behind them",
+    "people-under-arch-wide": "Four people from the salon laughing with coffee mugs in the yellow front room",
     "people-thumbs-up": "Three people giving a thumbs up with coffee mugs in the yellow front room, the green room with a hood dryer behind them",
     "people-selfie": "A barber holding scissors and a comb above a smiling client in a blue cape, taken as a selfie",
     "barber-in-the-room": "A barber standing by a black studded barber chair in the yellow front room, with a cassette radio on the shelf and a gilded mirror behind him",
     "regular-by-the-mirrors": "A client standing in the salon in front of gilded mirrors and wooden cabinets",
     "hood-dryer": "A vintage hood dryer in the green back room",
-    "arch-and-beam": "The vaulted arch between the saffron front room and the green back room, crossed by a dark wooden beam",
-    "arch-and-beam-tall": "The vaulted arch into the green back room, crossed by a dark wooden beam",
+    "arch-and-beam": "The arched doorway between the yellow front room and the green back room, with a dark wooden beam across it",
+    "arch-and-beam-tall": "The arched doorway into the green back room, with a dark wooden beam",
     "yellow-wall-arch": "The edge of the arch and the wooden beam above the yellow wall of the front room",
     "gilded-mirror": "A gilded mirror with etched glass, with a hair dryer and clippers hanging beside it on the yellow wall",
     "mirror-and-sconce": "A gilded mirror, a tulip-glass wall lamp and a hair dryer on the yellow wall",
     "boombox-shelf": "A silver cassette radio on a wooden shelf above coffee mugs",
     "studded-chair": "The back of a black barber chair edged with brass studs",
     "sink-and-tiles": "A barber's sink with striped tiles, spray bottles and brushes",
-    "wall-clock": "A round wall clock with Roman numerals on the saffron wall",
+    "wall-clock": "A round wall clock with Roman numerals on the yellow wall",
     "waiting-chairs": "Wooden waiting chairs with floral upholstery",
-    "green-room": "The lime-green back room lit by a wall lamp"
+    "green-room": "The bright green back room, lit by a wall lamp"
   }
 }

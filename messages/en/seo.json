@@ -2,39 +2,39 @@
   "siteName": "Valentino",
   "titleTemplate": "{title} · Valentino Subotica",
   "ogImage": {
-    "alt": "Valentino – hair salon and barber in Subotica, on Jakab and Komor Square",
+    "alt": "Valentino – barber and hair salon in Subotica, on Jakab and Komor Square",
     "eyebrow": "Subotica · Trg Jakaba i Komora 2",
-    "tagline": "Hair salon and barber on Jakab and Komor Square",
+    "tagline": "Barber and hair salon on Jakab and Komor Square",
     "departments": "Men's barbering · Women's salon"
   },
   "pages": {
     "home": {
-      "title": "Valentino – hair salon and barber in Subotica",
-      "description": "A long-established hair salon in central Subotica, on Jakab and Komor Square: men's barbering and a women's salon under one roof. Book online in a few taps."
+      "title": "Valentino – barber and hair salon in Subotica",
+      "description": "Men's and women's hairdressing in central Subotica, at Trg Jakaba i Komora 2. Prices, opening hours and online booking."
     },
     "men": {
       "title": "Men's barber",
-      "description": "Men's haircuts and beard care in central Subotica, on Jakab and Komor Square. See the services and book your barber online."
+      "description": "Men's haircuts, fades and beard trims in central Subotica, on Jakab and Komor Square. Prices and online booking."
     },
     "women": {
       "title": "Women's hair salon",
-      "description": "Valentino's women's salon in central Subotica, on Jakab and Komor Square. Browse the services, choose your stylist and book online."
+      "description": "Women's cuts, colour, highlights and occasion hair in central Subotica, on Jakab and Komor Square. Prices and online booking."
     },
     "services": {
       "title": "Services and prices",
-      "description": "All of Valentino's men's and women's services in one place, with durations and guide prices. Pick what you need and book online."
+      "description": "Valentino's men's and women's services with durations and starting prices. Book online or by phone."
     },
     "team": {
-      "title": "Our team",
-      "description": "Meet Valentino's stylists and barbers, then book with the person you prefer – or with whoever is free first."
+      "title": "Team",
+      "description": "Valentino's team will be introduced here soon. Until then, book by department or with whoever is free first."
     },
     "gallery": {
       "title": "Gallery",
-      "description": "Step inside Valentino: saffron walls, a vaulted archway and gilt-framed mirrors, right in the heart of Subotica."
+      "description": "Photos from Valentino: the men's and women's rooms on Jakab and Komor Square, Subotica."
     },
     "about": {
       "title": "About us",
-      "description": "A long-established salon in the heart of Subotica, on Jakab and Komor Square – the kind of place some clients have been coming back to for decades."
+      "description": "Valentino is a barber and hair salon in central Subotica, on Jakab and Komor Square, open Monday to Saturday."
     },
     "contact": {
       "title": "Contact and opening hours",

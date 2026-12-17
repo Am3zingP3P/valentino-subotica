@@ -7,17 +7,24 @@ import { CountUp } from "./CountUp";
 import { decimal, monthYear } from "./format";
 import s from "./home.module.css";
 
-/** 06 · Verified numbers only: Google rating + count (salon.ts snapshot), open days, rooms. */
+/** 06 · Verified, useful numbers only: Google rating + count (salon.ts snapshot), weekday and Saturday closing times. */
 export async function Numbers() {
   const locale = await getLocale();
   const t = await getTranslations("site.home.numbers");
-  const days = salon.openingHours.length; // 6 (Mon–Sat)
+  // Closing times from the verified opening hours (Mon = 1, Sat = 6), e.g. "19:00" → 19 + ":00".
+  const closing = (day: number) => {
+    const close = salon.openingHours.find((h) => h.day === day)?.close ?? "00:00";
+    const [h, m] = close.split(":");
+    return { value: Number(h), suffix: `:${m}`, sr: close };
+  };
+  const weekday = closing(1);
+  const saturday = closing(6);
 
   const stats = [
     { key: "rating", value: salon.rating.value, decimals: 1, suffix: "/5", sr: `${decimal(locale, salon.rating.value)}/5` },
     { key: "reviews", value: salon.rating.count, decimals: 0, suffix: null, sr: String(salon.rating.count) },
-    { key: "days", value: days, decimals: 0, suffix: "/7", sr: `${days}/7` },
-    { key: "rooms", value: 2, decimals: 0, suffix: null, sr: "2" },
+    { key: "weekdays", value: weekday.value, decimals: 0, suffix: weekday.suffix, sr: weekday.sr },
+    { key: "saturday", value: saturday.value, decimals: 0, suffix: saturday.suffix, sr: saturday.sr },
   ] as const;
 
   return (

@@ -29,7 +29,7 @@
   },
   "department": {
     "heading": "Melyik részlegre jönne?",
-    "hint": "A férfi és a női fodrászat egy címen, egy csapatként dolgozik – mindkettő saját szakemberekkel.",
+    "hint": "Férfi hajvágás és szakáll, vagy női vágás, festés és frizura.",
     "choose": "Kiválasztom"
   },
   "services": {
@@ -58,7 +58,7 @@
   },
   "datetime": {
     "heading": "Válasszon napot és időpontot",
-    "hint": "Csak a valóban szabad időpontok látszanak, szabadkai idő szerint.",
+    "hint": "Csak a szabad időpontok látszanak, szabadkai idő szerint.",
     "prevMonth": "Előző hónap",
     "nextMonth": "Következő hónap",
     "today": "Ma",

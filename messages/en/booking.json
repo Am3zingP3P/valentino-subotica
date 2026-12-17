@@ -29,7 +29,7 @@
   },
   "department": {
     "heading": "Which department?",
-    "hint": "Men's barbering and the women's salon share the same address and team spirit, each with its own specialists.",
+    "hint": "Men's cuts and beards, or women's cuts, colour and styling.",
     "choose": "Choose"
   },
   "services": {
@@ -58,7 +58,7 @@
   },
   "datetime": {
     "heading": "Pick a date and time",
-    "hint": "Only genuinely free times are shown. Times are in Subotica local time.",
+    "hint": "Only free times are shown, in Subotica local time.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
     "today": "Today",
